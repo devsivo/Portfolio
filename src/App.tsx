@@ -1,9 +1,9 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { flushSync } from 'react-dom';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Lenis from 'lenis';
 import CustomCursor from './components/CustomCursor';
-import AsciiStream from './components/AsciiStream';
+import AsciiStream, { AsciiStreamRef } from './components/AsciiStream';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import { Analytics } from '@vercel/analytics/react';
@@ -42,6 +42,14 @@ export const App: React.FC = () => {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(() => !shouldSkipIntro());
   const [isIntroDone, setIsIntroDone] = useState<boolean>(() => shouldSkipIntro());
+  const asciiStreamRef = useRef<AsciiStreamRef>(null);
+
+  useEffect(() => {
+    if (isIntroDone) {
+      asciiStreamRef.current?.triggerIntro?.();
+      asciiStreamRef.current?.burst?.(1.1);
+    }
+  }, [isIntroDone]);
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
@@ -440,8 +448,15 @@ export const App: React.FC = () => {
 
       <CustomCursor theme={theme} />
 
-      <div className="ascii-stream-fullscreen" aria-hidden="true">
+      <motion.div
+        className="ascii-stream-fullscreen"
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 1.03 }}
+        animate={isIntroDone ? { opacity: theme === 'light' ? 0.88 : 0.92, scale: 1 } : { opacity: 0, scale: 1.03 }}
+        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+      >
         <AsciiStream
+          ref={asciiStreamRef}
           colors={theme === 'light' ? ["#b45309", "#e11d48"] : ["#e5a93c", "#ff087b"]}
           text={"dev sivodayan @cse"}
           pulse={0.9}
@@ -456,11 +471,12 @@ export const App: React.FC = () => {
           speed={1.6}
           interactive={true}
           ignite={1.2}
-          intro={false}
+          intro={true}
+          paused={!isIntroDone}
           backgroundColor={theme === 'light' ? "#f5eee0" : "#07080b"}
           className="w-full h-full"
         />
-      </div>
+      </motion.div>
 
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
