@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true, theme = 'dark' }
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-target
-                className="p-2.5 sm:p-3 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#fffdf9]/90 light:hover:bg-white border border-white/20 hover:border-[#e5a93c] light:border-amber-900/15 light:hover:border-amber-600 text-white hover:text-[#e5a93c] light:text-stone-900 light:hover:text-amber-700 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer focus:outline-none"
+                className="p-2.5 sm:p-3 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/20 hover:border-[#e5a93c] light:border-amber-900/20 light:hover:border-amber-600 text-white hover:text-[#e5a93c] light:text-stone-900 light:hover:text-amber-700 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer focus:outline-none"
                 title="GitHub Profile"
                 aria-label="GitHub"
               >
@@ -109,7 +109,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true, theme = 'dark' }
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-target
-                className="p-2.5 sm:p-3 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#fffdf9]/90 light:hover:bg-white border border-white/20 hover:border-[#e5a93c] light:border-amber-900/15 light:hover:border-amber-600 text-white hover:text-[#e5a93c] light:text-stone-900 light:hover:text-amber-700 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer focus:outline-none"
+                className="p-2.5 sm:p-3 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/20 hover:border-[#e5a93c] light:border-amber-900/20 light:hover:border-amber-600 text-white hover:text-[#e5a93c] light:text-stone-900 light:hover:text-amber-700 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer focus:outline-none"
                 title="LinkedIn Profile"
                 aria-label="LinkedIn"
               >
@@ -123,7 +123,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true, theme = 'dark' }
               <a
                 href="mailto:sivodayan18@gmail.com"
                 data-cursor-target
-                className="p-2.5 sm:p-3 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#fffdf9]/90 light:hover:bg-white border border-white/20 hover:border-[#e5a93c] light:border-amber-900/15 light:hover:border-amber-600 text-white hover:text-[#e5a93c] light:text-stone-900 light:hover:text-amber-700 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer focus:outline-none"
+                className="p-2.5 sm:p-3 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/20 hover:border-[#e5a93c] light:border-amber-900/20 light:hover:border-amber-600 text-white hover:text-[#e5a93c] light:text-stone-900 light:hover:text-amber-700 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer focus:outline-none"
                 title="Send Direct Email"
                 aria-label="Send Direct Email"
               >
@@ -155,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true, theme = 'dark' }
                 href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 sm:px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#fffdf9]/90 light:hover:bg-white border border-white/20 hover:border-[#e5a93c] light:border-amber-900/15 light:hover:border-amber-600 text-white light:text-stone-900 light:hover:text-amber-700 font-mono text-xs sm:text-[13px] font-semibold flex items-center gap-1.5 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer"
+                className="px-3 sm:px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/20 hover:border-[#e5a93c] light:border-amber-900/20 light:hover:border-amber-600 text-white light:text-stone-900 light:hover:text-amber-700 font-mono text-xs sm:text-[13px] font-semibold flex items-center gap-1.5 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer"
                 title="View Resume in Browser (PDF)"
               >
                 <FileText className="w-3.5 h-3.5 text-[#e5a93c] light:text-[#b45309]" />

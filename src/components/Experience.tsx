@@ -33,7 +33,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       data-cursor-ignore
       className={`group relative w-[285px] min-[360px]:w-[325px] sm:w-[380px] md:w-[410px] shrink-0 p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${
         theme === 'light'
-          ? 'bg-[#fffdf9]/90 border border-amber-900/12 hover:border-amber-500/50 hover:bg-white shadow-[0_4px_20px_-4px_rgba(180,83,9,0.07)] hover:shadow-[0_16px_34px_-6px_rgba(217,119,6,0.18)]'
+          ? 'bg-gradient-to-br from-[#fdf8ee] to-[#f4e9d6] border border-amber-900/20 hover:border-amber-500/50 hover:from-white hover:to-[#f8efe0] shadow-[0_8px_24px_-4px_rgba(180,83,9,0.08)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.18)]'
           : 'bg-[#0e1015] border border-white/10 hover:border-white/20 hover:bg-[#12151c] shadow-[0_4px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
       } hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between min-h-[300px] sm:min-h-[350px]`}
     >

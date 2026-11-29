@@ -40,13 +40,13 @@
 }
 
 [data-theme="light"] {
-  --bg-body: #f7f4ee;
-  --bg-card: #fffdf9;
-  --bg-card-hover: #ffffff;
-  --bg-subtle: rgba(180, 83, 9, 0.04);
+  --bg-body: #f5eee0;
+  --bg-card: #f8efe1;
+  --bg-card-hover: #fcf4e8;
+  --bg-subtle: rgba(180, 83, 9, 0.06);
 
-  --border-color: rgba(180, 83, 9, 0.12);
-  --border-hover: rgba(180, 83, 9, 0.28);
+  --border-color: rgba(180, 83, 9, 0.18);
+  --border-hover: rgba(180, 83, 9, 0.35);
 
   --text-primary: #1c1917;
   --text-secondary: #44403c;
@@ -160,12 +160,12 @@ body {
 }
 
 [data-theme="light"] body {
-  background-color: #f7f4ee;
+  background-color: #f5eee0;
   background-image:
-    radial-gradient(ellipse 85% 55% at 50% -8%, rgba(245, 158, 11, 0.16), transparent 70%),
-    radial-gradient(ellipse 65% 50% at 92% 48%, rgba(251, 146, 60, 0.10), transparent 60%),
-    radial-gradient(ellipse 70% 55% at 8% 85%, rgba(217, 119, 6, 0.08), transparent 65%),
-    radial-gradient(circle at 50% 50%, rgba(254, 243, 199, 0.35) 0%, transparent 100%);
+    radial-gradient(ellipse 85% 55% at 50% -8%, rgba(245, 158, 11, 0.18), transparent 70%),
+    radial-gradient(ellipse 65% 50% at 92% 48%, rgba(251, 146, 60, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 8% 85%, rgba(217, 119, 6, 0.10), transparent 65%),
+    radial-gradient(circle at 50% 50%, rgba(254, 243, 199, 0.4) 0%, transparent 100%);
   background-attachment: fixed;
 }
 
@@ -338,8 +338,8 @@ p, .hero-bio, .project-desc, .timeline-details, .skills-content, .contact-text {
 }
 
 [data-theme="light"] .site-header-inner {
-  background: rgba(255, 253, 249, 0.85);
-  border-color: rgba(180, 83, 9, 0.16);
+  background: rgba(248, 239, 225, 0.88);
+  border-color: rgba(180, 83, 9, 0.2);
   box-shadow: 0 10px 30px -8px rgba(180, 83, 9, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
@@ -461,22 +461,23 @@ html[data-theme-transition] *::after {
 
 /* Light theme overrides for experience cards */
 [data-theme="light"] #experience .rounded-2xl {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  border-color: #cbd5e1 !important;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08) !important;
+  background: linear-gradient(145deg, #fdf8ee 0%, #f4e9d6 100%) !important;
+  border-color: rgba(180, 83, 9, 0.2) !important;
+  box-shadow: 0 8px 24px -4px rgba(180, 83, 9, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 
 [data-theme="light"] #experience .rounded-2xl:hover {
-  border-color: rgba(180, 83, 9, 0.45) !important;
-  box-shadow: 0 12px 32px -10px rgba(180, 83, 9, 0.12) !important;
+  background: linear-gradient(145deg, #ffffff 0%, #f8efe0 100%) !important;
+  border-color: rgba(217, 119, 6, 0.5) !important;
+  box-shadow: 0 16px 36px -6px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
 
 [data-theme="light"] #experience .rounded-2xl h3 {
-  color: #0f172a !important;
+  color: #1c1917 !important;
 }
 
 [data-theme="light"] #experience .rounded-2xl ul {
-  color: #334155 !important;
+  color: #44403c !important;
 }
 
 [data-theme="light"] #experience .rounded-2xl strong {
@@ -1556,50 +1557,50 @@ p {
 [data-theme="light"] .bg-black\/65,
 [data-theme="light"] .bg-black\/70,
 [data-theme="light"] .bg-\[\#0c101a\]\/95 {
-  background-color: rgba(255, 253, 249, 0.88) !important;
-  border-color: rgba(180, 83, 9, 0.12) !important;
-  box-shadow: 0 4px 20px -2px rgba(180, 83, 9, 0.07), 0 0 0 1px rgba(255, 255, 255, 0.8) !important;
+  background: linear-gradient(145deg, #fdf8ee 0%, #f4e9d6 100%) !important;
+  border-color: rgba(180, 83, 9, 0.2) !important;
+  box-shadow: 0 8px 24px -4px rgba(180, 83, 9, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 
 [data-theme="light"] .bg-black\/40:hover,
 [data-theme="light"] .bg-black\/45:hover,
 [data-theme="light"] .bg-black\/65:hover,
 [data-theme="light"] .bg-black\/70:hover {
-  background-color: #ffffff !important;
-  border-color: rgba(217, 119, 6, 0.45) !important;
-  box-shadow: 0 14px 34px -4px rgba(217, 119, 6, 0.18), 0 0 0 1px rgba(217, 119, 6, 0.22) !important;
+  background: linear-gradient(145deg, #ffffff 0%, #f8efe0 100%) !important;
+  border-color: rgba(217, 119, 6, 0.5) !important;
+  box-shadow: 0 16px 36px -6px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
 
 [data-theme="light"] .bg-black\/60 {
-  background-color: rgba(255, 253, 249, 0.92) !important;
-  border-color: rgba(180, 83, 9, 0.14) !important;
+  background-color: #ece0cc !important;
+  border-color: rgba(180, 83, 9, 0.18) !important;
 }
 
 [data-theme="light"] .border-white\/10,
 [data-theme="light"] .border-white\/15,
 [data-theme="light"] .border-white\/20 {
-  border-color: rgba(180, 83, 9, 0.12) !important;
+  border-color: rgba(180, 83, 9, 0.18) !important;
 }
 
 /* Badges and tags */
 [data-theme="light"] .bg-\[\#38bdf8\]\/15,
 [data-theme="light"] .bg-\[\#44f0ff\]\/15 {
-  background-color: rgba(245, 158, 11, 0.1) !important;
-  border-color: rgba(217, 119, 6, 0.25) !important;
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(217, 119, 6, 0.3) !important;
   color: #92400e !important;
 }
 
 /* Project cards and details */
 [data-theme="light"] .project-item {
-  background-color: rgba(255, 253, 249, 0.88) !important;
-  border-color: rgba(180, 83, 9, 0.12) !important;
-  box-shadow: 0 4px 20px -2px rgba(180, 83, 9, 0.07), 0 0 0 1px rgba(255, 255, 255, 0.8) !important;
+  background: linear-gradient(145deg, #fdf8ee 0%, #f4e9d6 100%) !important;
+  border-color: rgba(180, 83, 9, 0.2) !important;
+  box-shadow: 0 8px 24px -4px rgba(180, 83, 9, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 
 [data-theme="light"] .project-item:hover {
-  background-color: #ffffff !important;
-  border-color: rgba(217, 119, 6, 0.45) !important;
-  box-shadow: 0 14px 34px -4px rgba(217, 119, 6, 0.18), 0 0 0 1px rgba(217, 119, 6, 0.22) !important;
+  background: linear-gradient(145deg, #ffffff 0%, #f8efe0 100%) !important;
+  border-color: rgba(217, 119, 6, 0.5) !important;
+  box-shadow: 0 16px 36px -6px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
 
 [data-theme="light"] .tech-badge {

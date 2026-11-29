@@ -314,7 +314,7 @@ export const App: React.FC = () => {
           interactive={true}
           ignite={1.2}
           intro={false}
-          backgroundColor={theme === 'light' ? "#f7f4ee" : "#07080b"}
+          backgroundColor={theme === 'light' ? "#f5eee0" : "#07080b"}
           className="w-full h-full"
         />
       </div>
