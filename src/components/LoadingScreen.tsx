@@ -11,7 +11,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
   useEffect(() => {
     const startTime = Date.now();
-    const duration = 2000; // Optimized presentation duration for initial assets
+    const duration = 3200; // Cinematic presentation duration for initial assets & circuit flash
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -20,9 +20,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
       if (elapsed >= duration) {
         clearInterval(interval);
-        setTimeout(onComplete, 200);
+        setTimeout(onComplete, 350);
       }
-    }, 25);
+    }, 30);
 
     return () => clearInterval(interval);
   }, [onComplete]);
@@ -31,15 +31,13 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     <motion.div
       className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#07080b] overflow-hidden select-none"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeOut' } }}
+      exit={{ opacity: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }}
     >
-      {typeof window !== 'undefined' && window.innerWidth >= 768 && (
-        <div className="absolute inset-0 w-full h-full pointer-events-auto">
-          <CircuitFlash
-            colors={["#e5a93c", "#ff087b"]}
-          />
-        </div>
-      )}
+      <div className="absolute inset-0 w-full h-full pointer-events-auto">
+        <CircuitFlash
+          colors={["#e5a93c", "#ff087b"]}
+        />
+      </div>
 
       <motion.div
         className="relative z-20 flex flex-col items-center max-w-sm px-6 py-5 mx-4 rounded-xl bg-[#090b10]/85 border border-[#e5a93c]/30 shadow-[0_0_50px_rgba(229,169,60,0.18)] backdrop-blur-md"

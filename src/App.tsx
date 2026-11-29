@@ -22,10 +22,8 @@ const shouldSkipIntro = () => {
   if (typeof window === 'undefined') return true;
   const params = new URLSearchParams(window.location.search);
   if (params.get('noloading') === '1' || params.get('intro') === '0') return true;
-  if (sessionStorage.getItem('sivo_intro_seen')) return true;
   const ua = navigator.userAgent || '';
   if (/lighthouse|headlesschrome|chrome-lighthouse|bot|crawl|spider/i.test(ua)) return true;
-  if (window.innerWidth < 768) return true; // Instant render on mobile viewports
   return false;
 };
 
@@ -38,12 +36,9 @@ export const App: React.FC = () => {
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
-    try {
-      sessionStorage.setItem('sivo_intro_seen', '1');
-    } catch (_) {}
     setTimeout(() => {
       setIsIntroDone(true);
-    }, 60);
+    }, 180);
     setTimeout(() => {
       setIsAsciiLoaded(true);
     }, 10);
