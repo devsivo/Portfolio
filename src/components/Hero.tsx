@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true, theme = 'dark' }
             transition={{ duration: 0.65, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
             className="text-sm sm:text-[15px] lg:text-base text-[#f1f5f9] light:text-slate-800 leading-relaxed mb-5 font-normal drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] light:drop-shadow-none max-w-xl"
           >
-            Department Representative for Computer Science &amp; Engineering. I build full-stack web applications, embedded IoT telemetries, and performant developer software using React, TypeScript, Python, and C++.
+            Department Representative for Computer Science &amp; Engineering. I build <span className="whitespace-nowrap">full-stack</span> web applications, embedded IoT telemetries, and performant developer software using React, TypeScript, Python, and C++.
           </motion.p>
 
           <motion.div
