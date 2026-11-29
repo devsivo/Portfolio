@@ -239,11 +239,48 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
         </div>
 
         {/* Material Design 3 Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.14,
+                delayChildren: 0.08,
+              },
+            },
+          }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch"
+        >
           {/* Left Column: M3 Elevated Surface Container (Channels & CV) */}
-          <div className="lg:col-span-5 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#fffdf9]/95 border border-white/[0.08] light:border-amber-900/12 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_24px_rgba(180,83,9,0.08)] flex flex-col justify-between gap-3">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 32, scale: 0.98 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: {
+                  duration: 0.72,
+                  ease: [0.16, 1, 0.3, 1],
+                },
+              },
+            }}
+            className="lg:col-span-5 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#fffdf9]/95 border border-white/[0.08] light:border-amber-900/12 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_24px_rgba(180,83,9,0.08)] flex flex-col justify-between gap-3"
+          >
             {/* M3 Channel Tile 1: Email */}
-            <div
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
               role="button"
               tabIndex={0}
               onClick={() => {
@@ -287,10 +324,18 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                   {copiedKey === 'email' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
-            </div>
+            </motion.div>
 
             {/* M3 Channel Tile 2: Phone & WhatsApp */}
-            <div
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
               role="button"
               tabIndex={0}
               onClick={() => {
@@ -336,10 +381,20 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                   {copiedKey === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
-            </div>
+            </motion.div>
 
             {/* M3 Assist Chips Row: LinkedIn & GitHub */}
-            <div className="grid grid-cols-2 gap-2.5">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, delay: 0.32, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              className="grid grid-cols-2 gap-2.5"
+            >
               <a
                 href="https://www.linkedin.com/in/sivodayan-sujeevakumar-8096943a4/"
                 target="_blank"
@@ -373,10 +428,20 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 </div>
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-colors shrink-0" />
               </a>
-            </div>
+            </motion.div>
 
             {/* M3 Channel Tile 4: CV Actions (Only View & Download Buttons) */}
-            <div className="grid grid-cols-2 gap-2.5">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, delay: 0.40, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              className="grid grid-cols-2 gap-2.5"
+            >
               <a
                 href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
                 target="_blank"
@@ -402,11 +467,26 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                   Download CV
                 </span>
               </a>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Right Column: M3 Elevated Form Container */}
-          <div className="lg:col-span-7 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#fffdf9]/95 border border-white/[0.08] light:border-amber-900/12 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_24px_rgba(180,83,9,0.08)] flex flex-col justify-between">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 32, scale: 0.98 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: {
+                  duration: 0.72,
+                  delay: 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                },
+              },
+            }}
+            className="lg:col-span-7 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#fffdf9]/95 border border-white/[0.08] light:border-amber-900/12 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_24px_rgba(180,83,9,0.08)] flex flex-col justify-between"
+          >
             {/* Header / Subhead */}
             <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/[0.06] light:border-amber-900/10">
               <div>
@@ -570,8 +650,8 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 </motion.form>
               )}
             </AnimatePresence>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </motion.div>
 
       {/* Material 3 Bottom Footer ("cc") */}
