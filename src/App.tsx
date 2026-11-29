@@ -20,11 +20,16 @@ const Contact = lazy<React.ComponentType<any>>(() => import('./components/Contac
 
 const shouldSkipIntro = () => {
   if (typeof window === 'undefined') return true;
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('noloading') === '1' || params.get('intro') === '0') return true;
-  const ua = navigator.userAgent || '';
-  if (/lighthouse|headlesschrome|chrome-lighthouse|bot|crawl|spider/i.test(ua)) return true;
-  return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('intro') === '1' || params.get('loading') === '1') return false;
+    if (params.get('noloading') === '1' || params.get('intro') === '0') return true;
+    const ua = navigator.userAgent || '';
+    if (/lighthouse|headlesschrome|chrome-lighthouse|bot|crawl|spider/i.test(ua)) return true;
+    return Boolean(sessionStorage.getItem('sivo_assets_loaded'));
+  } catch (_) {
+    return false;
+  }
 };
 
 export const App: React.FC = () => {
@@ -35,6 +40,9 @@ export const App: React.FC = () => {
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
+    try {
+      sessionStorage.setItem('sivo_assets_loaded', 'true');
+    } catch (_) {}
     setTimeout(() => {
       setIsIntroDone(true);
     }, 180);
