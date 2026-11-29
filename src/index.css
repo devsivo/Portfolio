@@ -67,10 +67,32 @@
 }
 
 /* Gold Text Selection Highlight */
-::selection,
-::-moz-selection,
+::selection {
+  background-color: #e5a93c !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+*::selection {
+  background-color: #e5a93c !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
 input::selection,
 textarea::selection {
+  background-color: #e5a93c !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+::-moz-selection {
+  background-color: #e5a93c !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+*::-moz-selection {
   background-color: #e5a93c !important;
   color: #000000 !important;
   text-shadow: none !important;
