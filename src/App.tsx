@@ -26,7 +26,7 @@ const shouldSkipIntro = () => {
     if (params.get('noloading') === '1' || params.get('intro') === '0') return true;
     const ua = navigator.userAgent || '';
     if (/lighthouse|headlesschrome|chrome-lighthouse|bot|crawl|spider/i.test(ua)) return true;
-    return false; // Use the loading screen as placeholder when loading the page
+    return Boolean(sessionStorage.getItem('sivo_assets_loaded'));
   } catch (_) {
     return false;
   }
