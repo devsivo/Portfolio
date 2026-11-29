@@ -32,6 +32,11 @@ const shouldSkipIntro = () => {
   }
 };
 
+// Ensure manual scroll restoration to prevent browser from fighting with lazy components and Lenis
+if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -147,6 +152,144 @@ export const App: React.FC = () => {
     } else {
       lenis.start();
     }
+  }, [isLoading]);
+
+  // Dynamic section tracking to remember the exact section the user is viewing
+  useEffect(() => {
+    const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
+    let ticking = false;
+
+    const trackSection = () => {
+      const scrollY = window.scrollY;
+      const scrollPos = scrollY + window.innerHeight * 0.35;
+
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const id = SECTION_IDS[i];
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          try {
+            sessionStorage.setItem('sivo_last_section', id);
+            sessionStorage.setItem('sivo_last_scroll_y', String(scrollY));
+          } catch (_) {}
+
+          const currentHash = window.location.hash.replace('#', '');
+          if (id === 'about') {
+            if (currentHash) {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          } else if (currentHash !== id) {
+            window.history.replaceState(null, '', `#${id}`);
+          }
+          break;
+        }
+      }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(trackSection);
+        ticking = true;
+      }
+    };
+
+    const onBeforeUnload = () => {
+      trackSection();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('beforeunload', onBeforeUnload);
+    window.addEventListener('pagehide', onBeforeUnload);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      window.removeEventListener('pagehide', onBeforeUnload);
+    };
+  }, []);
+
+  // Restore exact section on page refresh / initial load once lazy components mount
+  useEffect(() => {
+    if (isLoading) return;
+
+    const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
+    const hash = window.location.hash.replace('#', '');
+    let targetSection: string | null = null;
+
+    if (SECTION_IDS.includes(hash)) {
+      targetSection = hash;
+    } else {
+      try {
+        const saved = sessionStorage.getItem('sivo_last_section');
+        if (saved && SECTION_IDS.includes(saved)) {
+          targetSection = saved;
+        }
+      } catch (_) {}
+    }
+
+    if (!targetSection || targetSection === 'about') {
+      return;
+    }
+
+    let restored = false;
+    let attempts = 0;
+
+    const doRestore = () => {
+      if (restored) return;
+      const el = document.getElementById(targetSection!);
+      const lenis = (window as any).lenis;
+
+      if (el && el.offsetHeight > 50) {
+        const isMobile = window.innerWidth <= 640;
+        const isContact = targetSection === 'contact';
+        const navOffset = isMobile ? -56 : -60;
+
+        let savedY: number | null = null;
+        try {
+          const rawY = sessionStorage.getItem('sivo_last_scroll_y');
+          if (rawY) savedY = parseInt(rawY, 10);
+        } catch (_) {}
+
+        if (isContact) {
+          if (lenis) {
+            lenis.scrollTo(el, { offset: 0, immediate: true });
+          } else {
+            el.scrollIntoView({ behavior: 'auto', block: 'end' });
+          }
+        } else if (
+          savedY !== null &&
+          !isNaN(savedY) &&
+          savedY >= el.offsetTop + navOffset - 50 &&
+          savedY <= el.offsetTop + el.offsetHeight
+        ) {
+          if (lenis) {
+            lenis.scrollTo(savedY, { immediate: true });
+          } else {
+            window.scrollTo({ top: savedY, behavior: 'auto' });
+          }
+        } else {
+          if (lenis) {
+            lenis.scrollTo(el, { offset: navOffset, immediate: true });
+          } else {
+            const top = el.getBoundingClientRect().top + window.pageYOffset + navOffset;
+            window.scrollTo({ top, behavior: 'auto' });
+          }
+        }
+
+        restored = true;
+        return;
+      }
+
+      if (attempts++ < 40) {
+        setTimeout(doRestore, 40);
+      }
+    };
+
+    const timer = setTimeout(doRestore, 20);
+    return () => {
+      clearTimeout(timer);
+      restored = true;
+    };
   }, [isLoading]);
 
   const toggleTheme = (e?: React.MouseEvent) => {

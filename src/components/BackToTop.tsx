@@ -67,6 +67,14 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
   };
 
   const scrollToTop = () => {
+    try {
+      sessionStorage.setItem('sivo_last_section', 'about');
+      sessionStorage.setItem('sivo_last_scroll_y', '0');
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch (_) {}
+
     if ((window as any).lenis) {
       (window as any).lenis.scrollTo(0, {
         duration: 1.35,

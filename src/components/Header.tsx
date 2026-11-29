@@ -100,7 +100,18 @@ const mobileFooterVariants: Variants = {
 
 export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   const [timeStr, setTimeStr] = useState<string>('--:--');
-  const [activeSection, setActiveSection] = useState<string>('about');
+  const [activeSection, setActiveSection] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash.replace('#', '');
+      const valid = ['about', 'projects', 'skills', 'experience', 'contact'];
+      if (valid.includes(hash)) return hash;
+      try {
+        const saved = sessionStorage.getItem('sivo_last_section');
+        if (saved && valid.includes(saved)) return saved;
+      } catch (_) {}
+    }
+    return 'about';
+  });
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const headerRef = useRef<HTMLElement | null>(null);
