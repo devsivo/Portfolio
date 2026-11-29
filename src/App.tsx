@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import CustomCursor from './components/CustomCursor';
+import AsciiStream from './components/AsciiStream';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import { Analytics } from '@vercel/analytics/react';
@@ -11,8 +12,7 @@ import BackToTop from './components/BackToTop';
 import { Toaster } from 'dynaura';
 import 'dynaura/styles.css';
 
-// Code-split below-the-fold and canvas-heavy components for optimal FCP & LCP
-const AsciiStream = lazy<React.ComponentType<any>>(() => import('./components/AsciiStream'));
+// Code-split below-the-fold components
 const Projects = lazy<React.ComponentType<any>>(() => import('./components/Projects'));
 const SkillsShowcase = lazy<React.ComponentType<any>>(() => import('./components/SkillsShowcase'));
 const Experience = lazy<React.ComponentType<any>>(() => import('./components/Experience'));
@@ -32,16 +32,12 @@ export const App: React.FC = () => {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(() => !shouldSkipIntro());
   const [isIntroDone, setIsIntroDone] = useState<boolean>(() => shouldSkipIntro());
-  const [isAsciiLoaded, setIsAsciiLoaded] = useState<boolean>(false);
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
     setTimeout(() => {
       setIsIntroDone(true);
     }, 180);
-    setTimeout(() => {
-      setIsAsciiLoaded(true);
-    }, 10);
   };
 
   useEffect(() => {
@@ -55,7 +51,6 @@ export const App: React.FC = () => {
     if (shouldSkipIntro()) {
       setIsLoading(false);
       setIsIntroDone(true);
-      setTimeout(() => setIsAsciiLoaded(true), 200);
     }
 
     // Allow closing early via ESC
@@ -286,7 +281,7 @@ export const App: React.FC = () => {
 
   return (
     <>
-      <AnimatePresence onExitComplete={() => setIsAsciiLoaded(true)}>
+      <AnimatePresence>
         {isLoading && (
           <LoadingScreen onComplete={handleLoadingComplete} />
         )}
@@ -294,30 +289,27 @@ export const App: React.FC = () => {
 
       <CustomCursor theme={theme} />
 
-      {isAsciiLoaded && (
-        <div className="ascii-stream-fullscreen" aria-hidden="true">
-          <Suspense fallback={null}>
-            <AsciiStream
-              colors={theme === 'light' ? ["#d97706", "#e11d48"] : ["#e5a93c", "#ff087b"]}
-              text={"dev sivodayan @cse"}
-              pulse={0.9}
-              flare={theme === 'light' ? 0.35 : 0.45}
-              glow={theme === 'light' ? 0.2 : 0.35}
-              intensity={theme === 'light' ? 1.1 : 1.15}
-              grain={0}
-              quality={1.0}
-              size={14}
-              fontFamily="'JetBrains Mono', monospace"
-              burst={0.4}
-              speed={1.5}
-              interactive={true}
-              ignite={1.2}
-              backgroundColor={theme === 'light' ? "#f8fafc" : "#07080b"}
-              className="w-full h-full"
-            />
-          </Suspense>
-        </div>
-      )}
+      <div className="ascii-stream-fullscreen" aria-hidden="true">
+        <AsciiStream
+          colors={theme === 'light' ? ["#d97706", "#e11d48"] : ["#e5a93c", "#ff087b"]}
+          text={"dev sivodayan @cse"}
+          pulse={0.9}
+          flare={theme === 'light' ? 0.35 : 0.45}
+          glow={theme === 'light' ? 0.2 : 0.35}
+          intensity={theme === 'light' ? 1.1 : 1.15}
+          grain={0}
+          quality={1.0}
+          size={14}
+          fontFamily="'JetBrains Mono', monospace"
+          burst={0.4}
+          speed={1.6}
+          interactive={true}
+          ignite={1.2}
+          intro={false}
+          backgroundColor={theme === 'light' ? "#f8fafc" : "#07080b"}
+          className="w-full h-full"
+        />
+      </div>
 
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
