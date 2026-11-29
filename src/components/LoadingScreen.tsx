@@ -11,7 +11,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
   useEffect(() => {
     const startTime = Date.now();
-    const duration = 650; // Optimized presentation duration for initial assets
+    const duration = 2000; // Optimized presentation duration for initial assets
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -20,7 +20,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
       if (elapsed >= duration) {
         clearInterval(interval);
-        setTimeout(onComplete, 80);
+        setTimeout(onComplete, 200);
       }
     }, 25);
 
