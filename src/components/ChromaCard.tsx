@@ -110,8 +110,8 @@ export interface ChromaCardProps {
 }
 
 export const ChromaCard: React.FC<ChromaCardProps> = ({
-  width = 380,
-  height = 480,
+  width,
+  height,
   className = '',
   children,
   imageSrc = '/assets/images/profile.jpg',
@@ -465,8 +465,8 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
       data-cursor-ignore
       className={cn('relative overflow-visible cursor-pointer select-none', className)}
       style={{
-        width: resolvedWidth === 'auto' ? undefined : resolvedWidth,
-        height: resolvedHeight === 'auto' ? undefined : resolvedHeight,
+        width: resolvedWidth === 'auto' || !resolvedWidth ? undefined : resolvedWidth,
+        height: resolvedHeight === 'auto' || !resolvedHeight ? undefined : resolvedHeight,
         WebkitTapHighlightColor: 'transparent',
         touchAction: 'manipulation',
       }}

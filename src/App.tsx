@@ -299,7 +299,7 @@ export const App: React.FC = () => {
 
       <div className="ascii-stream-fullscreen" aria-hidden="true">
         <AsciiStream
-          colors={theme === 'light' ? ["#d97706", "#e11d48"] : ["#e5a93c", "#ff087b"]}
+          colors={theme === 'light' ? ["#b45309", "#e11d48"] : ["#e5a93c", "#ff087b"]}
           text={"dev sivodayan @cse"}
           pulse={0.9}
           flare={theme === 'light' ? 0.35 : 0.45}
@@ -314,7 +314,7 @@ export const App: React.FC = () => {
           interactive={true}
           ignite={1.2}
           intro={false}
-          backgroundColor={theme === 'light' ? "#f8fafc" : "#07080b"}
+          backgroundColor={theme === 'light' ? "#f7f4ee" : "#07080b"}
           className="w-full h-full"
         />
       </div>

@@ -33,13 +33,13 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       data-cursor-ignore
       className={`group relative w-[285px] min-[360px]:w-[325px] sm:w-[380px] md:w-[410px] shrink-0 p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${
         theme === 'light'
-          ? 'bg-white/95 border border-slate-200 hover:border-amber-500/50 hover:bg-amber-50/40 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_30px_-6px_rgba(217,119,6,0.12)]'
+          ? 'bg-[#fffdf9]/90 border border-amber-900/12 hover:border-amber-500/50 hover:bg-white shadow-[0_4px_20px_-4px_rgba(180,83,9,0.07)] hover:shadow-[0_16px_34px_-6px_rgba(217,119,6,0.18)]'
           : 'bg-[#0e1015] border border-white/10 hover:border-white/20 hover:bg-[#12151c] shadow-[0_4px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
       } hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between min-h-[300px] sm:min-h-[350px]`}
     >
       <div>
         <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="text-[15px] min-[360px]:text-base sm:text-lg font-bold text-white light:text-slate-900 whitespace-nowrap transition-colors duration-200 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309]">
+          <h3 className="text-[15px] min-[360px]:text-base sm:text-lg font-bold text-white light:text-stone-900 whitespace-nowrap transition-colors duration-200 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309]">
             {title}
           </h3>
          
@@ -53,7 +53,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           {subtitle}
         </div>
 
-        <ul className="text-xs sm:text-[13px] text-slate-300 light:text-slate-700 space-y-2 list-disc pl-4 font-normal leading-relaxed">
+        <ul className="text-xs sm:text-[13px] text-slate-300 light:text-stone-700 space-y-2 list-disc pl-4 font-normal leading-relaxed">
           {items.map((item, idx) => (
             <li key={idx} className="transition-colors duration-150">
               {item}

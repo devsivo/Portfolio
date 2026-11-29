@@ -241,7 +241,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
         {/* Material Design 3 Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Left Column: M3 Elevated Surface Container (Channels & CV) */}
-          <div className="lg:col-span-5 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#f7f2fa]/95 border border-white/[0.08] light:border-[#79747e]/20 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col justify-between gap-3">
+          <div className="lg:col-span-5 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#fffdf9]/95 border border-white/[0.08] light:border-amber-900/12 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_24px_rgba(180,83,9,0.08)] flex flex-col justify-between gap-3">
             {/* M3 Channel Tile 1: Email */}
             <div
               role="button"
@@ -254,17 +254,17 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                   window.location.href = 'mailto:sivodayan18@gmail.com';
                 }
               }}
-              className="p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-white light:hover:bg-slate-50 border border-white/[0.06] light:border-[#79747e]/20 shadow-sm transition-all duration-150 flex items-center justify-between cursor-pointer focus:outline-none"
+              className="p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#fbf9f5] light:hover:bg-amber-50/70 border border-white/[0.06] light:border-amber-900/10 shadow-sm transition-all duration-150 flex items-center justify-between cursor-pointer focus:outline-none"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-[#382e1e] light:bg-[#ffdf99] text-[#e5a93c] light:text-[#785900] flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[#382e1e] light:bg-amber-100/90 text-[#e5a93c] light:text-amber-800 border light:border-amber-300/40 flex items-center justify-center shrink-0 shadow-sm">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-medium text-slate-400 light:text-slate-500 uppercase tracking-wider">
+                  <div className="text-[10px] font-medium text-slate-400 light:text-stone-500 uppercase tracking-wider">
                     Direct Email
                   </div>
-                  <span className="text-xs sm:text-sm font-semibold text-white light:text-slate-900 truncate block mt-0.5">
+                  <span className="text-xs sm:text-sm font-semibold text-white light:text-stone-900 truncate block mt-0.5">
                     sivodayan18@gmail.com
                   </span>
                 </div>
@@ -273,7 +273,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
               <div className="flex items-center gap-1 shrink-0 ml-2" onClick={(e) => e.stopPropagation()}>
                 <a
                   href="mailto:sivodayan18@gmail.com"
-                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-slate-200 text-[#e5a93c] light:text-[#785900] transition-colors"
+                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-amber-100/70 text-[#e5a93c] light:text-amber-800 transition-colors"
                   title="Send Direct Email"
                 >
                   <Send className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 <button
                   type="button"
                   onClick={() => handleCopy('sivodayan18@gmail.com', 'Email', 'email')}
-                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 transition-colors"
+                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-amber-100/70 text-slate-300 light:text-stone-700 transition-colors"
                   title="Copy email address"
                 >
                   {copiedKey === 'email' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -301,17 +301,17 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                   window.open('https://wa.me/94705891710', '_blank', 'noopener,noreferrer');
                 }
               }}
-              className="p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-white light:hover:bg-slate-50 border border-white/[0.06] light:border-[#79747e]/20 shadow-sm transition-all duration-150 flex items-center justify-between cursor-pointer focus:outline-none"
+              className="p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#fbf9f5] light:hover:bg-amber-50/70 border border-white/[0.06] light:border-amber-900/10 shadow-sm transition-all duration-150 flex items-center justify-between cursor-pointer focus:outline-none"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-[#1b3724] light:bg-[#c4eed0] text-emerald-400 light:text-[#0b6b2e] flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[#1b3724] light:bg-emerald-100/90 text-emerald-400 light:text-emerald-800 border light:border-emerald-300/40 flex items-center justify-center shrink-0 shadow-sm">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-medium text-slate-400 light:text-slate-500 uppercase tracking-wider">
+                  <div className="text-[10px] font-medium text-slate-400 light:text-stone-500 uppercase tracking-wider">
                     Phone &amp; WhatsApp
                   </div>
-                  <span className="text-xs sm:text-sm font-semibold text-white light:text-slate-900 truncate block mt-0.5">
+                  <span className="text-xs sm:text-sm font-semibold text-white light:text-stone-900 truncate block mt-0.5">
                     +94 70 589 1710
                   </span>
                 </div>
@@ -322,7 +322,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                   href="https://wa.me/94705891710"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-slate-200 text-emerald-400 light:text-[#0b6b2e] transition-colors"
+                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-amber-100/70 text-emerald-400 light:text-emerald-800 transition-colors"
                   title="Chat on WhatsApp"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -330,7 +330,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 <button
                   type="button"
                   onClick={() => handleCopy('+94 70 589 1710', 'Phone number', 'phone')}
-                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 transition-colors"
+                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 light:hover:bg-amber-100/70 text-slate-300 light:text-stone-700 transition-colors"
                   title="Copy phone number"
                 >
                   {copiedKey === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -344,13 +344,13 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 href="https://www.linkedin.com/in/sivodayan-sujeevakumar-8096943a4/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-white light:hover:bg-slate-50 border border-white/[0.06] light:border-[#79747e]/20 shadow-sm flex items-center justify-between group transition-colors"
+                className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#fbf9f5] light:hover:bg-amber-50/70 border border-white/[0.06] light:border-amber-900/10 shadow-sm flex items-center justify-between group transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-7 h-7 rounded-full bg-sky-500/15 text-sky-400 light:text-sky-700 flex items-center justify-center shrink-0">
                     <Linkedin className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-xs font-semibold text-white light:text-slate-900 group-hover:text-sky-400 light:group-hover:text-sky-700 transition-colors truncate">
+                  <span className="text-xs font-semibold text-white light:text-stone-900 group-hover:text-sky-400 light:group-hover:text-amber-800 transition-colors truncate">
                     LinkedIn
                   </span>
                 </div>
@@ -361,13 +361,13 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 href="https://github.com/devsivo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-white light:hover:bg-slate-50 border border-white/[0.06] light:border-[#79747e]/20 shadow-sm flex items-center justify-between group transition-colors"
+                className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#fbf9f5] light:hover:bg-amber-50/70 border border-white/[0.06] light:border-amber-900/10 shadow-sm flex items-center justify-between group transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-7 h-7 rounded-full bg-purple-500/15 text-purple-300 light:text-slate-900 flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-purple-500/15 text-purple-300 light:text-stone-900 flex items-center justify-center shrink-0">
                     <Github className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-xs font-semibold text-white light:text-slate-900 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309] transition-colors truncate">
+                  <span className="text-xs font-semibold text-white light:text-stone-900 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309] transition-colors truncate">
                     GitHub
                   </span>
                 </div>
@@ -381,11 +381,11 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-white light:hover:bg-slate-50 border border-white/[0.06] light:border-[#79747e]/20 shadow-sm flex items-center justify-center gap-2 group transition-all"
+                className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#fbf9f5] light:hover:bg-amber-50/70 border border-white/[0.06] light:border-amber-900/10 shadow-sm flex items-center justify-center gap-2 group transition-all"
                 title="View Resume in Browser (PDF)"
               >
-                <FileText className="w-4 h-4 text-[#e5a93c] light:text-[#785900]" />
-                <span className="text-xs font-semibold text-white light:text-slate-900 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309] transition-colors">
+                <FileText className="w-4 h-4 text-[#e5a93c] light:text-[#b45309]" />
+                <span className="text-xs font-semibold text-white light:text-stone-900 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309] transition-colors">
                   View CV
                 </span>
               </a>
@@ -394,7 +394,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                 href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
                 download="Sivodayan_Sujeevakumar_CV.pdf"
                 onClick={handleCvDownload}
-                className="p-2.5 rounded-2xl bg-[#e5a93c] hover:bg-[#f59e0b] active:scale-[0.98] text-black shadow-sm flex items-center justify-center gap-2 font-bold transition-all"
+                className="p-2.5 rounded-2xl bg-[#e5a93c] hover:bg-[#f59e0b] light:bg-amber-600 light:hover:bg-amber-700 light:text-white active:scale-[0.98] text-black shadow-sm flex items-center justify-center gap-2 font-bold transition-all"
                 title="Download Resume (PDF)"
               >
                 <Download className="w-4 h-4" />
@@ -406,17 +406,14 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
           </div>
 
           {/* Right Column: M3 Elevated Form Container */}
-          <div className="lg:col-span-7 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#f7f2fa]/95 border border-white/[0.08] light:border-[#79747e]/20 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_20px_rgba(0,0,0,0.06)] flex flex-col justify-between">
+          <div className="lg:col-span-7 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-[#fffdf9]/95 border border-white/[0.08] light:border-amber-900/12 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_4px_24px_rgba(180,83,9,0.08)] flex flex-col justify-between">
             {/* Header / Subhead */}
-            <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/[0.06] light:border-slate-200/80">
+            <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/[0.06] light:border-amber-900/10">
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-white light:text-slate-900 tracking-tight">
+                <h3 className="text-sm sm:text-base font-bold text-white light:text-stone-900 tracking-tight">
                   Send a Message
                 </h3>
-
               </div>
-
-
             </div>
 
             <AnimatePresence mode="wait">
@@ -493,9 +490,9 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                           onChange={handleInputChange}
                           placeholder="Your Name *"
                           required
-                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl bg-black/30 light:bg-white border border-white/20 light:border-[#79747e]/40 text-xs sm:text-sm text-white light:text-slate-900 placeholder:text-white/30 light:placeholder:text-slate-400 focus:outline-none focus:border-[#e5a93c] light:focus:border-[#b45309] focus:ring-2 focus:ring-[#e5a93c]/20 transition-all"
+                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl bg-black/30 light:bg-[#fbf9f5] border border-white/20 light:border-amber-900/20 text-xs sm:text-sm text-white light:text-stone-900 placeholder:text-white/30 light:placeholder:text-stone-400 focus:outline-none focus:border-[#e5a93c] light:focus:border-amber-600 focus:ring-2 focus:ring-[#e5a93c]/20 light:focus:ring-amber-500/20 transition-all"
                         />
-                        <User className="w-4 h-4 text-white/40 light:text-slate-400 absolute left-3 top-3 pointer-events-none" />
+                        <User className="w-4 h-4 text-white/40 light:text-stone-500 absolute left-3 top-3 pointer-events-none" />
                       </div>
                     </div>
 
@@ -509,14 +506,12 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                           onChange={handleInputChange}
                           placeholder="Your Email *"
                           required
-                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl bg-black/30 light:bg-white border border-white/20 light:border-[#79747e]/40 text-xs sm:text-sm text-white light:text-slate-900 placeholder:text-white/30 light:placeholder:text-slate-400 focus:outline-none focus:border-[#e5a93c] light:focus:border-[#b45309] focus:ring-2 focus:ring-[#e5a93c]/20 transition-all"
+                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl bg-black/30 light:bg-[#fbf9f5] border border-white/20 light:border-amber-900/20 text-xs sm:text-sm text-white light:text-stone-900 placeholder:text-white/30 light:placeholder:text-stone-400 focus:outline-none focus:border-[#e5a93c] light:focus:border-amber-600 focus:ring-2 focus:ring-[#e5a93c]/20 light:focus:ring-amber-500/20 transition-all"
                         />
-                        <Mail className="w-4 h-4 text-white/40 light:text-slate-400 absolute left-3 top-3 pointer-events-none" />
+                        <Mail className="w-4 h-4 text-white/40 light:text-stone-500 absolute left-3 top-3 pointer-events-none" />
                       </div>
                     </div>
                   </div>
-
-                
 
                   <div>
                     <textarea
@@ -528,7 +523,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                       rows={3}
                       placeholder="Write your message here"
                       required
-                      className="w-full p-3 rounded-xl bg-black/30 light:bg-white border border-white/20 light:border-[#79747e]/40 text-xs sm:text-sm text-white light:text-slate-900 placeholder:text-white/30 light:placeholder:text-slate-400 focus:outline-none focus:border-[#e5a93c] light:focus:border-[#b45309] focus:ring-2 focus:ring-[#e5a93c]/20 transition-all resize-none min-h-[82px] sm:min-h-[92px]"
+                      className="w-full p-3 rounded-xl bg-black/30 light:bg-[#fbf9f5] border border-white/20 light:border-amber-900/20 text-xs sm:text-sm text-white light:text-stone-900 placeholder:text-white/30 light:placeholder:text-stone-400 focus:outline-none focus:border-[#e5a93c] light:focus:border-amber-600 focus:ring-2 focus:ring-[#e5a93c]/20 light:focus:ring-amber-500/20 transition-all resize-none min-h-[82px] sm:min-h-[92px]"
                     />
                   </div>
 
@@ -536,15 +531,15 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                     <motion.div
                       initial={{ opacity: 0, y: -2 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 light:text-rose-700 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+                        <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 light:text-rose-600" />
                         <span>{formError}</span>
                       </div>
                       <a
                         href={getMailtoFallbackUrl(formData)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-white text-[11px] font-semibold transition-all shrink-0 underline"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-white light:text-stone-900 text-[11px] font-semibold transition-all shrink-0 underline"
                       >
                         <Mail className="w-3.5 h-3.5" />
                         <span>Open in Mail App</span>
@@ -554,12 +549,10 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
 
                   {/* Form Actions: Supporting Text + M3 Filled Button */}
                   <div className="flex items-center justify-between gap-2 pt-1">
-                  
-
                     <button
                       type="submit"
                       disabled={formStatus === 'submitting'}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#e5a93c] hover:bg-[#f59e0b] active:scale-[0.98] disabled:opacity-70 text-black text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer focus:outline-none"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#e5a93c] hover:bg-[#f59e0b] light:bg-amber-600 light:hover:bg-amber-700 light:text-white active:scale-[0.98] disabled:opacity-70 text-black text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer focus:outline-none"
                     >
                       {formStatus === 'submitting' ? (
                         <>
@@ -582,16 +575,16 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
       </motion.div>
 
       {/* Material 3 Bottom Footer ("cc") */}
-      <footer className="relative z-10 w-full max-w-5xl lg:max-w-6xl mx-auto pt-3 pb-2 border-t border-white/[0.08] light:border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-400 mt-auto">
+      <footer className="relative z-10 w-full max-w-5xl lg:max-w-6xl mx-auto pt-3 pb-2 border-t border-white/[0.08] light:border-amber-900/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-400 light:text-stone-600 mt-auto">
         <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2">
-          <span className="text-slate-400 light:text-black font-semibold">© {new Date().getFullYear()} Sivodayan Sujeevakumar</span>
-          <span className="hidden sm:inline text-white/20 light:text-slate-500">-</span>
-          <span className="text-white/80 light:text-[#0f172a] font-bold">Computer Science &amp; Engineering</span>
+          <span className="text-slate-400 light:text-stone-900 font-semibold">© {new Date().getFullYear()} Sivodayan Sujeevakumar</span>
+          <span className="hidden sm:inline text-white/20 light:text-stone-400">-</span>
+          <span className="text-white/80 light:text-stone-800 font-bold">Computer Science &amp; Engineering</span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400 light:text-black font-semibold">
-          <span className="light:text-[#0f172a]">University of Moratuwa</span>
-          <span className="text-[#e5a93c] light:text-[#9a3412] font-extrabold">Colombo, LK</span>
+        <div className="flex items-center gap-2 text-xs text-slate-400 light:text-stone-600 font-semibold">
+          <span className="light:text-stone-800">University of Moratuwa</span>
+          <span className="text-[#e5a93c] light:text-amber-700 font-extrabold">Colombo, LK</span>
         </div>
       </footer>
     </section>
