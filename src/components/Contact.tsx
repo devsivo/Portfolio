@@ -294,7 +294,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
               className="p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/[0.06] light:border-amber-900/15 shadow-sm transition-all duration-150 flex items-center justify-between cursor-pointer focus:outline-none"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-[#382e1e] light:bg-amber-100/90 text-[#e5a93c] light:text-amber-800 border light:border-amber-300/40 flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[#382e1e] light:bg-amber-100/90 text-[#e5a93c] light:text-amber-800 flex items-center justify-center shrink-0 shadow-sm">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -349,7 +349,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
               className="p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/[0.06] light:border-amber-900/15 shadow-sm transition-all duration-150 flex items-center justify-between cursor-pointer focus:outline-none"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-[#1b3724] light:bg-emerald-100/90 text-emerald-400 light:text-emerald-800 border light:border-emerald-300/40 flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[#1b3724] light:bg-emerald-100/90 text-emerald-400 light:text-emerald-800 flex items-center justify-center shrink-0 shadow-sm">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
