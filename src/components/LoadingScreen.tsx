@@ -10,21 +10,38 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    let isMounted = true;
     const startTime = Date.now();
-    const duration = 3200; // Cinematic presentation duration for initial assets & circuit flash
+    // Smooth placeholder duration: 950ms if cached/ready, dynamically tracks window load
+    let targetDuration = document.readyState === 'complete' ? 950 : 1500;
+
+    const handleWindowLoad = () => {
+      targetDuration = Math.min(targetDuration, Date.now() - startTime + 300);
+    };
+
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', handleWindowLoad, { once: true });
+    }
 
     const interval = setInterval(() => {
+      if (!isMounted) return;
       const elapsed = Date.now() - startTime;
-      const current = Math.min(100, Math.floor((elapsed / duration) * 100));
+      const current = Math.min(100, Math.floor((elapsed / targetDuration) * 100));
       setProgress(current);
 
-      if (elapsed >= duration) {
+      if (current >= 100) {
         clearInterval(interval);
-        setTimeout(onComplete, 350);
+        setTimeout(() => {
+          if (isMounted) onComplete();
+        }, 120);
       }
-    }, 30);
+    }, 25);
 
-    return () => clearInterval(interval);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+      window.removeEventListener('load', handleWindowLoad);
+    };
   }, [onComplete]);
 
   return (

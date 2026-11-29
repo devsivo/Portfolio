@@ -26,7 +26,7 @@ const shouldSkipIntro = () => {
     if (params.get('noloading') === '1' || params.get('intro') === '0') return true;
     const ua = navigator.userAgent || '';
     if (/lighthouse|headlesschrome|chrome-lighthouse|bot|crawl|spider/i.test(ua)) return true;
-    return Boolean(sessionStorage.getItem('sivo_assets_loaded'));
+    return false; // Use the loading screen as placeholder when loading the page
   } catch (_) {
     return false;
   }
@@ -467,7 +467,13 @@ export const App: React.FC = () => {
       <div className="page-container">
         <main>
           <Hero isIntroDone={isIntroDone} theme={theme} />
-          <Suspense fallback={<div className="min-h-[400px]" />}>
+          <Suspense
+            fallback={
+              <div className="w-full py-20 flex items-center justify-center min-h-[350px]">
+                <div className="w-8 h-8 rounded-full border-2 border-[#e5a93c] border-t-transparent animate-spin" />
+              </div>
+            }
+          >
             <Projects />
             <SkillsShowcase theme={theme} />
             <Experience theme={theme} />
