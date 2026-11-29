@@ -471,6 +471,16 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
         touchAction: 'manipulation',
       }}
     >
+      <img
+        src={imageSrc}
+        alt="Sivodayan Sujeevakumar"
+        loading="eager"
+        decoding="async"
+        className="w-full h-full object-cover rounded-2xl shadow-2xl block pointer-events-none"
+        style={{
+          borderRadius: `${borderRadius}px`,
+        }}
+      />
       <canvas
         ref={canvasRef}
         className="pointer-events-none absolute"

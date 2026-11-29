@@ -25,26 +25,73 @@ export default async function handler(req, res) {
 
     const subjectLine = subject?.trim() || `Portfolio Contact from ${String(name).trim()}`;
 
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        'User-Agent': 'Vercel-Serverless/1.0',
-      },
-      body: JSON.stringify({
-        access_key: accessKey,
-        name,
-        email,
-        replyto: email,
-        subject: subjectLine,
-        message,
-        from_name: `${name} (via Sivodayan Portfolio)`,
-      }),
-    });
+    // 1. Primary delivery: Web3Forms via server-to-server dispatch
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          'User-Agent': 'Vercel-Serverless/1.0',
+        },
+        signal: AbortSignal.timeout(5000),
+        body: JSON.stringify({
+          access_key: accessKey,
+          name,
+          email,
+          replyto: email,
+          subject: subjectLine,
+          message,
+          from_name: `${name} (via Sivodayan Portfolio)`,
+        }),
+      });
 
-    const data = await response.json();
-    return res.status(response.status).json(data);
+      const data = await response.json().catch(() => null);
+      if (response.ok && data && data.success) {
+        return res.status(200).json(data);
+      }
+      console.warn('Web3Forms returned non-success, trying server-side FormSubmit fallback:', data);
+    } catch (w3Err) {
+      console.warn('Web3Forms failed or timed out, trying FormSubmit fallback:', w3Err);
+    }
+
+    // 2. Secondary delivery: FormSubmit server-to-server gateway fallback
+    try {
+      const fsResponse = await fetch('https://formsubmit.co/ajax/sivodayan18@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Referer: 'https://sivodayan.devs.surf/',
+          Origin: 'https://sivodayan.devs.surf',
+          'User-Agent': 'Vercel-Serverless/1.0',
+        },
+        signal: AbortSignal.timeout(6000),
+        body: JSON.stringify({
+          name,
+          email,
+          _subject: subjectLine,
+          message,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const fsData = await fsResponse.json().catch(() => null);
+      if (fsData && (fsData.success === 'true' || fsData.success === true)) {
+        return res.status(200).json({
+          success: true,
+          message: 'Message delivered successfully via FormSubmit fallback!',
+        });
+      }
+    } catch (fsErr) {
+      console.warn('Server-side FormSubmit fallback also failed:', fsErr);
+    }
+
+    return res.status(502).json({
+      success: false,
+      message: 'Email gateways currently unavailable. Please try again or use direct email.',
+    });
   } catch (error) {
     console.error('Error handling contact form submission:', error);
     return res.status(500).json({

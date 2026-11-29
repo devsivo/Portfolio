@@ -1,6 +1,10 @@
 /**
  * SMTP and Email API Service for Portfolio Contact Form
- * Supports EmailJS, Web3Forms, Custom SMTP endpoints, and instant AJAX SMTP gateway.
+ * Robust multi-tier delivery:
+ * 1. Same-origin serverless endpoint /api/contact (Vercel serverless / Vite dev middleware)
+ * 2. Remote production serverless endpoint https://sivodayan.devs.surf/api/contact (CORS-enabled)
+ * 3. Direct FormSubmit AJAX gateway fallback
+ * 4. Direct Web3Forms fallback
  */
 
 export interface ContactMessagePayload {
@@ -18,6 +22,7 @@ export interface SmtpSendResult {
 }
 
 const RECIPIENT_EMAIL = 'sivodayan18@gmail.com';
+const PRODUCTION_API_URL = 'https://sivodayan.devs.surf/api/contact';
 
 export function getMailtoFallbackUrl(payload: ContactMessagePayload): string {
   const { name, email, subject, message } = payload;
@@ -40,7 +45,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
   const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '603b1bde-ad42-4b56-91c0-3f8d5f1d2b00';
   const customSmtpEndpoint = import.meta.env.VITE_SMTP_API_ENDPOINT;
 
-  // 1. Try Vercel Serverless Function (/api/contact) - delivers via Web3Forms without domain TLD blocks
+  // 1. Primary: Same-origin /api/contact (Vercel serverless function & Vite dev middleware)
   try {
     const response = await fetch('/api/contact', {
       method: 'POST',
@@ -48,7 +53,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(5000),
       body: JSON.stringify({
         name,
         email,
@@ -63,15 +68,48 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
         return {
           success: true,
           provider: 'web3forms',
-          message: 'Message delivered directly to your inbox!',
+          message: 'Message delivered directly to my inbox!',
         };
       }
     }
   } catch (err) {
-    console.warn('/api/contact endpoint unavailable, attempting direct providers:', err);
+    console.warn('/api/contact endpoint unavailable, trying secondary fallbacks:', err);
   }
 
-  // 2. Try EmailJS (SMTP Server / Gmail Integration) if configured
+  // 2. Secondary: Remote production serverless endpoint with CORS (for localhost or external hosts)
+  if (typeof window !== 'undefined' && !window.location.origin.includes('sivodayan.devs.surf')) {
+    try {
+      const response = await fetch(PRODUCTION_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        signal: AbortSignal.timeout(6000),
+        body: JSON.stringify({
+          name,
+          email,
+          subject: subjectLine,
+          message,
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json().catch(() => null);
+        if (data && data.success) {
+          return {
+            success: true,
+            provider: 'web3forms',
+            message: 'Message delivered directly to my inbox!',
+          };
+        }
+      }
+    } catch (err) {
+      console.warn('Production serverless fallback failed, attempting direct gateways:', err);
+    }
+  }
+
+  // 3. Optional EmailJS integration if configured via environment variables
   if (emailJsServiceId && emailJsTemplateId && emailJsPublicKey) {
     try {
       const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
@@ -105,41 +143,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     }
   }
 
-  // 2. Try Web3Forms SMTP Gateway if access key is provided
-  if (web3FormsKey) {
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        signal: AbortSignal.timeout(4000),
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          name,
-          email,
-          replyto: email,
-          subject: subjectLine,
-          message,
-          from_name: `${name} (via Sivodayan Portfolio)`,
-        }),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        return {
-          success: true,
-          provider: 'web3forms',
-          message: 'Message delivered via Web3Forms SMTP gateway.',
-        };
-      }
-    } catch (err) {
-      console.warn('Web3Forms dispatch failed, attempting next provider:', err);
-    }
-  }
-
-  // 3. Try Custom SMTP Endpoint if provided
+  // 4. Custom SMTP endpoint if configured
   if (customSmtpEndpoint) {
     try {
       const response = await fetch(customSmtpEndpoint, {
@@ -167,36 +171,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     }
   }
 
-  // 4. Try ShipMyForm Instant SMTP Gateway (Fast sub-2s direct delivery)
-  try {
-    const response = await fetch(`https://shipmyform.com/to/${RECIPIENT_EMAIL}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      signal: AbortSignal.timeout(6000),
-      body: JSON.stringify({
-        name,
-        email,
-        subject: subjectLine,
-        message,
-      }),
-    });
-
-    const data = await response.json().catch(() => null);
-    if (response.ok && data && (data.ok === true || data.success === true)) {
-      return {
-        success: true,
-        provider: 'shipmyform',
-        message: 'Message delivered directly to your inbox!',
-      };
-    }
-  } catch (err) {
-    console.warn('ShipMyForm instant gateway failed, attempting FormSubmit fallback:', err);
-  }
-
-  // 5. Direct AJAX SMTP Gateway (FormSubmit direct submission to recipient)
+  // 5. Direct FormSubmit AJAX gateway fallback
   try {
     const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
       method: 'POST',
@@ -204,7 +179,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(7000),
       body: JSON.stringify({
         name,
         email,
@@ -221,37 +196,47 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
       return {
         success: true,
         provider: 'formsubmit',
-        message: 'Message delivered directly to your inbox!',
+        message: 'Message delivered directly to my inbox!',
         activationNeeded: false,
       };
     }
-
-    if (
-      data &&
-      typeof data.message === 'string' &&
-      data.message.toLowerCase().includes('activation')
-    ) {
-      return {
-        success: true,
-        provider: 'formsubmit',
-        message:
-          "Activation email sent to sivodayan18@gmail.com. Please click the 'Activate Form' link in your inbox once to complete setup.",
-        activationNeeded: true,
-      };
-    }
-
-    if (data && data.message) {
-      throw new Error(data.message);
-    }
   } catch (err: any) {
-    if (err?.name === 'AbortError' || err?.name === 'TimeoutError' || (typeof err?.message === 'string' && err.message.toLowerCase().includes('timeout'))) {
-      throw new Error('Connection timed out. Please check your network and try again.');
-    }
-    if (err?.message && !err.message.includes('fetch')) {
-      throw err;
-    }
     console.warn('FormSubmit direct gateway failed:', err);
   }
 
-  throw new Error('Unable to transmit directly over the network. Please verify your connection or try again.');
+  // 6. Direct Web3Forms submission fallback
+  if (web3FormsKey) {
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        signal: AbortSignal.timeout(4000),
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          name,
+          email,
+          replyto: email,
+          subject: subjectLine,
+          message,
+          from_name: `${name} (via Sivodayan Portfolio)`,
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+      if (result && result.success) {
+        return {
+          success: true,
+          provider: 'web3forms',
+          message: 'Message delivered via Web3Forms gateway.',
+        };
+      }
+    } catch (err) {
+      console.warn('Direct Web3Forms dispatch failed:', err);
+    }
+  }
+
+  throw new Error('Connection timed out. Please check your network or click "Open in Mail App" to send directly.');
 }
