@@ -90,21 +90,7 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
           transition={{ type: 'spring', stiffness: 380, damping: 26 }}
           className="fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-40 select-none flex items-center"
         >
-          <AnimatePresence>
-            {isHovered && (
-              <motion.div
-                initial={{ opacity: 0, x: 10, scale: 0.9 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 10, scale: 0.9 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute right-14 px-3 py-1.5 rounded-full bg-black/85 light:bg-white/95 text-white light:text-slate-900 border border-white/15 light:border-slate-300 text-xs font-mono font-semibold shadow-[0_8px_25px_rgba(0,0,0,0.5)] backdrop-blur-md whitespace-nowrap pointer-events-none flex items-center gap-1.5"
-              >
-                <span>Back to top</span>
-                <span className="text-[#e5a93c] light:text-[#b45309]">•</span>
-                <span className="text-[#e5a93c] light:text-[#b45309] font-bold">{scrollPercent}%</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
+         
 
           <motion.button
             ref={buttonRef}
@@ -115,8 +101,7 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
             onMouseLeave={handleMouseLeave}
             style={{ x: smoothMagnetX, y: smoothMagnetY }}
             whileTap={{ scale: 0.92 }}
-            aria-label={`Back to top, ${scrollPercent}% scrolled`}
-            title="Back to top"
+           
             className="group relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 min-w-[44px] min-h-[44px] touch-manipulation rounded-full bg-black/60 hover:bg-black/90 light:bg-white/85 light:hover:bg-white text-white light:text-slate-900 border border-white/20 hover:border-[#e5a93c]/60 light:border-slate-300 light:hover:border-[#b45309]/60 backdrop-blur-md shadow-[0_8px_25px_rgba(0,0,0,0.45)] hover:shadow-[0_0_28px_rgba(229,169,60,0.38)] transition-colors duration-300 cursor-pointer"
           >
             <div className="absolute inset-0 rounded-full bg-[#e5a93c]/25 light:bg-[#b45309]/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10 scale-125" />
