@@ -107,7 +107,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       </div>
 
       <div
-        className="relative z-20 flex flex-col items-center w-64 max-w-[calc(100vw-2rem)] px-6 py-5 mx-4 rounded-xl bg-[#090b10]/85 border border-[#e5a93c]/30 shadow-[0_0_50px_rgba(229,169,60,0.18)] backdrop-blur-md"
+        className="relative z-20 flex flex-col items-center w-72 max-w-[calc(100vw-2rem)] px-6 py-5 mx-4 rounded-xl bg-[#090b10]/85 border border-[#e5a93c]/30 shadow-[0_0_50px_rgba(229,169,60,0.18)] backdrop-blur-md"
       >
         <div className="text-center mb-3.5">
           <div className="font-anton text-base tracking-wider text-white">
@@ -116,7 +116,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         </div>
 
         {/* Cyber Digit Readout */}
-        <div className="relative w-full px-4 py-2.5 rounded-lg bg-black/55 border border-[#e5a93c]/25 flex flex-col items-center justify-center overflow-hidden">
+        <div className="relative w-full px-4 py-3.5 rounded-lg bg-black/55 border border-[#e5a93c]/25 flex flex-col items-center justify-center overflow-hidden">
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -130,10 +130,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           <span className="absolute bottom-1 right-1 w-[7px] h-[7px] border-b-[1.5px] border-r-[1.5px] border-[#e5a93c]" />
 
           <div className="relative flex items-baseline justify-center gap-1 leading-none">
-            <span className="font-mono text-4xl leading-10 font-bold tracking-[0.14em] tabular-nums bg-gradient-to-r from-[#fde68a] via-[#e5a93c] to-[#ff087b] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(229,169,60,0.45)]">
+            <span className="font-mono text-6xl leading-none font-bold tracking-[0.1em] tabular-nums bg-gradient-to-r from-[#fde68a] via-[#e5a93c] to-[#ff087b] bg-clip-text text-transparent drop-shadow-[0_0_14px_rgba(229,169,60,0.5)]">
               {String(progress).padStart(3, '0')}
             </span>
-            <span className="font-mono text-xs font-semibold text-[#ff087b] tracking-wider">
+            <span className="font-mono text-lg leading-7 font-bold text-[#ff087b] tracking-wider">
               %
             </span>
           </div>
