@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import CircuitFlash from './CircuitFlash';
+import CircuitFlash, { CircuitFlashHandle } from './CircuitFlash';
 
 export interface LoadingScreenProps {
   onComplete: () => void;
@@ -17,10 +17,11 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
   const completedRef = useRef(false);
+  const circuitRef = useRef<CircuitFlashHandle>(null);
 
   const [progress, setProgress] = useState(() => {
     const elapsed = Math.max(0, Date.now() - getInitialStartTime());
-    const estimatedDuration = typeof document !== 'undefined' && document.readyState === 'complete' ? 950 : 1500;
+    const estimatedDuration = typeof document !== 'undefined' && document.readyState === 'complete' ? 2100 : 2500;
     return Math.min(92, Math.floor((elapsed / estimatedDuration) * 100));
   });
 
@@ -34,8 +35,15 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   useEffect(() => {
     let isMounted = true;
     const startTime = getInitialStartTime();
-    // Smooth duration continuing from initial HTML paint, dynamically tracking window load
-    let targetDuration = document.readyState === 'complete' ? 950 : 1500;
+    // Allow enough presentation time so the CircuitFlash globe/radar background is clearly visible
+    let targetDuration = document.readyState === 'complete' ? 2100 : 2500;
+
+    // Fire an initial pulse radiating out from behind the center readout
+    const flashTimer = setTimeout(() => {
+      if (isMounted) {
+        circuitRef.current?.flash(0.5, 0.5);
+      }
+    }, 80);
 
     const triggerComplete = () => {
       if (!isMounted || completedRef.current) return;
@@ -44,7 +52,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     };
 
     const handleWindowLoad = () => {
-      targetDuration = Math.min(targetDuration, Math.max(700, Date.now() - startTime + 250));
+      targetDuration = Math.min(targetDuration, Math.max(1800, Date.now() - startTime + 600));
     };
 
     if (document.readyState !== 'complete') {
@@ -59,12 +67,13 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
       if (current >= 100) {
         clearInterval(interval);
-        setTimeout(triggerComplete, 120);
+        setTimeout(triggerComplete, 140);
       }
     }, 25);
 
     return () => {
       isMounted = false;
+      clearTimeout(flashTimer);
       clearInterval(interval);
       window.removeEventListener('load', handleWindowLoad);
     };
@@ -82,16 +91,20 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       initial={false}
       exit={{ opacity: 0, transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] } }}
     >
-      <motion.div
-        className="absolute inset-0 w-full h-full pointer-events-auto"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-      >
+      <div className="absolute inset-0 w-full h-full pointer-events-auto">
         <CircuitFlash
+          ref={circuitRef}
           colors={["#e5a93c", "#ff087b"]}
+          backgroundColor="#07080b"
+          intro={false}
+          brightness={1.35}
+          glow={1.3}
+          grid={1.35}
+          twinkle={1.4}
+          signals={1.5}
+          points={28}
         />
-      </motion.div>
+      </div>
 
       <div
         className="relative z-20 flex flex-col items-center w-64 max-w-[calc(100vw-2rem)] px-6 py-5 mx-4 rounded-xl bg-[#090b10]/85 border border-[#e5a93c]/30 shadow-[0_0_50px_rgba(229,169,60,0.18)] backdrop-blur-md"

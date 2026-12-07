@@ -195,7 +195,7 @@
             return;
           }
           var elapsed = Date.now() - (window.__sivoLoaderStart || Date.now());
-          var val = Math.min(92, Math.floor((elapsed / 1400) * 100));
+          var val = Math.min(92, Math.floor((elapsed / 2100) * 100));
           el.textContent = String(val).padStart(3, '0');
         }, 30);
       })();
