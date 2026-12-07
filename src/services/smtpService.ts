@@ -9,7 +9,7 @@ export interface ContactMessagePayload {
 
 export interface SmtpSendResult {
   success: boolean;
-  provider: 'emailjs' | 'web3forms' | 'custom-smtp' | 'shipmyform' | 'formsubmit';
+  provider: 'emailjs' | 'web3forms' | 'custom-smtp' | 'formsubmit';
   message: string;
   activationNeeded?: boolean;
 }

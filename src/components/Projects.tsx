@@ -3,10 +3,6 @@ import { motion } from 'framer-motion';
 import TextEngine from 'spring-text-engine';
 import GlitchHeading from './GlitchHeading';
 
-export interface ProjectsProps {
-  theme?: 'dark' | 'light';
-}
-
 interface ProjectData {
   id: string;
   title: string;
@@ -220,7 +216,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   );
 };
 
-export const Projects: React.FC<ProjectsProps> = () => {
+export const Projects: React.FC = () => {
   return (
     <section className="section relative w-full min-h-0 flex flex-col justify-start pt-3 sm:pt-5 pb-8 sm:pb-12" id="projects">
       <motion.div

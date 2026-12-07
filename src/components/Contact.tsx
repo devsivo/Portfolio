@@ -14,7 +14,6 @@ import {
   Download,
   FileText,
   User,
-  Sparkles,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -26,7 +25,6 @@ import { sendContactMessage, getMailtoFallbackUrl } from '../services/smtpServic
 import { dynaura } from 'dynaura';
 
 export interface ContactProps {
-  onShowToast?: (msg: string) => void;
   theme?: 'dark' | 'light';
 }
 
@@ -37,7 +35,7 @@ interface FormData {
   message: string;
 }
 
-export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' }) => {
+export const Contact: React.FC<ContactProps> = ({ theme = 'dark' }) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<FormData>({
@@ -49,7 +47,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [isSlowSending, setIsSlowSending] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [sendProvider, setSendProvider] = useState<string | null>(null);
   const [activationNeeded, setActivationNeeded] = useState<boolean>(false);
 
   const formRef = React.useRef<HTMLFormElement>(null);
@@ -122,7 +119,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
         message,
       });
 
-      setSendProvider(result.provider);
       setActivationNeeded(Boolean(result.activationNeeded));
       setFormStatus('success');
 
@@ -164,7 +160,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
     setFormData({ name: '', email: '', subject: '', message: '' });
     setFormStatus('idle');
     setFormError(null);
-    setSendProvider(null);
     setActivationNeeded(false);
   };
 

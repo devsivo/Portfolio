@@ -87,7 +87,6 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
 
   const [maxScroll, setMaxScroll] = useState<number>(0);
   const [isOverflowing, setIsOverflowing] = useState<boolean>(true);
-  const [activeIndex, setActiveIndex] = useState<number>(0);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -140,50 +139,9 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
     };
   }, [calculateDistance]);
 
-
-
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', (latest) => {
-      if (latest < 0.38) {
-        setActiveIndex(0);
-      } else if (latest < 0.72) {
-        setActiveIndex(1);
-      } else {
-        setActiveIndex(2);
-      }
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress]);
-
   // Inset bounds so first and last cards pause briefly before unpinning
   const rawX = useTransform(scrollYProgress, [0.03, 0.97], [0, -maxScroll], { clamp: true });
   const smoothX = useSpring(rawX, { damping: 36, stiffness: 280, mass: 0.08, restDelta: 0.001 });
-
-  const scrollToMilestone = (index: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const startY = scrollTop + rect.top;
-    const totalScrollableDistance = containerRef.current.offsetHeight - window.innerHeight;
-    const targets = [0.04, 0.5, 0.96];
-    const targetY = startY + targets[index] * totalScrollableDistance;
-    if ((window as any).lenis) {
-      (window as any).lenis.scrollTo(targetY, {
-        duration: 1.25,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      });
-    } else {
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-    }
-  };
-
-  const milestones = [
-    { id: 0, label: 'Secondary Education', place: 'Jaffna Hindu College' },
-    { id: 1, label: 'B.Sc. Engineering', place: 'University of Moratuwa' },
-    { id: 2, label: 'TRCSL Volunteer', place: 'Kopay Christian College' },
-  ];
-
- 
 
   return (
     <section

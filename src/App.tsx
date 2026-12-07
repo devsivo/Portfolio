@@ -38,7 +38,6 @@ if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
 
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(() => !shouldSkipIntro());
   const [isIntroDone, setIsIntroDone] = useState<boolean>(() => shouldSkipIntro());
   const asciiStreamRef = useRef<AsciiStreamRef>(null);
@@ -426,13 +425,6 @@ export const App: React.FC = () => {
     
   };
 
-  const showToast = (msg: string) => {
-    setToastMsg(msg);
-    setTimeout(() => {
-      setToastMsg((cur) => (cur === msg ? null : cur));
-    }, 2200);
-  };
-
   return (
     <>
       <AnimatePresence>
@@ -488,7 +480,7 @@ export const App: React.FC = () => {
             <Projects />
             <SkillsShowcase theme={theme} />
             <Experience theme={theme} />
-            <Contact onShowToast={showToast} theme={theme} />
+            <Contact theme={theme} />
           </Suspense>
         </main>
       </div>

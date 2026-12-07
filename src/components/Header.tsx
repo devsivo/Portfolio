@@ -78,28 +78,7 @@ const mobileNavItemVariants: Variants = {
   },
 };
 
-const mobileFooterVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: -6,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.25,
-      ease: [0.16, 1, 0.3, 1] as const,
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: -4,
-    transition: { duration: 0.12 },
-  },
-};
-
 export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
-  const [timeStr, setTimeStr] = useState<string>('--:--');
   const [activeSection, setActiveSection] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.replace('#', '');
@@ -115,22 +94,6 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const headerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const updateTime = () => {
-      const opts: Intl.DateTimeFormatOptions = {
-        timeZone: 'Asia/Colombo',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true,
-      };
-      setTimeStr(new Intl.DateTimeFormat([], opts).format(new Date()));
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const sectionIds = ['about', 'projects', 'skills', 'experience', 'contact'];

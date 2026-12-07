@@ -9,8 +9,6 @@ export interface BackToTopProps {
 /** Floating scroll-to-top button with a progress ring and magnetic hover offset. */
 export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
   const [isVisible, setIsVisible] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [scrollPercent, setScrollPercent] = useState(0);
 
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -27,15 +25,10 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
       setIsVisible(latest > threshold);
     });
 
-    const unsubscribeProgress = scrollYProgress.on('change', (latest) => {
-      setScrollPercent(Math.round(latest * 100));
-    });
-
     return () => {
       unsubscribeScroll();
-      unsubscribeProgress();
     };
-  }, [scrollY, scrollYProgress, threshold]);
+  }, [scrollY, threshold]);
 
   const magnetX = useMotionValue(0);
   const magnetY = useMotionValue(0);
@@ -56,11 +49,6 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
   const handleMouseLeave = () => {
     magnetX.set(0);
     magnetY.set(0);
-    setIsHovered(false);
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
   };
 
   const scrollToTop = () => {
@@ -102,7 +90,6 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
             type="button"
             onClick={scrollToTop}
             onMouseMove={handleMouseMove}
-            onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
             style={{ x: smoothMagnetX, y: smoothMagnetY }}
             whileTap={{ scale: 0.92 }}
