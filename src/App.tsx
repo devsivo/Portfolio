@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef, Suspense, lazy } from 'react';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Lenis from 'lenis';
@@ -51,7 +51,7 @@ export const App: React.FC = () => {
     }
   }, [isIntroDone]);
 
-  const handleLoadingComplete = () => {
+  const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
     try {
       sessionStorage.setItem('sivo_assets_loaded', 'true');
@@ -59,7 +59,13 @@ export const App: React.FC = () => {
     setTimeout(() => {
       setIsIntroDone(true);
     }, 180);
-  };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isLoading) {
+      document.getElementById('initial-page-loader')?.remove();
+    }
+  }, [isLoading]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -68,21 +74,19 @@ export const App: React.FC = () => {
     const initial = themeParam || saved || 'dark';
     setTheme(initial);
     document.documentElement.setAttribute('data-theme', initial);
+  }, []);
 
-    if (shouldSkipIntro()) {
-      setIsLoading(false);
-      setIsIntroDone(true);
-    }
-
+  useEffect(() => {
+    if (!isLoading) return;
     // Allow closing early via ESC
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isLoading) {
+      if (e.key === 'Escape') {
         handleLoadingComplete();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isLoading]);
+  }, [isLoading, handleLoadingComplete]);
 
   // Smooth scroll instance lifecycle (Lenis)
   useEffect(() => {
