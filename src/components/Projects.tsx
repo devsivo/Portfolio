@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import TextEngine from 'spring-text-engine';
 import GlitchHeading from './GlitchHeading';
@@ -8,6 +8,7 @@ interface ProjectData {
   title: string;
   tag: string;
   desc: string;
+  highlights: string[];
   tags: string[];
   image: string;
   imageAlt?: string;
@@ -22,6 +23,11 @@ const PROJECTS_DATA: ProjectData[] = [
     image: 'assets/images/projects/floodguard.png',
     imageAlt: 'FloodGuard Node & FastAPI ML Live Telemetry Interface',
     desc: 'Multi-node early warning telemetry dashboard engineered by Team Void Warriors to monitor waterways. Ultrasonic sensors on ESP32 & Arduino stream live hydrometric trends and SMS alerts over GSM.',
+    highlights: [
+      'ESP32 & Arduino ultrasonic water-level sensing nodes',
+      'Live hydrometric trend forecasting via FastAPI ML',
+      'Automated GSM SIM800L SMS alerts streamed over MQTT',
+    ],
     tags: ['ESP32', 'FastAPI ML', 'Arduino', 'GSM SIM800L', 'MQTT', 'C++'],
     links: [
       { label: 'View Source  ↗', href: 'https://github.com/devsivo/Flood-Alert-System' },
@@ -35,6 +41,11 @@ const PROJECTS_DATA: ProjectData[] = [
     image: 'assets/images/projects/kopay_college.jpg',
     imageAlt: 'J/Kopay Christian College Official Website Concept',
     desc: 'Performant modern web portal built with React 19 and Tailwind CSS for J/Kopay Christian College (est. 1852 in Jaffna), featuring academic performance boards, faculty gallery, and event calendar.',
+    highlights: [
+      'Official digital portal for J/Kopay Christian College (est. 1852)',
+      'Academic performance boards, faculty gallery & event calendar',
+      'Fast responsive delivery powered by React 19, TypeScript & Vite',
+    ],
     tags: ['React 19', 'Tailwind CSS', 'Vite', 'TypeScript'],
     links: [
       { label: 'View Source  ↗', href: 'https://github.com/devsivo/KCC-Project' },
@@ -48,6 +59,11 @@ const PROJECTS_DATA: ProjectData[] = [
     image: 'assets/images/projects/uom_redesign.jpg',
     imageAlt: 'University of Moratuwa Portal Concept Redesign',
     desc: 'Responsive concept redesign for the official University of Moratuwa website, featuring a frosted-glass navigation system, fluid faculty explorer, and seamless responsive scaling.',
+    highlights: [
+      'Frosted-glass navigation bar with streamlined campus links',
+      'Interactive faculty & department explorer hierarchy',
+      'Adaptive layout engineered for mobile and desktop viewports',
+    ],
     tags: ['HTML5', 'Modern CSS', 'JavaScript', 'UI/UX'],
     links: [
       { label: 'View Source  ↗', href: 'https://github.com/devsivo/UoM-Redesign' },
@@ -61,6 +77,11 @@ const PROJECTS_DATA: ProjectData[] = [
     image: 'assets/images/projects/mora_travels.jpg',
     imageAlt: 'MORA Travels Tour & Route Planning Platform',
     desc: 'Interactive travel and expedition log interface designed for university student club trips, featuring visual itinerary cards, route checkpoints, and packing lists.',
+    highlights: [
+      'Visual itinerary cards built for student club expeditions',
+      'Structured route checkpoints and trip milestone tracking',
+      'Integrated excursion packing checklists with clean CSS3 UI',
+    ],
     tags: ['HTML5', 'CSS3', 'JavaScript'],
     links: [
       { label: 'View Source  ↗', href: 'https://github.com/devsivo/MORA-Travels' },
@@ -77,7 +98,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const shineRef = useRef<HTMLDivElement | null>(null);
   const rafId = useRef<number>(0);
-  const [showAllTags, setShowAllTags] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!cardRef.current) return;
@@ -117,7 +137,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       ref={cardRef}
       data-cursor-target
       data-cursor-card
-      className="project-item !p-4 !rounded-2xl bg-black/40 hover:bg-black/65 border border-white/10 hover:border-[#e5a93c]/50 backdrop-blur-md transition-all flex flex-col justify-between h-full min-h-0 sm:min-h-[440px] lg:min-h-[460px] cursor-pointer focus:outline-none focus:ring-0"
+      className="project-item !p-4 !rounded-2xl bg-black/40 hover:bg-black/65 border border-white/10 hover:border-[#e5a93c]/50 backdrop-blur-md transition-all flex flex-col justify-between h-full cursor-pointer focus:outline-none focus:ring-0"
       style={{
         transform: 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)',
         transition: 'transform 0.15s ease-out, border-color 0.2s, background-color 0.2s',
@@ -135,9 +155,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         aria-hidden="true"
       />
 
-      <div>
+      <div className="flex flex-col">
         {project.image && (
-          <div className="project-image-wrap !mb-2 !rounded-lg overflow-hidden border border-white/10 aspect-[16/9]">
+          <div className="project-image-wrap !mb-2.5 !rounded-lg overflow-hidden border border-white/10 aspect-[16/9]">
             <img
               src={project.image}
               alt={project.imageAlt || project.title}
@@ -147,6 +167,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             <div className="project-image-overlay" />
           </div>
         )}
+
+        <div className="mb-1">
+          <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-wider text-[#e5a93c] light:text-[#b45309]">
+            {project.tag}
+          </span>
+        </div>
 
         <div className="project-header !mb-1.5 flex items-start justify-between gap-2">
           <TextEngine
@@ -162,33 +188,27 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           </TextEngine>
         </div>
 
-        <p className="project-desc !text-xs !leading-relaxed text-[#cbd5e1] light:text-slate-600 !mb-2 line-clamp-3">
+        <p className="project-desc !text-xs !leading-relaxed text-[#cbd5e1] light:text-slate-600 !mb-2.5">
           {project.desc}
         </p>
+
+        <ul className="space-y-1 mb-3 text-[11px] leading-snug text-slate-300/90 light:text-stone-700">
+          {project.highlights.map((item, idx) => (
+            <li key={idx} className="flex items-start gap-1.5">
+              <span className="mt-[5px] w-1 h-1 rounded-full bg-[#e5a93c] light:bg-[#b45309] shrink-0" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div>
+      <div className="mt-auto">
         <div className="project-tech !gap-1 !mb-2 flex flex-wrap items-center">
-          {(showAllTags ? project.tags : project.tags.slice(0, 4)).map((t, idx) => (
+          {project.tags.map((t, idx) => (
             <span key={idx} className="tech-badge !text-[10px] !px-1.5 !py-0.5 !rounded">
               {t}
             </span>
           ))}
-          {project.tags.length > 4 && (
-            <button
-              type="button"
-              data-cursor-ignore
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowAllTags(!showAllTags);
-              }}
-              className="text-[10px] font-mono text-[#e5a93c] light:text-[#b45309] hover:text-[#f3ba63] light:hover:text-amber-800 active:scale-95 bg-white/5 light:bg-slate-100 hover:bg-white/10 active:bg-[#e5a93c]/20 px-1.5 py-0.5 rounded border border-[#e5a93c]/30 light:border-amber-600/30 transition-all cursor-pointer touch-manipulation select-none self-center focus:outline-none"
-              title={showAllTags ? "Show fewer tags" : "Show more tags"}
-              aria-label={showAllTags ? "Show fewer tags" : "Show more tags"}
-            >
-              {showAllTags ? 'less' : `+${project.tags.length - 4} more`}
-            </button>
-          )}
         </div>
 
         {project.links && project.links.length > 0 && (
