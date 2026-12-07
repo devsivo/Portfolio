@@ -383,7 +383,7 @@ export const Contact: React.FC<ContactProps> = ({ theme = 'dark' }) => {
               className="grid grid-cols-2 gap-2.5"
             >
               <a
-                href="https://www.linkedin.com/in/sivodayan-sujeevakumar-8096943a4/"
+                href="https://www.linkedin.com/in/sivodayan-s"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/[0.06] light:border-amber-900/15 shadow-sm flex items-center justify-between group transition-colors"
