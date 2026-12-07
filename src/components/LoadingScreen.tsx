@@ -94,23 +94,40 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       </motion.div>
 
       <div
-        className="relative z-20 flex flex-col items-center max-w-sm px-6 py-5 mx-4 rounded-xl bg-[#090b10]/85 border border-[#e5a93c]/30 shadow-[0_0_50px_rgba(229,169,60,0.18)] backdrop-blur-md"
+        className="relative z-20 flex flex-col items-center w-64 max-w-[calc(100vw-2rem)] px-6 py-5 mx-4 rounded-xl bg-[#090b10]/85 border border-[#e5a93c]/30 shadow-[0_0_50px_rgba(229,169,60,0.18)] backdrop-blur-md"
       >
-        <div className="text-center mb-3">
+        <div className="text-center mb-3.5">
           <div className="font-anton text-base tracking-wider text-white">
             Sivodayan Sujeevakumar
           </div>
         </div>
 
-        <div className="w-48 h-1.5 bg-white/10 rounded-full overflow-hidden mb-2">
+        {/* Cyber Digit Readout */}
+        <div className="relative w-full px-4 py-2.5 rounded-lg bg-black/55 border border-[#e5a93c]/25 flex flex-col items-center justify-center overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#e5a93c] to-[#ff087b] transition-[width] duration-75 ease-out"
-            style={{ width: `${progress}%` }}
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)',
+            }}
           />
-        </div>
+          <span className="absolute top-1 left-1 w-[7px] h-[7px] border-t-[1.5px] border-l-[1.5px] border-[#e5a93c]" />
+          <span className="absolute top-1 right-1 w-[7px] h-[7px] border-t-[1.5px] border-r-[1.5px] border-[#ff087b]" />
+          <span className="absolute bottom-1 left-1 w-[7px] h-[7px] border-b-[1.5px] border-l-[1.5px] border-[#ff087b]" />
+          <span className="absolute bottom-1 right-1 w-[7px] h-[7px] border-b-[1.5px] border-r-[1.5px] border-[#e5a93c]" />
 
-        <div className="flex items-center justify-between w-48 text-[10px] font-mono text-[#71717a]">
-          <span>{progress}%</span>
+          <div className="relative flex items-baseline justify-center gap-1 leading-none">
+            <span className="font-mono text-4xl leading-10 font-bold tracking-[0.14em] tabular-nums bg-gradient-to-r from-[#fde68a] via-[#e5a93c] to-[#ff087b] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(229,169,60,0.45)]">
+              {String(progress).padStart(3, '0')}
+            </span>
+            <span className="font-mono text-xs font-semibold text-[#ff087b] tracking-wider">
+              %
+            </span>
+          </div>
+
+          <div className="relative mt-1 font-mono text-[9px] tracking-[0.24em] uppercase text-[#e5a93c]/75">
+            {progress >= 100 ? '[ READY ]' : '[ SYS.INIT ]'}
+          </div>
         </div>
 
         <button
