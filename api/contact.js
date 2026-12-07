@@ -25,7 +25,6 @@ export default async function handler(req, res) {
 
     const subjectLine = subject?.trim() || `Portfolio Contact from ${String(name).trim()}`;
 
-    // 1. Primary delivery: Web3Forms via server-to-server dispatch
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -55,7 +54,6 @@ export default async function handler(req, res) {
       console.warn('Web3Forms failed or timed out, trying FormSubmit fallback:', w3Err);
     }
 
-    // 2. Secondary delivery: FormSubmit server-to-server gateway fallback
     try {
       const fsResponse = await fetch('https://formsubmit.co/ajax/sivodayan18@gmail.com', {
         method: 'POST',

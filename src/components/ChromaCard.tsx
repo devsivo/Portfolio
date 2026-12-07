@@ -438,7 +438,6 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
     borderRadius,
   ]);
 
-  // Programmatic glitch trigger on intro completion
   useEffect(() => {
     if (triggerGlitch && materialRef.current) {
       gsap.killTweensOf(materialRef.current.uniforms.u_hover);

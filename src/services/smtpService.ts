@@ -1,11 +1,4 @@
-/**
- * SMTP and Email API Service for Portfolio Contact Form
- * Robust multi-tier delivery:
- * 1. Same-origin serverless endpoint /api/contact (Vercel serverless / Vite dev middleware)
- * 2. Remote production serverless endpoint https://sivodayan.devs.surf/api/contact (CORS-enabled)
- * 3. Direct FormSubmit AJAX gateway fallback
- * 4. Direct Web3Forms fallback
- */
+/** Contact form delivery client with ordered serverless and third-party API fallbacks. */
 
 export interface ContactMessagePayload {
   name: string;
@@ -32,9 +25,7 @@ export function getMailtoFallbackUrl(payload: ContactMessagePayload): string {
   )}`;
 }
 
-/**
- * Dispatches contact message through the best available SMTP / email API.
- */
+/** Sends a contact payload through the fallback chain until a provider accepts it. */
 export async function sendContactMessage(payload: ContactMessagePayload): Promise<SmtpSendResult> {
   const { name, email, subject, message } = payload;
   const subjectLine = subject?.trim() || `Portfolio Contact from ${name.trim()}`;
@@ -45,7 +36,6 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
   const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '603b1bde-ad42-4b56-91c0-3f8d5f1d2b00';
   const customSmtpEndpoint = import.meta.env.VITE_SMTP_API_ENDPOINT;
 
-  // 1. Primary: Same-origin /api/contact (Vercel serverless function & Vite dev middleware)
   try {
     const response = await fetch('/api/contact', {
       method: 'POST',
@@ -76,7 +66,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     console.warn('/api/contact endpoint unavailable, trying secondary fallbacks:', err);
   }
 
-  // 2. Secondary: Remote production serverless endpoint with CORS (for localhost or external hosts)
+  // Allow local previews and forks to reach the CORS-enabled production handler
   if (typeof window !== 'undefined' && !window.location.origin.includes('sivodayan.devs.surf')) {
     try {
       const response = await fetch(PRODUCTION_API_URL, {
@@ -109,7 +99,6 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     }
   }
 
-  // 3. Optional EmailJS integration if configured via environment variables
   if (emailJsServiceId && emailJsTemplateId && emailJsPublicKey) {
     try {
       const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
@@ -143,7 +132,6 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     }
   }
 
-  // 4. Custom SMTP endpoint if configured
   if (customSmtpEndpoint) {
     try {
       const response = await fetch(customSmtpEndpoint, {
@@ -171,7 +159,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     }
   }
 
-  // 5. Direct FormSubmit AJAX gateway fallback
+  // Client-side fallbacks when serverless gateways are unreachable
   try {
     const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
       method: 'POST',
@@ -204,7 +192,6 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     console.warn('FormSubmit direct gateway failed:', err);
   }
 
-  // 6. Direct Web3Forms submission fallback
   if (web3FormsKey) {
     try {
       const response = await fetch('https://api.web3forms.com/submit', {

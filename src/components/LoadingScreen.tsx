@@ -34,11 +34,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
   useEffect(() => {
     let isMounted = true;
+    // Continue progress elapsed since initial HTML paint
     const startTime = getInitialStartTime();
-    // Allow enough presentation time so the CircuitFlash globe/radar background is clearly visible
     let targetDuration = document.readyState === 'complete' ? 2100 : 2500;
 
-    // Fire an initial pulse radiating out from behind the center readout
     const flashTimer = setTimeout(() => {
       if (isMounted) {
         circuitRef.current?.flash(0.5, 0.5);
@@ -115,7 +114,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           </div>
         </div>
 
-        {/* Cyber Digit Readout */}
         <div className="relative w-full px-4 py-3.5 rounded-lg bg-black/55 border border-[#e5a93c]/25 flex flex-col items-center justify-center overflow-hidden">
           <div
             className="absolute inset-0 pointer-events-none"

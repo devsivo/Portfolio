@@ -89,13 +89,11 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   const [isOverflowing, setIsOverflowing] = useState<boolean>(true);
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
-  // Track section scroll progress to drive the horizontal pinned track
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  // Calculate horizontal translation delta based on actual card positions
   const calculateDistance = useCallback(() => {
     if (trackRef.current && wrapperRef.current) {
       const cards = trackRef.current.querySelectorAll('.rounded-2xl');
@@ -144,7 +142,6 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
 
 
 
-  // Update active milestone indicator based on normalized scroll progress
   useEffect(() => {
     const unsubscribe = scrollYProgress.on('change', (latest) => {
       if (latest < 0.38) {
@@ -158,7 +155,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
     return () => unsubscribe();
   }, [scrollYProgress]);
 
-  // Clamp mapping bounds to allow the first and last cards to rest before container unpins
+  // Inset bounds so first and last cards pause briefly before unpinning
   const rawX = useTransform(scrollYProgress, [0.03, 0.97], [0, -maxScroll], { clamp: true });
   const smoothX = useSpring(rawX, { damping: 36, stiffness: 280, mass: 0.08, restDelta: 0.001 });
 

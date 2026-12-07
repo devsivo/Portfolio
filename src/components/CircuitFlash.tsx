@@ -70,7 +70,6 @@ const h: any = {
   cn: (...classes: any[]) => classes.filter(Boolean).join(' ')
 };
 
-// JSX helper
 const l: any = {
   jsx: (type: any, props: any) => {
     const { children, key, ...rest } = props || {};

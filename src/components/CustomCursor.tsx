@@ -35,10 +35,7 @@ export interface CustomCursorProps {
   children?: React.ReactNode;
 }
 
-/**
- * Dual-layer custom cursor: a responsive primary dot tracking client coordinates,
- * coupled with a spring-lagged outer follower that snaps to the bounding box of interactive elements.
- */
+/** Dual-layer cursor with a primary tracking dot and a spring-interpolated element-snapping ring. */
 export const CustomCursor: React.FC<CustomCursorProps> = ({
   theme = 'dark',
   circleSize = 38,
@@ -71,7 +68,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const morphBgColor = theme === 'light' ? 'rgba(180, 83, 9, 0.08)' : 'rgba(229, 169, 60, 0.08)';
   const morphShadow = theme === 'light' ? '0 0 16px rgba(180, 83, 9, 0.25)' : '0 0 20px rgba(229, 169, 60, 0.3), inset 0 0 10px rgba(229, 169, 60, 0.08)';
 
-  // Active hover styles for unframed interactive elements
   const pointerBorderColor = theme === 'light' ? '#b45309' : '#e5a93c';
   const pointerBgColor = theme === 'light' ? 'rgba(180, 83, 9, 0.1)' : 'rgba(229, 169, 60, 0.14)';
   const pointerShadow = theme === 'light' ? '0 0 14px rgba(180, 83, 9, 0.25)' : '0 0 16px rgba(229, 169, 60, 0.35)';
@@ -83,22 +79,18 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const [activeEl, setActiveEl] = useState<HTMLElement | null>(null);
   const [activeTargetIdx, setActiveTargetIdx] = useState<number | null>(null);
 
-  // Raw mouse coordinates
   const rawMouseX = useMotionValue(typeof window !== 'undefined' ? window.innerWidth / 2 : 0);
   const rawMouseY = useMotionValue(typeof window !== 'undefined' ? window.innerHeight / 2 : 0);
 
-  // Primary pointer coordinates
   const dotX = useSpring(rawMouseX, { stiffness: dotStiffness, damping: dotDamping, mass: 0.1 });
   const dotY = useSpring(rawMouseY, { stiffness: dotStiffness, damping: dotDamping, mass: 0.1 });
 
-  // Follower frame coordinate targets (position & dimensions)
   const ringTargetX = useMotionValue(typeof window !== 'undefined' ? window.innerWidth / 2 : 0);
   const ringTargetY = useMotionValue(typeof window !== 'undefined' ? window.innerHeight / 2 : 0);
   const ringTargetW = useMotionValue(circleSize);
   const ringTargetH = useMotionValue(circleSize);
   const ringTargetRadius = useMotionValue(circleSize / 2);
 
-  // Spring animations for outer ring
   const ringSpring = { stiffness: circleStiffness, damping: circleDamping, mass: 0.4 };
   const smoothX = useSpring(ringTargetX, ringSpring);
   const smoothY = useSpring(ringTargetY, ringSpring);
@@ -106,23 +98,18 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const smoothH = useSpring(ringTargetH, ringSpring);
   const smoothRadius = useSpring(ringTargetRadius, ringSpring);
 
-  // Velocity stretch for elastic mode
   const velX = useVelocity(rawMouseX);
   const velY = useVelocity(rawMouseY);
   const scaleX = useTransform(velX, [-1200, 0, 1200], [0.85, 1, 1.15]);
   const scaleY = useTransform(velY, [-1200, 0, 1200], [0.85, 1, 1.15]);
 
-  // Currently framed DOM node; retained for scroll/resize re-measurements
+  // Retained for scroll/resize bounds recalculation
   const currentElRef = useRef<HTMLElement | null>(null);
 
-  // Cache getComputedStyle checks to avoid layout thrashing during mousemove
+  // Cached to avoid per-mousemove getComputedStyle layout thrashing
   const borderCacheRef = useRef(new WeakMap<HTMLElement, boolean>());
 
-  /**
-   * Evaluates if a candidate target has visible borders.
-   * Browsers with Tailwind preflight set 0px border-width by default,
-   * so elements without explicit borders should not receive framed ring bounds.
-   */
+  // Skip framing elements without an explicit border (Tailwind preflight sets 0px width)
   const hasBorder = useCallback((el: HTMLElement): boolean => {
     if (!el || typeof window === 'undefined') return false;
 
@@ -166,14 +153,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     }
   }, []);
 
-  /**
-   * Traverses upwards from event target to determine valid interactive boundaries.
-   * Elements with data-cursor-ignore or nested inside data-cursor-card inherit specific behavior.
-   */
   const getInteractiveTarget = useCallback((target: HTMLElement | null): HTMLElement | null => {
     if (!target) return null;
 
-    // If target is inside an enclosing cursor card, lock framing to the card as a whole
+    // Frame the enclosing card when hovering nested controls
     const enclosingCard = target.closest<HTMLElement>('[data-cursor-card]');
     if (enclosingCard) {
       return enclosingCard;
@@ -188,7 +171,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     );
   }, []);
 
-  // Update ring bounds to match target element or free mouse
   const updateRingToElement = useCallback((el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
     if (rect.width > 600 || rect.height > 600) {
@@ -224,7 +206,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     ringTargetY.set(rawMouseY.get());
   }, [circleSize, rawMouseX, ringTargetW, ringTargetH, ringTargetRadius, ringTargetX, ringTargetY]);
 
-  // Global mouse tracking and element detection
   useEffect(() => {
     const checkIsTouch = () => {
       return (
@@ -268,7 +249,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         return;
       }
 
-      // Detect if cursor is over a pointer/clickable element when focus is not active
       let isPointer = false;
       try {
         if (
@@ -280,7 +260,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       } catch {}
       setIsHoveringPointer(isPointer);
 
-      // Check if target matches any explicit selector in `targets` prop
       let matchedTargetIdx: number | null = null;
       let candidate: HTMLElement | null = null;
 
@@ -295,12 +274,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         }
       }
 
-      // Match interactive buttons, links, pills, and badges
       if (!candidate) {
         candidate = getInteractiveTarget(target);
       }
 
-      // Only snap outer follower when element defines a visible structural boundary
       if (candidate && hasBorder(candidate)) {
         if (candidate !== currentElRef.current) {
           currentElRef.current = candidate;

@@ -6,9 +6,7 @@ export interface BackToTopProps {
   threshold?: number;
 }
 
-/**
- * Floating viewport scroll progress ring with magnetic pointer snapping and Lenis scroll integration.
- */
+/** Floating scroll-to-top button with a progress ring and magnetic hover offset. */
 export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -39,7 +37,6 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
     };
   }, [scrollY, scrollYProgress, threshold]);
 
-  // Pointer proximity displacement (magnetic snapping within bounding box)
   const magnetX = useMotionValue(0);
   const magnetY = useMotionValue(0);
   const smoothMagnetX = useSpring(magnetX, { damping: 20, stiffness: 280, mass: 0.1 });

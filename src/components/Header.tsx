@@ -150,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Ensure contact section scroll displays the full section including CC footer
+  // Scroll with block: 'end' so the footer remains visible
   useEffect(() => {
     const handleHash = () => {
       if (window.location.hash === '#contact') {
@@ -179,7 +179,6 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
     }
   };
 
-  // Close mobile menu on ESC key or click outside
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && mobileMenuOpen) {

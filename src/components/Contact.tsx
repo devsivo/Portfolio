@@ -40,7 +40,6 @@ interface FormData {
 export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' }) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // Form state
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -178,7 +177,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
         justifyContent: 'space-between',
       }}
     >
-      {/* Ambient Visual Atmosphere */}
       <div
         className={`absolute inset-x-0 sm:-inset-x-16 -bottom-16 top-0 pointer-events-none z-0 ${theme === 'light' ? 'opacity-85' : 'opacity-40'
           } overflow-hidden`}
@@ -212,7 +210,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 w-full max-w-5xl lg:max-w-6xl mx-auto flex flex-col justify-start my-auto"
       >
-        {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 mb-4 sm:mb-5 lg:mb-5">
           <div>
             <GlitchHeading className="whitespace-nowrap">
@@ -238,7 +235,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
 
         </div>
 
-        {/* Material Design 3 Cards Grid */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -255,7 +251,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
           }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch"
         >
-          {/* Left Column: M3 Elevated Surface Container (Channels & CV) */}
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 32, scale: 0.98 },
@@ -271,7 +266,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
             }}
             className="lg:col-span-5 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-gradient-to-br light:from-[#fdf8ee] light:to-[#f4e9d6] border border-white/[0.08] light:border-amber-900/20 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_8px_30px_rgba(180,83,9,0.09)] flex flex-col justify-between gap-3"
           >
-            {/* M3 Channel Tile 1: Email */}
             <motion.div
               variants={{
                 hidden: { opacity: 0, y: 16 },
@@ -326,7 +320,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
               </div>
             </motion.div>
 
-            {/* M3 Channel Tile 2: Phone & WhatsApp */}
             <motion.div
               variants={{
                 hidden: { opacity: 0, y: 16 },
@@ -383,7 +376,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
               </div>
             </motion.div>
 
-            {/* M3 Assist Chips Row: LinkedIn & GitHub */}
             <motion.div
               variants={{
                 hidden: { opacity: 0, y: 16 },
@@ -430,7 +422,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
               </a>
             </motion.div>
 
-            {/* M3 Channel Tile 4: CV Actions (Only View & Download Buttons) */}
             <motion.div
               variants={{
                 hidden: { opacity: 0, y: 16 },
@@ -470,7 +461,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
             </motion.div>
           </motion.div>
 
-          {/* Right Column: M3 Elevated Form Container */}
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 32, scale: 0.98 },
@@ -487,7 +477,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
             }}
             className="lg:col-span-7 p-5 sm:p-6 rounded-[28px] bg-[#1d1b20]/90 light:bg-gradient-to-br light:from-[#fdf8ee] light:to-[#f4e9d6] border border-white/[0.08] light:border-amber-900/20 shadow-[0_4px_24px_rgba(0,0,0,0.5)] light:shadow-[0_8px_30px_rgba(180,83,9,0.09)] flex flex-col justify-between"
           >
-            {/* Header / Subhead */}
             <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/[0.06] light:border-amber-900/10">
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-white light:text-stone-900 tracking-tight">
@@ -558,7 +547,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                   exit={{ opacity: 0 }}
                   className="space-y-3 flex flex-col justify-between"
                 >
-                  {/* M3 Outlined Text Fields */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <div className="relative">
@@ -627,7 +615,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
                     </motion.div>
                   )}
 
-                  {/* Form Actions: Supporting Text + M3 Filled Button */}
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <button
                       type="submit"
@@ -654,7 +641,6 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast, theme = 'dark' })
         </motion.div>
       </motion.div>
 
-      {/* Material 3 Bottom Footer ("cc") */}
       <footer className="relative z-10 w-full max-w-5xl lg:max-w-6xl mx-auto pt-3 pb-2 border-t border-white/[0.08] light:border-amber-900/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-400 light:text-stone-600 mt-auto">
         <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2">
           <span className="text-slate-400 light:text-stone-900 font-semibold">© {new Date().getFullYear()} Sivodayan Sujeevakumar</span>

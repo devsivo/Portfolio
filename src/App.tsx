@@ -12,7 +12,6 @@ import BackToTop from './components/BackToTop';
 import { Toaster } from 'dynaura';
 import 'dynaura/styles.css';
 
-// Code-split below-the-fold components
 const Projects = lazy<React.ComponentType<any>>(() => import('./components/Projects'));
 const SkillsShowcase = lazy<React.ComponentType<any>>(() => import('./components/SkillsShowcase'));
 const Experience = lazy<React.ComponentType<any>>(() => import('./components/Experience'));
@@ -32,7 +31,7 @@ const shouldSkipIntro = () => {
   }
 };
 
-// Ensure manual scroll restoration to prevent browser from fighting with lazy components and Lenis
+// Prevent native scroll restoration from conflicting with Lenis and lazy-loaded sections
 if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
@@ -78,7 +77,6 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     if (!isLoading) return;
-    // Allow closing early via ESC
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         handleLoadingComplete();
@@ -88,9 +86,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isLoading, handleLoadingComplete]);
 
-  // Smooth scroll instance lifecycle (Lenis)
   useEffect(() => {
-    // Respect OS-level reduced motion preference
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -108,7 +104,6 @@ export const App: React.FC = () => {
 
     (window as any).lenis = lenis;
 
-    // Handle internal anchor links with header compensation
     const handleAnchorClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
       if (!anchor) return;
@@ -155,7 +150,6 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Lock scrolling while splash loader is active
   useEffect(() => {
     const lenis = (window as any).lenis;
     if (!lenis) return;
@@ -166,7 +160,7 @@ export const App: React.FC = () => {
     }
   }, [isLoading]);
 
-  // Dynamic section tracking to remember the exact section the user is viewing
+  // Persist active section and scroll offset for post-refresh restoration
   useEffect(() => {
     const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
     let ticking = false;
@@ -220,7 +214,7 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Restore exact section on page refresh / initial load once lazy components mount
+  // Restore previous section and scroll position after lazy-loaded sections settle
   useEffect(() => {
     if (isLoading) return;
 
@@ -308,7 +302,6 @@ export const App: React.FC = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     const isToLight = next === 'light';
 
-    // Calculate radial geometry from button center to farthest viewport corner with buffer
     const button = (e?.currentTarget as HTMLElement) || (document.querySelector('.theme-toggle-btn') as HTMLElement | null);
     const rect = button?.getBoundingClientRect();
     const x = rect ? rect.left + rect.width / 2 : (e?.clientX || window.innerWidth - 60);
@@ -322,7 +315,7 @@ export const App: React.FC = () => {
 
     const doc = typeof document !== 'undefined' ? (document as any) : null;
 
-    // View Transitions API (Chromium 111+, Safari 18+)
+    // View Transitions API radial clip-path theme reveal (Chromium 111+, Safari 18+)
     if (doc && typeof doc.startViewTransition === 'function') {
       document.documentElement.dataset.themeTransition = isToLight ? 'to-light' : 'to-dark';
 
@@ -351,8 +344,7 @@ export const App: React.FC = () => {
             }
           );
         } else {
-          // Shrink light theme snapshot smoothly back into the toggle button
-          // fill: 'forwards' pins clip-path at 0px until pseudo-element unmounts to eliminate post-animation flicker
+          // Pin clip-path at 0px until unmount to prevent post-transition flicker
           document.documentElement.animate(
             {
               clipPath: [
@@ -377,7 +369,7 @@ export const App: React.FC = () => {
       return;
     }
 
-    // Fallback radial clip-path transition for unsupported browsers
+    // Clip-path fallback for browsers without document.startViewTransition
     const ripple = document.createElement('div');
     ripple.className = 'theme-fallback-ripple';
     ripple.style.position = 'fixed';
@@ -409,7 +401,6 @@ export const App: React.FC = () => {
 
       anim.onfinish = () => ripple.remove();
     } else {
-      // Shrink light overlay back into the toggle button
       ripple.style.backgroundColor = '#f8fafc';
       document.body.appendChild(ripple);
 

@@ -6,10 +6,7 @@ export interface GlitchHeadingProps {
   className?: string;
 }
 
-/**
- * Single-cycle entry glitch effect.
- * Applies chromatic aberration on viewport entry for 600ms, then permanently unmounts animation classes.
- */
+/** Triggers a one-shot 600ms chromatic glitch animation on first viewport entry. */
 export const GlitchHeading: React.FC<GlitchHeadingProps> = ({ children, className = '' }) => {
   const [isGlitching, setIsGlitching] = useState(false);
 
