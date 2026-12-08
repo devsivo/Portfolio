@@ -31,7 +31,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       initial="hidden"
       animate={isSectionInView ? 'visible' : 'hidden'}
       data-cursor-ignore
-      className={`group relative w-[285px] min-[360px]:w-[325px] sm:w-[380px] md:w-[410px] shrink-0 p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${
+      className={`group relative w-[285px] min-[360px]:w-[325px] sm:w-[360px] lg:w-auto lg:flex-1 lg:min-w-0 shrink-0 lg:shrink p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${
         theme === 'light'
           ? 'bg-gradient-to-br from-[#fdf8ee] to-[#f4e9d6] border border-amber-900/20 hover:border-amber-500/50 hover:from-white hover:to-[#f8efe0] shadow-[0_8px_24px_-4px_rgba(180,83,9,0.08)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.18)]'
           : 'bg-[#0e1015] border border-white/10 hover:border-white/20 hover:bg-[#12151c] shadow-[0_4px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
@@ -39,7 +39,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
     >
       <div>
         <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="text-[15px] min-[360px]:text-base sm:text-lg font-bold text-white light:text-stone-900 whitespace-nowrap transition-colors duration-200 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309]">
+          <h3 className="text-[15px] min-[360px]:text-base lg:text-[15px] xl:text-lg font-bold text-white light:text-stone-900 whitespace-nowrap transition-colors duration-200 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309]">
             {title}
           </h3>
          
@@ -94,35 +94,20 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   });
 
   const calculateDistance = useCallback(() => {
-    if (trackRef.current && wrapperRef.current) {
-      const cards = trackRef.current.querySelectorAll('.rounded-2xl');
-      const lastCard = cards[cards.length - 1] as HTMLElement | null;
-      const visibleWidth = wrapperRef.current.clientWidth;
+    if (!trackRef.current || !wrapperRef.current) return;
+    const visibleWidth = wrapperRef.current.clientWidth;
+    if (visibleWidth <= 0) return;
 
-      if (lastCard && visibleWidth > 0) {
-        const lastCardEnd = lastCard.offsetLeft + lastCard.offsetWidth;
-        const padding = window.innerWidth < 640 ? 12 : 24;
-        const distance = Math.max(0, lastCardEnd - visibleWidth + padding);
+    const totalTrackWidth = trackRef.current.scrollWidth;
+    const padding = window.innerWidth < 640 ? 12 : 24;
+    const distance = Math.max(0, totalTrackWidth - visibleWidth + padding);
 
-        if (distance > 20) {
-          setIsOverflowing(true);
-          setMaxScroll(distance);
-        } else {
-          setIsOverflowing(false);
-          setMaxScroll(0);
-        }
-        return;
-      }
-
-      const totalTrackWidth = trackRef.current.scrollWidth;
-      const distance = Math.max(0, totalTrackWidth - visibleWidth);
-      if (distance > 20) {
-        setIsOverflowing(true);
-        setMaxScroll(distance);
-      } else {
-        setIsOverflowing(false);
-        setMaxScroll(0);
-      }
+    if (distance > 24 && window.innerWidth < 1024) {
+      setIsOverflowing(true);
+      setMaxScroll(distance);
+    } else {
+      setIsOverflowing(false);
+      setMaxScroll(0);
     }
   }, []);
 
@@ -195,8 +180,8 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
           <motion.div
             ref={trackRef}
             style={isOverflowing ? { x: smoothX } : undefined}
-            className={`flex gap-4 sm:gap-6 items-stretch pt-1 pb-3 will-change-transform ${
-              !isOverflowing ? 'justify-center flex-wrap' : ''
+            className={`flex flex-nowrap gap-4 sm:gap-5 lg:gap-6 items-stretch pt-1 pb-3 will-change-transform ${
+              !isOverflowing ? 'justify-between' : ''
             }`}
           >
             <ExperienceCard

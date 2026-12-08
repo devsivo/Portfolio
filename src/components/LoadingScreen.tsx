@@ -6,24 +6,13 @@ export interface LoadingScreenProps {
   onComplete: () => void;
 }
 
-const getInitialStartTime = () => {
-  if (typeof window !== 'undefined' && typeof (window as any).__sivoLoaderStart === 'number') {
-    return (window as any).__sivoLoaderStart as number;
-  }
-  return Date.now();
-};
-
 export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
   const completedRef = useRef(false);
   const circuitRef = useRef<CircuitFlashHandle>(null);
 
-  const [progress, setProgress] = useState(() => {
-    const elapsed = Math.max(0, Date.now() - getInitialStartTime());
-    const estimatedDuration = typeof document !== 'undefined' && document.readyState === 'complete' ? 2100 : 2500;
-    return Math.min(92, Math.floor((elapsed / estimatedDuration) * 100));
-  });
+  const [progress, setProgress] = useState(0);
 
   useLayoutEffect(() => {
     const initialLoader = document.getElementById('initial-page-loader');
@@ -34,15 +23,11 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
   useEffect(() => {
     let isMounted = true;
-    // Continue progress elapsed since initial HTML paint
-    const startTime = getInitialStartTime();
-    let targetDuration = document.readyState === 'complete' ? 2100 : 2500;
+    // Start counting only once CircuitFlash is mounted and active behind the readout
+    const startTime = Date.now();
+    let targetDuration = document.readyState === 'complete' ? 1850 : 2200;
 
-    const flashTimer = setTimeout(() => {
-      if (isMounted) {
-        circuitRef.current?.flash(0.5, 0.5);
-      }
-    }, 80);
+    circuitRef.current?.flash(0.5, 0.5);
 
     const triggerComplete = () => {
       if (!isMounted || completedRef.current) return;
@@ -51,7 +36,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     };
 
     const handleWindowLoad = () => {
-      targetDuration = Math.min(targetDuration, Math.max(1800, Date.now() - startTime + 600));
+      targetDuration = Math.min(targetDuration, Math.max(1650, Date.now() - startTime + 500));
     };
 
     if (document.readyState !== 'complete') {
@@ -72,7 +57,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
     return () => {
       isMounted = false;
-      clearTimeout(flashTimer);
       clearInterval(interval);
       window.removeEventListener('load', handleWindowLoad);
     };
