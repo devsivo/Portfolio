@@ -7,10 +7,9 @@ import { dynaura } from 'dynaura';
 
 export interface HeroProps {
   isIntroDone?: boolean;
-  theme?: 'dark' | 'light';
 }
 
-export const Hero: React.FC<HeroProps> = ({ isIntroDone = true, theme = 'dark' }) => {
+export const Hero: React.FC<HeroProps> = ({ isIntroDone = true }) => {
   const [isGlitching, setIsGlitching] = React.useState(false);
 
   React.useEffect(() => {
@@ -61,7 +60,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true, theme = 'dark' }
 
           <div className={isGlitching ? 'glitch-transition' : ''}>
             <TextEngine
-              key={isIntroDone ? `intro-done-${theme}` : 'intro-waiting'}
+              key={isIntroDone ? 'intro-done' : 'intro-waiting'}
               tag="h1"
               mode="once"
               letterOut={{ opacity: 0, scale: 0 }}

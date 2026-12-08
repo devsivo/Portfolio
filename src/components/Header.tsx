@@ -279,6 +279,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               whileTap={{ scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
               onClick={(e) => onToggleTheme(e)}
+              data-theme-toggle
               className="theme-toggle-btn cursor-pointer overflow-hidden"
               title={theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
               aria-label="Toggle theme"

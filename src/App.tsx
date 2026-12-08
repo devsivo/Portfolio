@@ -301,16 +301,15 @@ export const App: React.FC = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     const isToLight = next === 'light';
 
-    const button = (e?.currentTarget as HTMLElement) || (document.querySelector('.theme-toggle-btn') as HTMLElement | null);
+    const button =
+      (e?.currentTarget as HTMLElement) ||
+      (document.querySelector('[data-theme-toggle]') as HTMLElement | null);
     const rect = button?.getBoundingClientRect();
-    const x = rect ? rect.left + rect.width / 2 : (e?.clientX || window.innerWidth - 60);
-    const y = rect ? rect.top + rect.height / 2 : (e?.clientY || 30);
-    const endRadius = Math.ceil(
-      Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      )
-    ) + 6;
+    const x = rect ? rect.left + rect.width / 2 : (e?.clientX ?? window.innerWidth - 60);
+    const y = rect ? rect.top + rect.height / 2 : (e?.clientY ?? 30);
+    const vw = Math.max(window.innerWidth, document.documentElement.clientWidth);
+    const vh = Math.max(window.innerHeight, document.documentElement.clientHeight);
+    const endRadius = Math.ceil(Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y))) + 12;
 
     const doc = typeof document !== 'undefined' ? (document as any) : null;
 
@@ -326,40 +325,42 @@ export const App: React.FC = () => {
         });
       });
 
-      transition.ready.then(() => {
-        if (isToLight) {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 480,
-              easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
-              fill: 'forwards',
-              pseudoElement: '::view-transition-new(root)',
-            }
-          );
-        } else {
-          // Pin clip-path at 0px until unmount to prevent post-transition flicker
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-                `circle(0px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 480,
-              easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
-              fill: 'forwards',
-              pseudoElement: '::view-transition-old(root)',
-            }
-          );
-        }
-      }).catch(() => {});
+      transition.ready
+        .then(() => {
+          if (isToLight) {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${endRadius}px at ${x}px ${y}px)`,
+                ],
+              },
+              {
+                duration: 620,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          } else {
+            // Pin clip-path at 0px until unmount to prevent post-transition flicker
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(${endRadius}px at ${x}px ${y}px)`,
+                  `circle(0px at ${x}px ${y}px)`,
+                ],
+              },
+              {
+                duration: 580,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards',
+                pseudoElement: '::view-transition-old(root)',
+              }
+            );
+          }
+        })
+        .catch(() => {});
 
       transition.finished.finally(() => {
         delete document.documentElement.dataset.themeTransition;
@@ -375,19 +376,18 @@ export const App: React.FC = () => {
     ripple.style.inset = '0';
     ripple.style.zIndex = '999999';
     ripple.style.pointerEvents = 'none';
+    ripple.style.backgroundColor = '#f5eee0';
+    document.body.appendChild(ripple);
 
     if (isToLight) {
-      ripple.style.backgroundColor = '#f8fafc';
-      document.body.appendChild(ripple);
-
       const anim = ripple.animate(
         [
-          { clipPath: `circle(0px at ${x}px ${y}px)` },
-          { clipPath: `circle(${endRadius}px at ${x}px ${y}px)` },
+          { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 1 },
+          { clipPath: `circle(${endRadius}px at ${x}px ${y}px)`, opacity: 1 },
         ],
         {
-          duration: 480,
-          easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+          duration: 560,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           fill: 'forwards',
         }
       );
@@ -396,13 +396,17 @@ export const App: React.FC = () => {
         setTheme(next);
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('sivodayan-theme', next);
-      }, 200);
+      }, 260);
 
-      anim.onfinish = () => ripple.remove();
+      anim.onfinish = () => {
+        const fadeOut = ripple.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 220,
+          easing: 'ease-out',
+          fill: 'forwards',
+        });
+        fadeOut.onfinish = () => ripple.remove();
+      };
     } else {
-      ripple.style.backgroundColor = '#f8fafc';
-      document.body.appendChild(ripple);
-
       setTheme(next);
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('sivodayan-theme', next);
@@ -413,16 +417,14 @@ export const App: React.FC = () => {
           { clipPath: `circle(0px at ${x}px ${y}px)` },
         ],
         {
-          duration: 480,
-          easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+          duration: 540,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           fill: 'forwards',
         }
       );
 
       anim.onfinish = () => ripple.remove();
     }
-
-    
   };
 
   return (
@@ -469,7 +471,7 @@ export const App: React.FC = () => {
 
       <div className="page-container">
         <main>
-          <Hero isIntroDone={isIntroDone} theme={theme} />
+          <Hero isIntroDone={isIntroDone} />
           <Suspense
             fallback={
               <div className="w-full py-20 flex items-center justify-center min-h-[350px]">
