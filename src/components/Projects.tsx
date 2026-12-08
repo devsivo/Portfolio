@@ -23,7 +23,7 @@ const PROJECTS_DATA: ProjectData[] = [
     tags: ['ESP32', 'FastAPI ML', 'Arduino', 'GSM SIM800L', 'MQTT', 'C++'],
     links: [
       { label: 'View Source  ↗', href: 'https://github.com/devsivo/Flood-Alert-System' },
-      { label: 'Live Demo ↗', href: 'https://github.com/devsivo/Flood-Alert-System' },
+      { label: 'Live Demo ↗', href: 'https://devsivo.github.io/Flood-Alert-System/' },
     ],
   },
   {

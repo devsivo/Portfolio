@@ -391,9 +391,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
                     }`}
                   >
                     <span>{item.label}</span>
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#e5a93c] light:bg-amber-600 shadow-[0_0_8px_#e5a93c]" />
-                    )}
+
                   </motion.a>
                 );
               })}
