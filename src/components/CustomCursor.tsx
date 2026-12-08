@@ -91,7 +91,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const ringTargetH = useMotionValue(circleSize);
   const ringTargetRadius = useMotionValue(circleSize / 2);
 
-  const ringSpring = { stiffness: circleStiffness, damping: circleDamping, mass: 0.4 };
+  const ringSpring = { stiffness: circleStiffness, damping: circleDamping, mass: 0.18 };
   const smoothX = useSpring(ringTargetX, ringSpring);
   const smoothY = useSpring(ringTargetY, ringSpring);
   const smoothW = useSpring(ringTargetW, ringSpring);
@@ -105,6 +105,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
 
   // Retained for scroll/resize bounds recalculation
   const currentElRef = useRef<HTMLElement | null>(null);
+  const isVisibleRef = useRef(false);
+  const isTouchDeviceRef = useRef(false);
+  const targetsRef = useRef(targets);
+  targetsRef.current = targets;
 
   // Cached to avoid per-mousemove getComputedStyle layout thrashing
   const borderCacheRef = useRef(new WeakMap<HTMLElement, boolean>());
@@ -204,7 +208,14 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     ringTargetRadius.set(circleSize / 2);
     ringTargetX.set(rawMouseX.get());
     ringTargetY.set(rawMouseY.get());
-  }, [circleSize, rawMouseX, ringTargetW, ringTargetH, ringTargetRadius, ringTargetX, ringTargetY]);
+  }, [circleSize, rawMouseX, rawMouseY, ringTargetW, ringTargetH, ringTargetRadius, ringTargetX, ringTargetY]);
+
+  const clearActiveTarget = useCallback(() => {
+    currentElRef.current = null;
+    setActiveEl(null);
+    setActiveTargetIdx(null);
+    resetRingToMouse();
+  }, [resetRingToMouse]);
 
   useEffect(() => {
     const checkIsTouch = () => {
@@ -218,33 +229,48 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     };
 
     const isPureTouch = checkIsTouch();
+    isTouchDeviceRef.current = isPureTouch;
     setIsTouchDevice(isPureTouch);
 
     if (isPureTouch && !showOnTouch) return;
 
+    const findCandidateForTarget = (target: HTMLElement | null): { candidate: HTMLElement | null; matchedTargetIdx: number | null } => {
+      if (!target) return { candidate: null, matchedTargetIdx: null };
+      const currentTargets = targetsRef.current;
+      if (currentTargets && currentTargets.length > 0) {
+        for (let i = 0; i < currentTargets.length; i++) {
+          const match = target.closest(currentTargets[i]) as HTMLElement | null;
+          if (match) {
+            return { candidate: match, matchedTargetIdx: i };
+          }
+        }
+      }
+      return { candidate: getInteractiveTarget(target), matchedTargetIdx: null };
+    };
+
     const handleResize = () => {
       const touch = checkIsTouch();
+      isTouchDeviceRef.current = touch;
       setIsTouchDevice(touch);
       handleScrollOrResize();
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (isTouchDevice) {
+      if (isTouchDeviceRef.current) {
         if (checkIsTouch()) return;
+        isTouchDeviceRef.current = false;
         setIsTouchDevice(false);
       }
       rawMouseX.set(e.clientX);
       rawMouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
 
       const target = e.target as HTMLElement | null;
       if (!target) {
-        if (currentElRef.current) {
-          currentElRef.current = null;
-          setActiveEl(null);
-          setActiveTargetIdx(null);
-          resetRingToMouse();
-        }
+        clearActiveTarget();
         setIsHoveringPointer(false);
         return;
       }
@@ -260,23 +286,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       } catch {}
       setIsHoveringPointer(isPointer);
 
-      let matchedTargetIdx: number | null = null;
-      let candidate: HTMLElement | null = null;
-
-      if (targets && targets.length > 0) {
-        for (let i = 0; i < targets.length; i++) {
-          const match = target.closest(targets[i]) as HTMLElement | null;
-          if (match) {
-            matchedTargetIdx = i;
-            candidate = match;
-            break;
-          }
-        }
-      }
-
-      if (!candidate) {
-        candidate = getInteractiveTarget(target);
-      }
+      const { candidate, matchedTargetIdx } = findCandidateForTarget(target);
 
       if (candidate && hasBorder(candidate)) {
         if (candidate !== currentElRef.current) {
@@ -287,26 +297,24 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         }
       } else {
         if (currentElRef.current) {
-          currentElRef.current = null;
-          setActiveEl(null);
-          setActiveTargetIdx(null);
-          resetRingToMouse();
+          clearActiveTarget();
         } else {
-          ringTargetX.set(e.clientX);
-          ringTargetY.set(e.clientY);
+          resetRingToMouse();
         }
       }
     };
 
     const handleMouseDown = () => setIsClicked(true);
     const handleMouseUp = () => setIsClicked(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseEnter = () => {
+      isVisibleRef.current = true;
+      setIsVisible(true);
+    };
     const handleMouseLeave = () => {
+      isVisibleRef.current = false;
       setIsVisible(false);
       setIsHoveringPointer(false);
-      currentElRef.current = null;
-      setActiveEl(null);
-      setActiveTargetIdx(null);
+      clearActiveTarget();
     };
 
     let scrollRafId = 0;
@@ -314,37 +322,65 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       if (scrollRafId) return;
       scrollRafId = requestAnimationFrame(() => {
         scrollRafId = 0;
-        if (currentElRef.current) {
-          updateRingToElement(currentElRef.current);
+        const active = currentElRef.current;
+        if (!active) return;
+
+        if (!active.isConnected) {
+          clearActiveTarget();
+          return;
+        }
+
+        const underPointer = document.elementFromPoint(rawMouseX.get(), rawMouseY.get()) as HTMLElement | null;
+        if (!underPointer) {
+          clearActiveTarget();
+          return;
+        }
+
+        const { candidate, matchedTargetIdx } = findCandidateForTarget(underPointer);
+        if (candidate && hasBorder(candidate)) {
+          if (candidate !== active) {
+            currentElRef.current = candidate;
+            setActiveEl(candidate);
+            setActiveTargetIdx(matchedTargetIdx);
+          }
+          updateRingToElement(candidate);
+        } else {
+          clearActiveTarget();
         }
       });
     };
 
     const handleTouchStart = () => {
+      isTouchDeviceRef.current = true;
+      isVisibleRef.current = false;
       setIsTouchDevice(true);
       setIsVisible(false);
+      clearActiveTarget();
     };
 
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('blur', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
     document.addEventListener('mouseleave', handleMouseLeave);
     window.addEventListener('scroll', handleScrollOrResize, { passive: true, capture: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
+      if (scrollRafId) cancelAnimationFrame(scrollRafId);
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('blur', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
       document.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('scroll', handleScrollOrResize, true);
       window.removeEventListener('resize', handleResize);
     };
-  }, [isVisible, showOnTouch, targets, rawMouseX, rawMouseY, updateRingToElement, resetRingToMouse, getInteractiveTarget, hasBorder]);
+  }, [showOnTouch, rawMouseX, rawMouseY, updateRingToElement, resetRingToMouse, clearActiveTarget, getInteractiveTarget, hasBorder]);
 
   // Keep cursor ring bounds aligned while active targets animate (e.g. hover scale/lift) or scroll
   useEffect(() => {
@@ -357,8 +393,17 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     let lastH = NaN;
 
     const syncBounds = () => {
-      if (!activeEl.isConnected) return;
       const rect = activeEl.getBoundingClientRect();
+      if (
+        !activeEl.isConnected ||
+        rect.width <= 0 ||
+        rect.height <= 0 ||
+        rect.width > 600 ||
+        rect.height > 600
+      ) {
+        clearActiveTarget();
+        return;
+      }
       if (
         Number.isNaN(lastL) ||
         Math.abs(rect.left - lastL) > 0.1 ||
@@ -377,7 +422,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
 
     rafId = requestAnimationFrame(syncBounds);
     return () => cancelAnimationFrame(rafId);
-  }, [activeEl, updateRingToElement]);
+  }, [activeEl, updateRingToElement, clearActiveTarget]);
 
   if (isTouchDevice && !showOnTouch) {
     return null;
