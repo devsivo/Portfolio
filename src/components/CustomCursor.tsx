@@ -115,7 +115,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
 
   // Retained for scroll/resize bounds recalculation
   const currentElRef = useRef<HTMLElement | null>(null);
-  const leaveTimerRef = useRef<number>(0);
+  const isHoveringPointerRef = useRef(false);
   const isVisibleRef = useRef(false);
   const isTouchDeviceRef = useRef(false);
   const targetsRef = useRef(targets);
@@ -222,10 +222,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   }, [circleSize, rawMouseX, rawMouseY, ringTargetW, ringTargetH, ringTargetRadius, ringTargetX, ringTargetY]);
 
   const clearActiveTarget = useCallback(() => {
-    if (leaveTimerRef.current) {
-      clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = 0;
-    }
     currentElRef.current = null;
     setActiveEl(null);
     setActiveTargetIdx(null);
@@ -286,61 +282,52 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       const target = e.target as HTMLElement | null;
       if (!target) {
         clearActiveTarget();
-        setIsHoveringPointer(false);
+        if (isHoveringPointerRef.current) {
+          isHoveringPointerRef.current = false;
+          setIsHoveringPointer(false);
+        }
         return;
       }
 
-      let isPointer = false;
-      try {
-        if (
-          target.closest('a, button, input[type="button"], input[type="submit"], [role="button"], select, summary, label, .cursor-pointer, [style*="cursor: pointer"], [style*="cursor:pointer"]') ||
-          window.getComputedStyle(target).cursor === 'pointer'
-        ) {
-          isPointer = true;
-        }
-      } catch {}
-      setIsHoveringPointer(isPointer);
+      let isPointer = Boolean(
+        target.closest(
+          'a, button, input[type="button"], input[type="submit"], [role="button"], select, summary, label, .cursor-pointer, [style*="cursor: pointer"], [style*="cursor:pointer"]'
+        )
+      );
+      if (!isPointer) {
+        try {
+          isPointer = window.getComputedStyle(target).cursor === 'pointer';
+        } catch {}
+      }
+      if (isPointer !== isHoveringPointerRef.current) {
+        isHoveringPointerRef.current = isPointer;
+        setIsHoveringPointer(isPointer);
+      }
 
       const { candidate, matchedTargetIdx } = findCandidateForTarget(target);
-      const candidateRect = candidate ? candidate.getBoundingClientRect() : null;
-      const isMorphValid =
-        Boolean(candidate && candidateRect) &&
-        candidateRect!.width > 0 &&
-        candidateRect!.height > 0 &&
-        candidateRect!.width <= 600 &&
-        candidateRect!.height <= 600 &&
-        hasBorder(candidate!);
 
-      if (isMorphValid && candidate) {
-        if (leaveTimerRef.current) {
-          clearTimeout(leaveTimerRef.current);
-          leaveTimerRef.current = 0;
-        }
+      if (candidate && hasBorder(candidate)) {
         if (candidate !== currentElRef.current) {
-          currentElRef.current = candidate;
-          setActiveEl(candidate);
-          setActiveTargetIdx(matchedTargetIdx);
-          updateRingToElement(candidate);
+          const candidateRect = candidate.getBoundingClientRect();
+          if (
+            candidateRect.width > 0 &&
+            candidateRect.height > 0 &&
+            candidateRect.width <= 600 &&
+            candidateRect.height <= 600
+          ) {
+            currentElRef.current = candidate;
+            setActiveEl(candidate);
+            setActiveTargetIdx(matchedTargetIdx);
+            updateRingToElement(candidate);
+          } else if (currentElRef.current) {
+            clearActiveTarget();
+          } else {
+            resetRingToMouse();
+          }
         }
       } else {
         if (currentElRef.current) {
-          const prevRect = currentElRef.current.getBoundingClientRect();
-          const nearPrev =
-            e.clientX >= prevRect.left - 36 &&
-            e.clientX <= prevRect.right + 36 &&
-            e.clientY >= prevRect.top - 36 &&
-            e.clientY <= prevRect.bottom + 36;
-
-          if (nearPrev) {
-            if (!leaveTimerRef.current) {
-              leaveTimerRef.current = window.setTimeout(() => {
-                leaveTimerRef.current = 0;
-                clearActiveTarget();
-              }, 55);
-            }
-          } else {
-            clearActiveTarget();
-          }
+          clearActiveTarget();
         } else {
           resetRingToMouse();
         }
@@ -356,7 +343,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     const handleMouseLeave = () => {
       isVisibleRef.current = false;
       setIsVisible(false);
-      setIsHoveringPointer(false);
+      if (isHoveringPointerRef.current) {
+        isHoveringPointerRef.current = false;
+        setIsHoveringPointer(false);
+      }
       clearActiveTarget();
     };
 
@@ -429,10 +419,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
 
     return () => {
       if (scrollRafId) cancelAnimationFrame(scrollRafId);
-      if (leaveTimerRef.current) {
-        clearTimeout(leaveTimerRef.current);
-        leaveTimerRef.current = 0;
-      }
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
@@ -445,48 +431,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       window.removeEventListener('resize', handleResize);
     };
   }, [showOnTouch, rawMouseX, rawMouseY, updateRingToElement, resetRingToMouse, clearActiveTarget, getInteractiveTarget, hasBorder]);
-
-  // Keep cursor ring bounds aligned while active targets animate (e.g. hover scale/lift) or scroll
-  useEffect(() => {
-    if (!activeEl) return;
-
-    let rafId = 0;
-    let lastL = NaN;
-    let lastT = NaN;
-    let lastW = NaN;
-    let lastH = NaN;
-
-    const syncBounds = () => {
-      const rect = activeEl.getBoundingClientRect();
-      if (
-        !activeEl.isConnected ||
-        rect.width <= 0 ||
-        rect.height <= 0 ||
-        rect.width > 600 ||
-        rect.height > 600
-      ) {
-        clearActiveTarget();
-        return;
-      }
-      if (
-        Number.isNaN(lastL) ||
-        Math.abs(rect.left - lastL) > 0.1 ||
-        Math.abs(rect.top - lastT) > 0.1 ||
-        Math.abs(rect.width - lastW) > 0.1 ||
-        Math.abs(rect.height - lastH) > 0.1
-      ) {
-        lastL = rect.left;
-        lastT = rect.top;
-        lastW = rect.width;
-        lastH = rect.height;
-        updateRingToElement(activeEl);
-      }
-      rafId = requestAnimationFrame(syncBounds);
-    };
-
-    rafId = requestAnimationFrame(syncBounds);
-    return () => cancelAnimationFrame(rafId);
-  }, [activeEl, updateRingToElement, clearActiveTarget]);
 
   if (isTouchDevice && !showOnTouch) {
     return null;
