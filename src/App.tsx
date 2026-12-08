@@ -41,6 +41,14 @@ export const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(() => !shouldSkipIntro());
   const [isIntroDone, setIsIntroDone] = useState<boolean>(() => shouldSkipIntro());
   const asciiStreamRef = useRef<AsciiStreamRef>(null);
+  const lastSectionRef = useRef<string>('about');
+  const isIntroDoneRef = useRef<boolean>(isIntroDone);
+  const suppressSectionPulseUntilRef = useRef<number>(0);
+  const lastPulseAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    isIntroDoneRef.current = isIntroDone;
+  }, [isIntroDone]);
 
   useEffect(() => {
     if (isIntroDone) {
@@ -164,7 +172,7 @@ export const App: React.FC = () => {
     const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
     let ticking = false;
 
-    const trackSection = () => {
+    const trackSection = (shouldPulse = true) => {
       const scrollY = window.scrollY;
       const scrollPos = scrollY + window.innerHeight * 0.35;
 
@@ -172,6 +180,20 @@ export const App: React.FC = () => {
         const id = SECTION_IDS[i];
         const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPos) {
+          if (lastSectionRef.current !== id) {
+            lastSectionRef.current = id;
+            const now = performance.now();
+            if (
+              shouldPulse &&
+              isIntroDoneRef.current &&
+              now >= suppressSectionPulseUntilRef.current &&
+              now - lastPulseAtRef.current >= 150
+            ) {
+              lastPulseAtRef.current = now;
+              asciiStreamRef.current?.pulseLines?.(1.15);
+            }
+          }
+
           try {
             sessionStorage.setItem('sivo_last_section', id);
             sessionStorage.setItem('sivo_last_scroll_y', String(scrollY));
@@ -193,13 +215,13 @@ export const App: React.FC = () => {
 
     const onScroll = () => {
       if (!ticking) {
-        requestAnimationFrame(trackSection);
+        requestAnimationFrame(() => trackSection(true));
         ticking = true;
       }
     };
 
     const onBeforeUnload = () => {
-      trackSection();
+      trackSection(false);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -245,6 +267,8 @@ export const App: React.FC = () => {
       const lenis = (window as any).lenis;
 
       if (el && el.offsetHeight > 50) {
+        suppressSectionPulseUntilRef.current = performance.now() + 250;
+        lastSectionRef.current = targetSection!;
         const isMobile = window.innerWidth <= 640;
         const isContact = targetSection === 'contact';
         const navOffset = isMobile ? -56 : -60;
