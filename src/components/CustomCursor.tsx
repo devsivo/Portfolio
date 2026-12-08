@@ -115,6 +115,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
 
   // Retained for scroll/resize bounds recalculation
   const currentElRef = useRef<HTMLElement | null>(null);
+  const leaveTimerRef = useRef<number>(0);
   const isVisibleRef = useRef(false);
   const isTouchDeviceRef = useRef(false);
   const targetsRef = useRef(targets);
@@ -221,6 +222,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   }, [circleSize, rawMouseX, rawMouseY, ringTargetW, ringTargetH, ringTargetRadius, ringTargetX, ringTargetY]);
 
   const clearActiveTarget = useCallback(() => {
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = 0;
+    }
     currentElRef.current = null;
     setActiveEl(null);
     setActiveTargetIdx(null);
@@ -307,6 +312,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         hasBorder(candidate!);
 
       if (isMorphValid && candidate) {
+        if (leaveTimerRef.current) {
+          clearTimeout(leaveTimerRef.current);
+          leaveTimerRef.current = 0;
+        }
         if (candidate !== currentElRef.current) {
           currentElRef.current = candidate;
           setActiveEl(candidate);
@@ -315,7 +324,23 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         }
       } else {
         if (currentElRef.current) {
-          clearActiveTarget();
+          const prevRect = currentElRef.current.getBoundingClientRect();
+          const nearPrev =
+            e.clientX >= prevRect.left - 36 &&
+            e.clientX <= prevRect.right + 36 &&
+            e.clientY >= prevRect.top - 36 &&
+            e.clientY <= prevRect.bottom + 36;
+
+          if (nearPrev) {
+            if (!leaveTimerRef.current) {
+              leaveTimerRef.current = window.setTimeout(() => {
+                leaveTimerRef.current = 0;
+                clearActiveTarget();
+              }, 55);
+            }
+          } else {
+            clearActiveTarget();
+          }
         } else {
           resetRingToMouse();
         }
@@ -404,6 +429,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
 
     return () => {
       if (scrollRafId) cancelAnimationFrame(scrollRafId);
+      if (leaveTimerRef.current) {
+        clearTimeout(leaveTimerRef.current);
+        leaveTimerRef.current = 0;
+      }
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
