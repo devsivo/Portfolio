@@ -42,9 +42,9 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   dotSize = 5,
   circleColor,
   dotColor,
-  circleStiffness = 320,
-  circleDamping = 24,
-  dotStiffness = 500,
+  circleStiffness = 520,
+  circleDamping = 28,
+  dotStiffness = 560,
   dotDamping = 28,
   circleBorderWidth = 1.5,
   className = '',
@@ -91,12 +91,22 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const ringTargetH = useMotionValue(circleSize);
   const ringTargetRadius = useMotionValue(circleSize / 2);
 
-  const ringSpring = { stiffness: circleStiffness, damping: circleDamping, mass: 0.18 };
-  const smoothX = useSpring(ringTargetX, ringSpring);
-  const smoothY = useSpring(ringTargetY, ringSpring);
-  const smoothW = useSpring(ringTargetW, ringSpring);
-  const smoothH = useSpring(ringTargetH, ringSpring);
-  const smoothRadius = useSpring(ringTargetRadius, ringSpring);
+  const posSpring = { stiffness: circleStiffness, damping: circleDamping, mass: 0.1 };
+  const sizeSpring = {
+    stiffness: Math.max(circleStiffness, 640),
+    damping: Math.max(circleDamping, 30),
+    mass: 0.08,
+  };
+  const smoothX = useSpring(ringTargetX, posSpring);
+  const smoothY = useSpring(ringTargetY, posSpring);
+  const smoothW = useSpring(ringTargetW, sizeSpring);
+  const smoothH = useSpring(ringTargetH, sizeSpring);
+  const smoothRadius = useSpring(ringTargetRadius, sizeSpring);
+
+  const ringTranslateX = useTransform([smoothX, smoothW], ([cx, w]: number[]) => cx - w / 2);
+  const ringTranslateY = useTransform([smoothY, smoothH], ([cy, h]: number[]) => cy - h / 2);
+  const dotTranslateX = useTransform(dotX, (x) => x - dotSize / 2);
+  const dotTranslateY = useTransform(dotY, (y) => y - dotSize / 2);
 
   const velX = useVelocity(rawMouseX);
   const velY = useVelocity(rawMouseY);
@@ -287,8 +297,16 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       setIsHoveringPointer(isPointer);
 
       const { candidate, matchedTargetIdx } = findCandidateForTarget(target);
+      const candidateRect = candidate ? candidate.getBoundingClientRect() : null;
+      const isMorphValid =
+        Boolean(candidate && candidateRect) &&
+        candidateRect!.width > 0 &&
+        candidateRect!.height > 0 &&
+        candidateRect!.width <= 600 &&
+        candidateRect!.height <= 600 &&
+        hasBorder(candidate!);
 
-      if (candidate && hasBorder(candidate)) {
+      if (isMorphValid && candidate) {
         if (candidate !== currentElRef.current) {
           currentElRef.current = candidate;
           setActiveEl(candidate);
@@ -337,7 +355,16 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         }
 
         const { candidate, matchedTargetIdx } = findCandidateForTarget(underPointer);
-        if (candidate && hasBorder(candidate)) {
+        const candidateRect = candidate ? candidate.getBoundingClientRect() : null;
+        const isMorphValid =
+          Boolean(candidate && candidateRect) &&
+          candidateRect!.width > 0 &&
+          candidateRect!.height > 0 &&
+          candidateRect!.width <= 600 &&
+          candidateRect!.height <= 600 &&
+          hasBorder(candidate!);
+
+        if (isMorphValid && candidate) {
           if (candidate !== active) {
             currentElRef.current = candidate;
             setActiveEl(candidate);
@@ -358,11 +385,18 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       clearActiveTarget();
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        handleMouseLeave();
+      }
+    };
+
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
     window.addEventListener('blur', handleMouseLeave);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     document.addEventListener('mouseenter', handleMouseEnter);
     document.addEventListener('mouseleave', handleMouseLeave);
     window.addEventListener('scroll', handleScrollOrResize, { passive: true, capture: true });
@@ -375,6 +409,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
       window.removeEventListener('blur', handleMouseLeave);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.removeEventListener('mouseenter', handleMouseEnter);
       document.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('scroll', handleScrollOrResize, true);
@@ -470,10 +505,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
           width: smoothW,
           height: smoothH,
           borderRadius: smoothRadius,
-          left: smoothX,
-          top: smoothY,
-          x: '-50%',
-          y: '-50%',
+          left: 0,
+          top: 0,
+          x: ringTranslateX,
+          y: ringTranslateY,
           borderWidth: `${circleBorderWidth}px`,
           borderStyle: 'solid',
           opacity: isVisible ? 1 : 0,
@@ -504,10 +539,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
         style={{
           width: dotSize,
           height: dotSize,
-          left: dotX,
-          top: dotY,
-          x: '-50%',
-          y: '-50%',
+          left: 0,
+          top: 0,
+          x: dotTranslateX,
+          y: dotTranslateY,
           backgroundColor: effectiveDotColor,
           mixBlendMode,
           boxShadow: `0 0 10px ${effectiveDotColor}`,
