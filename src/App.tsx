@@ -36,8 +36,26 @@ if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
+const getSystemTheme = (): 'dark' | 'light' => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return 'dark';
+  }
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+};
+
+const getThemeQueryParam = (): 'dark' | 'light' | null => {
+  if (typeof window === 'undefined') return null;
+  const themeParam = new URLSearchParams(window.location.search).get('theme');
+  return themeParam === 'light' || themeParam === 'dark' ? themeParam : null;
+};
+
+const resolveInitialTheme = (): 'dark' | 'light' => {
+  return getThemeQueryParam() ?? getSystemTheme();
+};
+
 export const App: React.FC = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>(resolveInitialTheme);
+  const hasManualThemeOverrideRef = useRef<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(() => !shouldSkipIntro());
   const [isIntroDone, setIsIntroDone] = useState<boolean>(() => shouldSkipIntro());
   const asciiStreamRef = useRef<AsciiStreamRef>(null);
@@ -74,12 +92,21 @@ export const App: React.FC = () => {
   }, [isLoading]);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const themeParam = params.get('theme') as 'dark' | 'light' | null;
-    const saved = localStorage.getItem('sivodayan-theme') as 'dark' | 'light' | null;
-    const initial = themeParam || saved || 'dark';
-    setTheme(initial);
-    document.documentElement.setAttribute('data-theme', initial);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const handleSystemThemeChange = (e: MediaQueryListEvent) => {
+      if (getThemeQueryParam() || hasManualThemeOverrideRef.current) return;
+      const next: 'dark' | 'light' = e.matches ? 'light' : 'dark';
+      setTheme(next);
+      document.documentElement.setAttribute('data-theme', next);
+    };
+
+    mediaQuery.addEventListener('change', handleSystemThemeChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
   }, []);
 
   useEffect(() => {
@@ -322,6 +349,7 @@ export const App: React.FC = () => {
   }, [isLoading]);
 
   const toggleTheme = (e?: React.MouseEvent) => {
+    hasManualThemeOverrideRef.current = true;
     const next = theme === 'dark' ? 'light' : 'dark';
     const isToLight = next === 'light';
 
@@ -345,7 +373,6 @@ export const App: React.FC = () => {
         flushSync(() => {
           setTheme(next);
           document.documentElement.setAttribute('data-theme', next);
-          localStorage.setItem('sivodayan-theme', next);
         });
       });
 
@@ -419,7 +446,6 @@ export const App: React.FC = () => {
       setTimeout(() => {
         setTheme(next);
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('sivodayan-theme', next);
       }, 260);
 
       anim.onfinish = () => {
@@ -433,7 +459,6 @@ export const App: React.FC = () => {
     } else {
       setTheme(next);
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('sivodayan-theme', next);
 
       const anim = ripple.animate(
         [

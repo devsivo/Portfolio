@@ -2,6 +2,18 @@
 <html lang="en" data-theme="dark">
 
 <head>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var themeParam = params.get('theme');
+        var initial = (themeParam === 'light' || themeParam === 'dark')
+          ? themeParam
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', initial);
+      } catch (_) {}
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="google-site-verification" content="GycMncumtlHD030X-56OuInBzf3XIyCU1MsqWVJaFgo" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
