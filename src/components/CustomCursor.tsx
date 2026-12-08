@@ -360,10 +360,11 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       if (!activeEl.isConnected) return;
       const rect = activeEl.getBoundingClientRect();
       if (
-        Math.abs(rect.left - lastL) > 0.25 ||
-        Math.abs(rect.top - lastT) > 0.25 ||
-        Math.abs(rect.width - lastW) > 0.25 ||
-        Math.abs(rect.height - lastH) > 0.25
+        Number.isNaN(lastL) ||
+        Math.abs(rect.left - lastL) > 0.1 ||
+        Math.abs(rect.top - lastT) > 0.1 ||
+        Math.abs(rect.width - lastW) > 0.1 ||
+        Math.abs(rect.height - lastH) > 0.1
       ) {
         lastL = rect.left;
         lastT = rect.top;
