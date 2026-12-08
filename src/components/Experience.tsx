@@ -21,11 +21,10 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   return (
     <div
       data-cursor-ignore
-      className={`group relative w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${
-        theme === 'light'
-          ? 'bg-gradient-to-br from-[#fdf8ee] to-[#f4e9d6] border border-amber-900/20 hover:border-amber-500/50 hover:from-white hover:to-[#f8efe0] shadow-[0_8px_24px_-4px_rgba(180,83,9,0.08)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.18)]'
-          : 'bg-[#0e1015] border border-white/10 hover:border-white/20 hover:bg-[#12151c] shadow-[0_4px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
-      } hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between min-h-[300px] sm:min-h-[355px] lg:min-h-[370px]`}
+      className={`group relative w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${theme === 'light'
+        ? 'bg-gradient-to-br from-[#fdf8ee] to-[#f4e9d6] border border-amber-900/20 hover:border-amber-500/50 hover:from-white hover:to-[#f8efe0] shadow-[0_8px_24px_-4px_rgba(180,83,9,0.08)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.18)]'
+        : 'bg-[#0e1015] border border-white/10 hover:border-white/20 hover:bg-[#12151c] shadow-[0_4px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
+        } hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between min-h-[300px] sm:min-h-[355px] lg:min-h-[370px]`}
     >
       <div>
         <div className="flex items-start justify-between gap-2 mb-1">
@@ -35,9 +34,8 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
         </div>
 
         <div
-          className={`text-xs ${
-            subtitleColor || 'text-[#e5a93c] light:text-[#b45309]'
-          } font-mono mb-3.5 font-medium`}
+          className={`text-xs ${subtitleColor || 'text-[#e5a93c] light:text-[#b45309]'
+            } font-mono mb-3.5 font-medium`}
         >
           {subtitle}
         </div>
@@ -173,51 +171,50 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             <motion.div
               ref={trackRef}
               style={isHorizontalPinned ? { x: smoothX } : undefined}
-              className={`flex gap-4 sm:gap-5 lg:gap-6 items-stretch pt-2 pb-8 will-change-transform ${
-                isHorizontalPinned ? 'flex-nowrap' : 'flex-wrap lg:flex-nowrap justify-between'
-              }`}
+              className={`flex gap-4 sm:gap-5 lg:gap-6 items-stretch pt-2 pb-8 will-change-transform ${isHorizontalPinned ? 'flex-nowrap' : 'flex-wrap lg:flex-nowrap justify-between'
+                }`}
             >
               <ExperienceCard
                 title="Secondary Education"
                 subtitle="Jaffna Hindu College"
                 theme={theme}
-              items={[
-                <>Cleared GCE A/L Examination with <strong className="text-white light:text-slate-900 font-semibold">3As</strong> and GCE O/L Examination with <strong className="text-white light:text-slate-900 font-semibold">9As</strong></>,
-                <>Member of the <strong className="text-white light:text-slate-900 font-semibold">Board of Prefects</strong>.</>,
-                <>President of the <strong className="text-white light:text-slate-900 font-semibold">Cycling Club</strong>.</>,
-                <>Leader in the <strong className="text-white light:text-slate-900 font-semibold">Eastern Band</strong> &amp; Secretary of <strong className="text-white light:text-slate-900 font-semibold">Red Cross</strong>.</>,
-                <>Active leadership across inter-school academic and cultural societies.</>,
-              ]}
-            />
+                items={[
+                  <>Cleared GCE A/L Examination with <strong className="text-white light:text-slate-900 font-semibold">3As</strong> and GCE O/L Examination with <strong className="text-white light:text-slate-900 font-semibold">9As</strong></>,
+                  <>Member of the <strong className="text-white light:text-slate-900 font-semibold">Board of Prefects</strong>.</>,
+                  <>President of the <strong className="text-white light:text-slate-900 font-semibold">Cycling Club</strong>.</>,
+                  <>Leader in the <strong className="text-white light:text-slate-900 font-semibold">Eastern Band</strong> &amp; Secretary of <strong className="text-white light:text-slate-900 font-semibold">Red Cross</strong>.</>,
+                  <>Active leadership across inter-school academic and cultural societies.</>,
+                ]}
+              />
 
-            <ExperienceCard
-              title="B.Sc. (Hons) in Engineering"
-              subtitle="University of Moratuwa - CSE"
-              theme={theme}
-              items={[
-                <><strong className="text-white light:text-slate-900 font-semibold">Department Representative</strong> for CSE Department.</>,
-                <>Maintaining <strong className="text-white light:text-slate-900 font-semibold">CGPA 3.54</strong> across core algorithms and engineering.</>,
-                <>Member of <strong className="text-white light:text-slate-900 font-semibold">CXP Team in AIESEC</strong> &amp; <strong className="text-white light:text-slate-900 font-semibold">Mora Lenz</strong>.</>,
-                <>Coordinated university flagship tech events and freshers&apos; induction programs like <strong className="text-white light:text-slate-900 font-semibold">Wibhawi Prathiba.</strong></>,
-                <>Compered <strong className="text-white light:text-slate-900 font-semibold">CSE Drama Fest 2026</strong>.</>,
-              ]}
-            />
+              <ExperienceCard
+                title="B.Sc. (Hons) in Engineering"
+                subtitle="University of Moratuwa - CSE"
+                theme={theme}
+                items={[
+                  <><strong className="text-white light:text-slate-900 font-semibold">Department Representative</strong> for CSE Department.</>,
+                  <>Maintaining <strong className="text-white light:text-slate-900 font-semibold">CGPA 3.54</strong> across core algorithms and engineering.</>,
+                  <>Member of <strong className="text-white light:text-slate-900 font-semibold">CXP Team in AIESEC</strong> &amp; <strong className="text-white light:text-slate-900 font-semibold">Mora Lenz</strong>.</>,
+                  <>Coordinated university flagship tech events and freshers&apos; induction programs like <strong className="text-white light:text-slate-900 font-semibold">Wibhawi Prathiba.</strong></>,
+                  <>Compered <strong className="text-white light:text-slate-900 font-semibold">CSE Drama Fest 2026</strong>.</>,
+                ]}
+              />
 
-            <ExperienceCard
-              title="TRCSL IT Volunteer"
-              subtitle="J/Kopay Christian College"
-              subtitleColor="text-[#f3ba63] light:text-[#b45309]"
-              theme={theme}
-              items={[
-                <>Conducted workshops on <strong className="text-white light:text-slate-900 font-semibold">AI and Digital Security</strong> for students and teachers.</>,
-                <>Contributed to the <strong className="text-white light:text-slate-900 font-semibold">TRCSL</strong> school computer lab and IT development program.</>,
-                <>Assisted in workstation maintenance, local networking, and operating systems setup.</>,
-                <>Mentored students in <strong className="text-white light:text-slate-900 font-semibold">ICT literacy</strong> and fundamental digital skills.</>,
-                <>Supported digital infrastructure complementing the official college web portal.</>,
-              ]}
-            />
-          </motion.div>
-        </div>
+              <ExperienceCard
+                title="TRCSL IT Volunteer"
+                subtitle="J/Kopay Christian College"
+                subtitleColor="text-[#f3ba63] light:text-[#b45309]"
+                theme={theme}
+                items={[
+                  <>Conducted workshops on <strong className="text-white light:text-slate-900 font-semibold">AI and Digital Security</strong> for students and teachers.</>,
+                  <>Contributed to the <strong className="text-white light:text-slate-900 font-semibold">TRCSL</strong> school computer lab and IT development program.</>,
+                  <>Assisted in workstation maintenance, local networking, and operating systems setup.</>,
+                  <>Mentored students in <strong className="text-white light:text-slate-900 font-semibold">ICT literacy</strong> and fundamental digital skills.</>,
+                  <>Supported digital infrastructure complementing the official college web portal.</>,
+                ]}
+              />
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
