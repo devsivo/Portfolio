@@ -1,48 +1,37 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { motion, useScroll, useTransform, useSpring, useInView, type Variants } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import TextEngine from 'spring-text-engine';
 import GlitchHeading from './GlitchHeading';
 
 interface ExperienceCardProps {
-  index: number;
   title: string;
   subtitle: string;
   subtitleColor?: string;
   items: React.ReactNode[];
-  isSectionInView: boolean;
   theme: 'dark' | 'light';
-  cardVariants: Variants;
 }
 
 const ExperienceCard: React.FC<ExperienceCardProps> = ({
-  index,
   title,
   subtitle,
   subtitleColor,
   items,
-  isSectionInView,
   theme,
-  cardVariants,
 }) => {
   return (
-    <motion.div
-      custom={index}
-      variants={cardVariants}
-      initial="hidden"
-      animate={isSectionInView ? 'visible' : 'hidden'}
+    <div
       data-cursor-ignore
-      className={`group relative w-[285px] min-[360px]:w-[325px] sm:w-[360px] lg:w-auto lg:flex-1 lg:min-w-0 shrink-0 lg:shrink p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${
+      className={`group relative w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${
         theme === 'light'
           ? 'bg-gradient-to-br from-[#fdf8ee] to-[#f4e9d6] border border-amber-900/20 hover:border-amber-500/50 hover:from-white hover:to-[#f8efe0] shadow-[0_8px_24px_-4px_rgba(180,83,9,0.08)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.18)]'
           : 'bg-[#0e1015] border border-white/10 hover:border-white/20 hover:bg-[#12151c] shadow-[0_4px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
-      } hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between min-h-[300px] sm:min-h-[350px]`}
+      } hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between min-h-[300px] sm:min-h-[355px] lg:min-h-[370px]`}
     >
       <div>
         <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="text-[15px] min-[360px]:text-base lg:text-[15px] xl:text-lg font-bold text-white light:text-stone-900 whitespace-nowrap transition-colors duration-200 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309]">
+          <h3 className="text-[15px] min-[360px]:text-base sm:text-lg font-bold text-white light:text-stone-900 whitespace-nowrap transition-colors duration-200 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309]">
             {title}
           </h3>
-         
         </div>
 
         <div
@@ -53,7 +42,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           {subtitle}
         </div>
 
-        <ul className="text-xs sm:text-[13px] text-slate-300 light:text-stone-700 space-y-2 list-disc pl-4 font-normal leading-relaxed">
+        <ul className="text-xs sm:text-[13.5px] text-slate-300 light:text-stone-700 space-y-2 list-disc pl-4 font-normal leading-relaxed">
           {items.map((item, idx) => (
             <li key={idx} className="transition-colors duration-150">
               {item}
@@ -61,7 +50,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           ))}
         </ul>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -69,46 +58,27 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   const containerRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
-  const isSectionInView = useInView(containerRef, { once: true, amount: 0.12 });
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, x: 180 },
-    visible: (custom: number) => ({
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.82,
-        delay: 0.08 + custom * 0.12,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    }),
-  };
-
-  const [maxScroll, setMaxScroll] = useState<number>(0);
-  const [isOverflowing, setIsOverflowing] = useState<boolean>(true);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
+  const [maxScroll, setMaxScroll] = useState<number>(600);
+  const [viewportSize, setViewportSize] = useState<{ width: number; height: number }>(() => ({
+    width: typeof window !== 'undefined' ? window.innerWidth : 1280,
+    height: typeof window !== 'undefined' ? window.innerHeight : 800,
+  }));
 
   const calculateDistance = useCallback(() => {
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    setViewportSize({ width: vw, height: vh });
+
     if (!trackRef.current || !wrapperRef.current) return;
     const visibleWidth = wrapperRef.current.clientWidth;
     if (visibleWidth <= 0) return;
 
     const totalTrackWidth = trackRef.current.scrollWidth;
-    const padding = window.innerWidth < 640 ? 12 : 24;
-    const distance = Math.max(0, totalTrackWidth - visibleWidth + padding);
-
-    if (distance > 24 && window.innerWidth < 1024) {
-      setIsOverflowing(true);
-      setMaxScroll(distance);
-    } else {
-      setIsOverflowing(false);
-      setMaxScroll(0);
-    }
+    const endPadding = vw < 640 ? 12 : 24;
+    const distance = Math.max(0, totalTrackWidth - visibleWidth + endPadding);
+    setMaxScroll(distance);
   }, []);
 
   useEffect(() => {
@@ -117,6 +87,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
     const ro = new ResizeObserver(calculateDistance);
     if (trackRef.current) ro.observe(trackRef.current);
     if (wrapperRef.current) ro.observe(wrapperRef.current);
+    document.fonts?.ready?.then(calculateDistance);
 
     return () => {
       window.removeEventListener('resize', calculateDistance);
@@ -124,73 +95,92 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
     };
   }, [calculateDistance]);
 
-  // Inset bounds so first and last cards pause briefly before unpinning
-  const rawX = useTransform(scrollYProgress, [0.03, 0.97], [0, -maxScroll], { clamp: true });
-  const smoothX = useSpring(rawX, { damping: 36, stiffness: 280, mass: 0.08, restDelta: 0.001 });
+  // Slide the whole Experience section in from the right as it scrolls into view
+  const { scrollYProgress: enterProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'start start'],
+  });
+
+  // Lock page vertically while pinned and translate cards horizontally across the track
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const enterOffset = Math.min(viewportSize.width * 0.65, 760);
+  const rawEnterX = useTransform(enterProgress, [0.18, 0.96], [enterOffset, 0], { clamp: true });
+  const smoothEnterX = useSpring(rawEnterX, { damping: 32, stiffness: 260, mass: 0.08, restDelta: 0.001 });
+  const enterOpacity = useTransform(enterProgress, [0.14, 0.65], [0, 1], { clamp: true });
+
+  const isHorizontalPinned = !prefersReducedMotion && maxScroll > 8;
+  const rawX = useTransform(scrollYProgress, [0.05, 0.95], [0, -maxScroll], { clamp: true });
+  const smoothX = useSpring(rawX, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
+  const rawProgressScale = useTransform(scrollYProgress, [0.05, 0.95], [0.06, 1], { clamp: true });
+  const smoothProgressScale = useSpring(rawProgressScale, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
+
+  const scrollRunway = Math.max(Math.round(maxScroll * 1.45), Math.round(viewportSize.height * 0.95));
 
   return (
     <section
       id="experience"
       ref={containerRef}
-      className={isOverflowing ? 'relative w-full h-[160vh] sm:h-[280vh]' : 'relative w-full pt-3 sm:pt-5 pb-8 sm:pb-12'}
+      style={isHorizontalPinned ? { height: `${viewportSize.height + scrollRunway}px` } : undefined}
+      className={isHorizontalPinned ? 'relative w-full' : 'relative w-full pt-3 sm:pt-5 pb-8 sm:pb-12'}
     >
-      <div className={isOverflowing ? 'sticky top-0 h-[460px] min-[360px]:h-[480px] sm:h-[100dvh] w-full flex flex-col justify-start pt-16 sm:pt-20 pb-2 sm:pb-4 overflow-hidden z-10' : 'w-full flex flex-col justify-start pt-3 sm:pt-5 pb-8'}>
+      <div
+        className={
+          isHorizontalPinned
+            ? 'sticky top-0 h-[100dvh] w-full flex flex-col justify-start pt-[clamp(4.75rem,13vh,8rem)] pb-6 overflow-hidden z-10'
+            : 'w-full flex flex-col justify-start pt-3 sm:pt-5 pb-8'
+        }
+      >
         <motion.div
-          initial={{ opacity: 0, x: 80 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 sm:mb-6"
+          style={
+            isHorizontalPinned
+              ? { x: smoothEnterX, opacity: enterOpacity }
+              : undefined
+          }
+          className="w-full will-change-transform"
         >
-          <div className="min-w-0">
-            <GlitchHeading className="whitespace-nowrap">
-              <TextEngine
-                tag="h2"
-                mode="once"
-                letterOut={{ opacity: 0, scale: 0 }}
-                letterIn={{ opacity: 1, scale: 1 }}
-                letterConfig={{ tension: 426, friction: 17 }}
-                letterStagger={27}
-                style={{ whiteSpace: 'nowrap' }}
-                wrapWordClassName="whitespace-nowrap"
-                className="section-heading !mb-0 !border-none !pb-0 text-xl min-[360px]:text-2xl sm:text-3xl font-normal tracking-wide text-white light:text-slate-900 drop-shadow-sm light:drop-shadow-none whitespace-nowrap font-carter"
-              >
-                Education &amp; Experience
-              </TextEngine>
-            </GlitchHeading>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 sm:mb-6">
+            <div className="min-w-0">
+              <GlitchHeading className="whitespace-nowrap">
+                <TextEngine
+                  tag="h2"
+                  mode="once"
+                  letterOut={{ opacity: 0, scale: 0 }}
+                  letterIn={{ opacity: 1, scale: 1 }}
+                  letterConfig={{ tension: 426, friction: 17 }}
+                  letterStagger={27}
+                  style={{ whiteSpace: 'nowrap' }}
+                  wrapWordClassName="whitespace-nowrap"
+                  className="section-heading !mb-0 !border-none !pb-0 text-xl min-[360px]:text-2xl sm:text-3xl font-normal tracking-wide text-white light:text-slate-900 drop-shadow-sm light:drop-shadow-none whitespace-nowrap font-carter"
+                >
+                  Education &amp; Experience
+                </TextEngine>
+              </GlitchHeading>
+            </div>
           </div>
 
-          
-        </motion.div>
+          <div className="relative h-1 w-full bg-white/10 light:bg-slate-200 rounded-full mb-6 sm:mb-8 overflow-hidden">
+            <motion.div
+              style={isHorizontalPinned ? { scaleX: smoothProgressScale } : { scaleX: 1 }}
+              className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#e5a93c] via-[#f59e0b] to-[#fde68a] origin-left"
+            />
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 100 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          className="relative h-1 w-full bg-white/10 light:bg-slate-200 rounded-full mb-6 overflow-hidden"
-        >
-          <motion.div
-            style={{ scaleX: scrollYProgress }}
-            className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#e5a93c] via-[#f59e0b] to-[#fde68a] origin-left"
-          />
-        </motion.div>
-
-        <div ref={wrapperRef} className="w-full overflow-hidden">
-          <motion.div
-            ref={trackRef}
-            style={isOverflowing ? { x: smoothX } : undefined}
-            className={`flex flex-nowrap gap-4 sm:gap-5 lg:gap-6 items-stretch pt-1 pb-3 will-change-transform ${
-              !isOverflowing ? 'justify-between' : ''
-            }`}
-          >
-            <ExperienceCard
-              index={0}
-              title="Secondary Education"
-              subtitle="Jaffna Hindu College"
-              isSectionInView={isSectionInView}
-              theme={theme}
-              cardVariants={cardVariants}
+          <div ref={wrapperRef} className="w-full overflow-hidden">
+            <motion.div
+              ref={trackRef}
+              style={isHorizontalPinned ? { x: smoothX } : undefined}
+              className={`flex gap-4 sm:gap-5 lg:gap-6 items-stretch pt-2 pb-8 will-change-transform ${
+                isHorizontalPinned ? 'flex-nowrap' : 'flex-wrap lg:flex-nowrap justify-between'
+              }`}
+            >
+              <ExperienceCard
+                title="Secondary Education"
+                subtitle="Jaffna Hindu College"
+                theme={theme}
               items={[
                 <>Cleared GCE A/L Examination with <strong className="text-white light:text-slate-900 font-semibold">3As</strong> and GCE O/L Examination with <strong className="text-white light:text-slate-900 font-semibold">9As</strong></>,
                 <>Member of the <strong className="text-white light:text-slate-900 font-semibold">Board of Prefects</strong>.</>,
@@ -201,12 +191,9 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             />
 
             <ExperienceCard
-              index={1}
               title="B.Sc. (Hons) in Engineering"
               subtitle="University of Moratuwa - CSE"
-              isSectionInView={isSectionInView}
               theme={theme}
-              cardVariants={cardVariants}
               items={[
                 <><strong className="text-white light:text-slate-900 font-semibold">Department Representative</strong> for CSE Department.</>,
                 <>Maintaining <strong className="text-white light:text-slate-900 font-semibold">CGPA 3.54</strong> across core algorithms and engineering.</>,
@@ -217,13 +204,10 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             />
 
             <ExperienceCard
-              index={2}
               title="TRCSL IT Volunteer"
               subtitle="J/Kopay Christian College"
               subtitleColor="text-[#f3ba63] light:text-[#b45309]"
-              isSectionInView={isSectionInView}
               theme={theme}
-              cardVariants={cardVariants}
               items={[
                 <>Conducted workshops on <strong className="text-white light:text-slate-900 font-semibold">AI and Digital Security</strong> for students and teachers.</>,
                 <>Contributed to the <strong className="text-white light:text-slate-900 font-semibold">TRCSL</strong> school computer lab and IT development program.</>,
@@ -234,7 +218,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             />
           </motion.div>
         </div>
-
+        </motion.div>
       </div>
     </section>
   );
