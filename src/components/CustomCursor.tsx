@@ -346,6 +346,38 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     };
   }, [isVisible, showOnTouch, targets, rawMouseX, rawMouseY, updateRingToElement, resetRingToMouse, getInteractiveTarget, hasBorder]);
 
+  // Keep cursor ring bounds aligned while active targets animate (e.g. hover scale/lift) or scroll
+  useEffect(() => {
+    if (!activeEl) return;
+
+    let rafId = 0;
+    let lastL = NaN;
+    let lastT = NaN;
+    let lastW = NaN;
+    let lastH = NaN;
+
+    const syncBounds = () => {
+      if (!activeEl.isConnected) return;
+      const rect = activeEl.getBoundingClientRect();
+      if (
+        Math.abs(rect.left - lastL) > 0.25 ||
+        Math.abs(rect.top - lastT) > 0.25 ||
+        Math.abs(rect.width - lastW) > 0.25 ||
+        Math.abs(rect.height - lastH) > 0.25
+      ) {
+        lastL = rect.left;
+        lastT = rect.top;
+        lastW = rect.width;
+        lastH = rect.height;
+        updateRingToElement(activeEl);
+      }
+      rafId = requestAnimationFrame(syncBounds);
+    };
+
+    rafId = requestAnimationFrame(syncBounds);
+    return () => cancelAnimationFrame(rafId);
+  }, [activeEl, updateRingToElement]);
+
   if (isTouchDevice && !showOnTouch) {
     return null;
   }
