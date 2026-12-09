@@ -1,4 +1,4 @@
-# Sujeevakumar Sivodayan — Developer Portfolio
+# Sujeevakumar Sivodayan - Developer Portfolio
 
 A high-performance modern developer portfolio engineered with **React 19, TypeScript, Vite 6, Tailwind CSS, Three.js, and Spring TextEngine**. Built with precision for visual elegance, tactile micro-interactions, dark/light theme switching, and seamless typography.
 
@@ -25,10 +25,10 @@ A high-performance modern developer portfolio engineered with **React 19, TypeSc
 ## 🎨 Typography Architecture
 
 The portfolio implements a deliberate four-tier font pairing:
-- **Hero Display Heading (H1)**: [Anton](https://fonts.google.com/specimen/Anton) — Ultra-bold, authoritative typographic entrance.
-- **Section Headings (H2)**: [Carter One](https://fonts.google.com/specimen/Carter+One) — Expressive display font with rounded geometry and energetic presence.
-- **Body & Paragraphs**: [Inter](https://fonts.google.com/specimen/Inter) — Clean, legible modern sans-serif optimized for reading clarity across all screen sizes.
-- **Badges, Telemetry & Code**: [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) — High-legibility monospaced font for academic stats, tech tags, and time display.
+- **Hero Display Heading (H1)**: [Anton](https://fonts.google.com/specimen/Anton) - Ultra-bold, authoritative typographic entrance.
+- **Section Headings (H2)**: [Carter One](https://fonts.google.com/specimen/Carter+One) - Expressive display font with rounded geometry and energetic presence.
+- **Body & Paragraphs**: [Inter](https://fonts.google.com/specimen/Inter) - Clean, legible modern sans-serif optimized for reading clarity across all screen sizes.
+- **Badges, Telemetry & Code**: [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) - High-legibility monospaced font for academic stats, tech tags, and time display.
 
 ---
 
