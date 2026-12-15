@@ -22,6 +22,7 @@ const PROJECTS_DATA: ProjectData[] = [
     desc: 'Community food-redistribution platform connecting food donors, volunteers, and community hubs. Supports surplus food sharing, volunteer delivery, hub verification and distribution, nearby meal discovery, and community impact tracking.',
     tags: ['Food Redistribution', 'Volunteer Coordination', 'Community Hubs', 'Meal Discovery'],
     links: [
+      { label: 'View Source  ↗', href: 'https://plate-relay.vercel.app/' },
       { label: 'Live Demo ↗', href: 'https://plate-relay.vercel.app/' },
     ],
   },
@@ -77,9 +78,10 @@ const PROJECTS_DATA: ProjectData[] = [
 
 interface ProjectCardProps {
   project: ProjectData;
+  onInspectImage: (project: ProjectData) => void;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => (
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspectImage }) => (
   <div className="relative z-10 flex h-full flex-col justify-center">
     <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#e5a93c]">
       Featured project
@@ -108,7 +110,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => (
         </span>
       ))}
     </div>
-    <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
       {project.links?.map((link) => (
         <a
           key={link.href}
@@ -121,6 +123,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => (
           {link.label}
         </a>
       ))}
+      
     </div>
   </div>
 );
@@ -145,6 +148,7 @@ interface DeckCardProps {
   deckEntered: boolean;
   hasSwiped: boolean;
   incomingFlight: IncomingFlight | null;
+  onInspectImage: (project: ProjectData) => void;
   onSwipe: (step: 1 | -1, throwDirection?: 1 | -1, offsetX?: number) => void;
 }
 
@@ -154,6 +158,7 @@ const DeckCard: React.FC<DeckCardProps> = ({
   deckEntered,
   hasSwiped,
   incomingFlight,
+  onInspectImage,
   onSwipe,
 }) => {
   const isTop = depth === 0;
@@ -164,6 +169,7 @@ const DeckCard: React.FC<DeckCardProps> = ({
   const dragRotate = useTransform(dragX, [-400, 0, 400], [-16, 0, 16], { clamp: true });
   const prevDepthRef = useRef(depth);
   const lastHandledFlightUid = useRef<number | null>(null);
+  const draggedDistanceRef = useRef(0);
   const [revealCount, setRevealCount] = useState(0);
   const isIncoming = depth === 0 && incomingFlight?.projectId === project.id;
 
@@ -206,6 +212,8 @@ const DeckCard: React.FC<DeckCardProps> = ({
   ) => {
     const distance = info.offset.x;
     const velocity = info.velocity.x;
+    draggedDistanceRef.current = Math.abs(distance);
+
     const isFlick =
       Math.abs(velocity) > 500 &&
       Math.abs(distance) > 35 &&
@@ -264,20 +272,50 @@ const DeckCard: React.FC<DeckCardProps> = ({
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.22}
         dragMomentum={false}
-        onTap={isTop ? () => onSwipe(1, -1, 0) : undefined}
+        onDragStart={() => {
+          draggedDistanceRef.current = 0;
+        }}
+        onTap={
+          isTop
+            ? () => {
+                if (draggedDistanceRef.current < 8) {
+                  onSwipe(1, -1, 0);
+                }
+              }
+            : undefined
+        }
         onDragEnd={isTop ? handleDragEnd : undefined}
-        className={`h-full w-full overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl ${
+        className={`relative flex h-full w-full flex-col overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-950 shadow-2xl ${
           isTop ? 'pointer-events-auto cursor-grab active:cursor-grabbing' : 'pointer-events-none'
         }`}
       >
-        <img
-          src={project.image}
-          alt={project.imageAlt || project.title}
-          loading="eager"
-          decoding="async"
-          draggable={false}
-          className="h-full w-full select-none object-cover"
-        />
+        <div className="flex h-6 shrink-0 items-center justify-between border-b border-white/10 bg-slate-900/95 px-3">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+            <span className="h-2 w-2 rounded-full bg-amber-300/80" />
+            <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+          </div>
+         
+        </div>
+
+        <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-slate-950">
+          <img
+            src={project.image}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 select-none object-cover opacity-25 blur-xl"
+          />
+          <img
+            src={project.image}
+            alt={project.imageAlt || project.title}
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            className="relative z-10 h-full w-full select-none object-contain p-1.5"
+          />
+        </div>
+
         {isTop && revealCount > 0 && (
           <motion.div
             key={revealCount}
@@ -285,11 +323,11 @@ const DeckCard: React.FC<DeckCardProps> = ({
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: [0, 0.7, 0], scale: [0.94, 1, 1.04] }}
             transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,169,60,0.34),transparent_68%)]"
+            className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_center,rgba(229,169,60,0.34),transparent_68%)]"
           />
         )}
         {isTop && (
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" />
+          <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black/25 via-transparent to-white/5" />
         )}
       </motion.div>
     </motion.div>
@@ -309,6 +347,7 @@ export const Projects: React.FC = () => {
   const [hasSwiped, setHasSwiped] = useState(false);
   const [thrownCards, setThrownCards] = useState<ThrownCard[]>([]);
   const [incomingFlight, setIncomingFlight] = useState<IncomingFlight | null>(null);
+  const [inspectedProject, setInspectedProject] = useState<ProjectData | null>(null);
 
   const activeProject = PROJECTS_DATA[activeIndex];
   const lockRef = useRef(false);
@@ -322,6 +361,15 @@ export const Projects: React.FC = () => {
       image.decode?.().catch(() => undefined);
     });
   }, []);
+
+  useEffect(() => {
+    if (!inspectedProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInspectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [inspectedProject]);
 
   const throwDistance =
     typeof window !== 'undefined' ? window.innerWidth + 350 : 1500;
@@ -419,7 +467,7 @@ export const Projects: React.FC = () => {
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="h-[460px] sm:h-[360px]"
               >
-                <ProjectCard project={activeProject} />
+                <ProjectCard project={activeProject} onInspectImage={setInspectedProject} />
               </motion.div>
             </AnimatePresence>
 
@@ -482,6 +530,7 @@ export const Projects: React.FC = () => {
                   deckEntered={deckEntered}
                   hasSwiped={hasSwiped}
                   incomingFlight={incomingFlight}
+                  onInspectImage={setInspectedProject}
                   onSwipe={advanceDeck}
                 />
               );
@@ -512,24 +561,71 @@ export const Projects: React.FC = () => {
                   setThrownCards((prev) => prev.filter((item) => item.uid !== thrown.uid));
                 }}
                 style={{ zIndex: 40, willChange: 'transform, opacity' }}
-                className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl"
+                className="pointer-events-none absolute inset-0 flex flex-col overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-950 shadow-2xl"
               >
-                <img
-                  src={thrown.project.image}
-                  alt={thrown.project.imageAlt || thrown.project.title}
-                  draggable={false}
-                  className="h-full w-full select-none object-cover"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" />
+                <div className="flex h-6 shrink-0 items-center border-b border-white/10 bg-slate-900/95 px-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                    <span className="h-2 w-2 rounded-full bg-amber-300/80" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                  </div>
+                </div>
+                <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-slate-950">
+                  <img
+                    src={thrown.project.image}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 select-none object-cover opacity-25 blur-xl"
+                  />
+                  <img
+                    src={thrown.project.image}
+                    alt={thrown.project.imageAlt || thrown.project.title}
+                    draggable={false}
+                    className="relative z-10 h-full w-full select-none object-contain p-1.5"
+                  />
+                </div>
               </motion.div>
             ))}
 
             <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
-              Drag the card to explore
+              Drag the card to explore 
             </p>
           </motion.div>
         </div>
       </motion.div>
+
+      <AnimatePresence>
+        {inspectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setInspectedProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-8 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-5xl overflow-auto rounded-2xl border border-white/15 bg-slate-950 p-3 sm:p-5 shadow-2xl"
+            >
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <h4 className="text-sm sm:text-base font-semibold text-white">
+                  {inspectedProject.title}
+                </h4>
+               
+              </div>
+              <img
+                src={inspectedProject.image}
+                alt={inspectedProject.imageAlt || inspectedProject.title}
+                className="h-auto w-full rounded-xl object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
