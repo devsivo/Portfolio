@@ -93,13 +93,11 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
     };
   }, [calculateDistance]);
 
-  // Slide the whole Experience section in from the right as it scrolls into view
   const { scrollYProgress: enterProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'start start'],
   });
 
-  // Lock page vertically while pinned and translate cards horizontally across the track
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -113,8 +111,11 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   const isHorizontalPinned = !prefersReducedMotion && maxScroll > 8;
   const rawX = useTransform(scrollYProgress, [0.05, 0.95], [0, -maxScroll], { clamp: true });
   const smoothX = useSpring(rawX, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
-  const rawProgressScale = useTransform(scrollYProgress, [0.05, 0.95], [0.06, 1], { clamp: true });
-  const smoothProgressScale = useSpring(rawProgressScale, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
+
+  // Use percentage width so the leading dotted pointer stays perfectly round without stretching
+  const rawProgressPct = useTransform(scrollYProgress, [0.05, 0.95], [6, 100], { clamp: true });
+  const smoothProgressPct = useSpring(rawProgressPct, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
+  const smoothProgressWidth = useTransform(smoothProgressPct, (v) => `${v}%`);
 
   const scrollRunway = Math.max(Math.round(maxScroll * 1.45), Math.round(viewportSize.height * 0.95));
 
@@ -160,11 +161,20 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             </div>
           </div>
 
-          <div className="relative h-1 w-full bg-white/10 light:bg-slate-200 rounded-full mb-6 sm:mb-8 overflow-hidden">
+          {/* Progress track + distinct cyan/teal fill + dotted pointer at the head */}
+          <div className="relative h-1 w-full bg-white/10 light:bg-slate-200 rounded-full mb-6 sm:mb-8">
             <motion.div
-              style={isHorizontalPinned ? { scaleX: smoothProgressScale } : { scaleX: 1 }}
-              className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#e5a93c] via-[#f59e0b] to-[#fde68a] origin-left"
-            />
+              style={isHorizontalPinned ? { width: smoothProgressWidth } : { width: '100%' }}
+              className="relative h-full rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#2dd4bf] to-[#99f6e4] light:from-[#0284c7] light:via-[#0d9488] light:to-[#14b8a6]"
+            >
+              {/* Dotted pointer at the head of the loading bar */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 flex items-center justify-center h-4 w-4 rounded-full border border-dashed border-[#5eead4] light:border-[#0d9488] bg-[#0e1015]/80 light:bg-white/90 shadow-[0_0_10px_rgba(45,212,191,0.65)]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#99f6e4] light:bg-[#0f766e]" />
+              </span>
+            </motion.div>
           </div>
 
           <div ref={wrapperRef} className="w-full overflow-hidden">
