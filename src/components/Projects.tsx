@@ -230,14 +230,12 @@ const DeckCard: React.FC<DeckCardProps> = ({
               x: pose.x,
               y: pose.y,
               rotate: pose.rotate,
-              opacity: isHiddenBack ? 0 : 1,
             }
           : {
               scale: pose.scale - 0.075,
               x: pose.x,
               y: 64 + pose.y,
               rotate: depth === 1 ? -6 : depth === 2 ? 6 : -5,
-              opacity: 0,
             }
       }
       transition={
@@ -252,7 +250,8 @@ const DeckCard: React.FC<DeckCardProps> = ({
       }
       style={{
         zIndex: 20 - depth,
-        willChange: 'transform, opacity',
+        opacity: isHiddenBack ? 0 : 1,
+        willChange: 'transform',
       }}
       className="pointer-events-none absolute inset-0"
     >
