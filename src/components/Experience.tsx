@@ -244,6 +244,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                 category="University chapter"
                 subtitle="University of Moratuwa - CSE"
                 theme={theme}
+                reduceMotion={!!prefersReducedMotion}
                 items={[
                   <><strong className="text-white light:text-slate-900 font-semibold">Department Representative</strong> for CSE Department.</>,
                   <>Maintaining <strong className="text-white light:text-slate-900 font-semibold">CGPA 3.54</strong> across core algorithms and engineering.</>,
@@ -260,6 +261,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                 subtitle="J/Kopay Christian College"
                 subtitleColor="text-[#f3ba63] light:text-[#b45309]"
                 theme={theme}
+                reduceMotion={!!prefersReducedMotion}
                 items={[
                   <>Conducted workshops on <strong className="text-white light:text-slate-900 font-semibold">AI and Digital Security</strong> for students and teachers.</>,
                   <>Contributed to the <strong className="text-white light:text-slate-900 font-semibold">TRCSL</strong> school computer lab and IT development program.</>,
