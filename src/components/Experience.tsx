@@ -23,8 +23,13 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   category,
 }) => {
   return (
-    <div
+    <motion.div
       data-cursor-ignore
+      initial={{ opacity: 0, y: 54, rotateX: 9, scale: 0.96, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.85, delay: index === '01' ? 0.08 : index === '02' ? 0.22 : 0.36, ease: [0.22, 1, 0.36, 1] }}
+      style={{ transformPerspective: 1000, transformOrigin: 'center bottom' }}
       className={`group relative isolate w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 overflow-hidden rounded-[1.6rem] p-5 min-[360px]:p-6 sm:p-7 flex flex-col min-h-[330px] sm:min-h-[375px] lg:min-h-[390px] transition-all duration-500 hover:-translate-y-2 ${theme === 'light'
         ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_24px_65px_-18px_rgba(146,64,14,0.3)]'
         : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_26px_75px_-22px_rgba(229,169,60,0.16)]'
@@ -65,7 +70,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           <span className="text-[#e5a93c] light:text-[#9a5b12]">✳</span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -184,20 +189,33 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             </div>
           </div>
 
-          {/* Progress track + distinct cyan/teal fill + dotted pointer at the head */}
-          <div className="relative h-1 w-full bg-white/10 light:bg-slate-200 rounded-full mb-6 sm:mb-8">
-            <motion.div
-              style={isHorizontalPinned ? { width: smoothProgressWidth } : { width: '100%' }}
-              className="relative h-full rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#2dd4bf] to-[#99f6e4] light:from-[#0284c7] light:via-[#0d9488] light:to-[#14b8a6]"
-            >
-              {/* Dotted pointer at the head of the loading bar */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 flex items-center justify-center h-4 w-4 rounded-full border border-dashed border-[#5eead4] light:border-[#0d9488] bg-[#0e1015]/80 light:bg-white/90 shadow-[0_0_10px_rgba(45,212,191,0.65)]"
+          {/* Cinematic milestone progress rail */}
+          <div className="relative mb-8 sm:mb-10 pt-1">
+            <div className="relative h-[5px] w-full overflow-visible rounded-full bg-white/[0.09] light:bg-amber-900/[0.10] shadow-inner">
+              <motion.div
+                style={isHorizontalPinned ? { width: smoothProgressWidth } : { width: '100%' }}
+                className="relative h-full overflow-visible rounded-full bg-gradient-to-r from-[#e5a93c] via-[#f5d477] to-[#5eead4] light:from-[#b45309] light:via-[#eab308] light:to-[#0d9488] shadow-[0_0_16px_rgba(94,234,212,.25)]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#99f6e4] light:bg-[#0f766e]" />
-              </span>
-            </motion.div>
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute right-0 top-1/2 h-7 w-7 -translate-y-1/2 translate-x-1/2 rounded-full border border-[#99f6e4]/80 bg-[#071116] light:bg-white shadow-[0_0_10px_rgba(94,234,212,.85),0_0_28px_rgba(45,212,191,.5)] flex items-center justify-center"
+                  animate={prefersReducedMotion ? undefined : { scale: [1, 1.22, 1], boxShadow: ['0 0 10px rgba(94,234,212,.65)', '0 0 24px rgba(94,234,212,.95)', '0 0 10px rgba(94,234,212,.65)'] }}
+                  transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#99f6e4] shadow-[0_0_9px_rgba(153,246,228,1)]" />
+                </motion.span>
+              </motion.div>
+              {[33.33, 66.66, 100].map((point, idx) => (
+                <span key={point} aria-hidden="true" className="absolute top-1/2 z-[1] flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#111820] light:border-amber-900/20 light:bg-[#fffaf1]" style={{ left: `${point}%` }}>
+                  <span className="h-1 w-1 rounded-full bg-[#e5a93c] light:bg-[#b45309]" />
+                </span>
+              ))}
+            </div>
+            <div className="mt-3 flex justify-between font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.16em] text-slate-500 light:text-stone-500">
+              <span>01 · Foundations</span>
+              <span>02 · University</span>
+              <span>03 · Impact</span>
+            </div>
           </div>
 
           <div ref={wrapperRef} className="w-full overflow-hidden">
