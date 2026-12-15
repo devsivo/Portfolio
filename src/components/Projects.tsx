@@ -132,11 +132,19 @@ const DEPTH_POSES: Record<number, { scale: number; x: number; y: number; rotate:
   3: { scale: 0.865, x: 8, y: -36, rotate: 4.2 },
 };
 
+interface ReturnFlight {
+  uid: number;
+  projectId: string;
+  direction: 1 | -1;
+  throwDistance: number;
+}
+
 interface DeckCardProps {
   project: ProjectData;
   depth: number;
   deckEntered: boolean;
   hasSwiped: boolean;
+  returnFlight: ReturnFlight | null;
   onSwipe: (step: 1 | -1, throwDirection?: 1 | -1, offsetX?: number) => void;
 }
 
@@ -145,14 +153,37 @@ const DeckCard: React.FC<DeckCardProps> = ({
   depth,
   deckEntered,
   hasSwiped,
+  returnFlight,
   onSwipe,
 }) => {
   const isTop = depth === 0;
   const pose = DEPTH_POSES[depth] ?? DEPTH_POSES[3];
   const isHiddenBack = depth >= 3;
+  const isReturningThisCard = isTop && returnFlight?.projectId === project.id;
 
   const dragX = useMotionValue(0);
   const dragRotate = useTransform(dragX, [-400, 0, 400], [-16, 0, 16]);
+  const prevDepthRef = useRef(depth);
+  const lastHandledReturnUid = useRef<number | null>(null);
+
+  // Imperatively snap the card off-screen BEFORE paint when returning, then let animate() glide it home
+  React.useLayoutEffect(() => {
+    if (
+      isReturningThisCard &&
+      returnFlight &&
+      lastHandledReturnUid.current !== returnFlight.uid
+    ) {
+      lastHandledReturnUid.current = returnFlight.uid;
+      dragX.set(returnFlight.direction * returnFlight.throwDistance);
+      animate(dragX, 0, {
+        duration: 0.72,
+        ease: [0.16, 1, 0.3, 1],
+      });
+    } else if (prevDepthRef.current !== depth) {
+      dragX.set(0);
+    }
+    prevDepthRef.current = depth;
+  }, [depth, isReturningThisCard, returnFlight, dragX]);
 
   const entranceDelay = hasSwiped
     ? 0
@@ -185,17 +216,7 @@ const DeckCard: React.FC<DeckCardProps> = ({
 
   return (
     <motion.div
-      initial={
-        hasSwiped
-          ? {
-              scale: DEPTH_POSES[3].scale,
-              x: DEPTH_POSES[3].x,
-              y: DEPTH_POSES[3].y,
-              rotate: DEPTH_POSES[3].rotate,
-              opacity: 0,
-            }
-          : false
-      }
+      initial={false}
       animate={
         deckEntered
           ? {
@@ -213,15 +234,19 @@ const DeckCard: React.FC<DeckCardProps> = ({
               opacity: 0,
             }
       }
-      transition={{
-        type: 'spring',
-        stiffness: 290,
-        damping: 26,
-        delay: entranceDelay,
-      }}
+      transition={
+        isReturningThisCard
+          ? { duration: 0.72, ease: [0.16, 1, 0.3, 1] }
+          : {
+              type: 'spring',
+              stiffness: 290,
+              damping: 26,
+              delay: entranceDelay,
+            }
+      }
       style={{
-        zIndex: 10 - depth,
-        willChange: 'transform',
+        zIndex: 20 - depth,
+        willChange: 'transform, opacity',
       }}
       className="pointer-events-none absolute inset-0"
     >
@@ -269,10 +294,12 @@ export const Projects: React.FC = () => {
   const [deckEntered, setDeckEntered] = useState(false);
   const [hasSwiped, setHasSwiped] = useState(false);
   const [thrownCards, setThrownCards] = useState<ThrownCard[]>([]);
+  const [returnFlight, setReturnFlight] = useState<ReturnFlight | null>(null);
 
   const activeProject = PROJECTS_DATA[activeIndex];
   const lockRef = useRef(false);
   const uidRef = useRef(0);
+  const lastThrowDirRef = useRef<Record<string, 1 | -1>>({});
 
   useEffect(() => {
     PROJECTS_DATA.forEach((project) => {
@@ -283,19 +310,36 @@ export const Projects: React.FC = () => {
     });
   }, []);
 
+  const throwDistance =
+    typeof window !== 'undefined' ? window.innerWidth + 350 : 1500;
+
   const advanceDeck = (step: 1 | -1, throwDirection: 1 | -1 = -1, startX = 0) => {
     if (lockRef.current) return;
     lockRef.current = true;
     setHasSwiped(true);
 
-    const swipedProject = PROJECTS_DATA[activeIndex];
     const nextIndex = (activeIndex + step + PROJECTS_DATA.length) % PROJECTS_DATA.length;
     const uid = ++uidRef.current;
 
-    setThrownCards((prev) => [
-      ...prev,
-      { uid, project: swipedProject, direction: throwDirection, startX },
-    ]);
+    if (step === 1) {
+      setReturnFlight(null);
+      const swipedProject = PROJECTS_DATA[activeIndex];
+      lastThrowDirRef.current[swipedProject.id] = throwDirection;
+      setThrownCards((prev) => [
+        ...prev,
+        { uid, project: swipedProject, direction: throwDirection, startX },
+      ]);
+    } else {
+      const returningProject = PROJECTS_DATA[nextIndex];
+      const returnFromDir = lastThrowDirRef.current[returningProject.id] ?? -1;
+      setReturnFlight({
+        uid,
+        projectId: returningProject.id,
+        direction: returnFromDir,
+        throwDistance,
+      });
+    }
+
     setActiveIndex(nextIndex);
 
     setTimeout(() => {
@@ -307,10 +351,12 @@ export const Projects: React.FC = () => {
     if (index === activeIndex || lockRef.current) return;
     lockRef.current = true;
     setHasSwiped(true);
+    setReturnFlight(null);
 
     const swipedProject = PROJECTS_DATA[activeIndex];
     const uid = ++uidRef.current;
 
+    lastThrowDirRef.current[swipedProject.id] = -1;
     setThrownCards((prev) => [...prev, { uid, project: swipedProject, direction: -1, startX: 0 }]);
     setActiveIndex(index);
 
@@ -318,14 +364,6 @@ export const Projects: React.FC = () => {
       lockRef.current = false;
     }, 320);
   };
-
-  const visibleCards = [3, 2, 1, 0].map((depth) => {
-    const idx = (activeIndex + depth) % PROJECTS_DATA.length;
-    return { project: PROJECTS_DATA[idx], depth };
-  });
-
-  const throwDistance =
-    typeof window !== 'undefined' ? window.innerWidth + 350 : 1500;
 
   return (
     <section
@@ -421,16 +459,20 @@ export const Projects: React.FC = () => {
             viewport={{ once: true, amount: 0.25 }}
             className="order-1 md:order-2 relative mx-auto w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
           >
-            {visibleCards.map(({ project, depth }) => (
-              <DeckCard
-                key={project.id}
-                project={project}
-                depth={depth}
-                deckEntered={deckEntered}
-                hasSwiped={hasSwiped}
-                onSwipe={advanceDeck}
-              />
-            ))}
+            {PROJECTS_DATA.map((project, index) => {
+              const depth = (index - activeIndex + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+              return (
+                <DeckCard
+                  key={project.id}
+                  project={project}
+                  depth={depth}
+                  deckEntered={deckEntered}
+                  hasSwiped={hasSwiped}
+                  returnFlight={returnFlight}
+                  onSwipe={advanceDeck}
+                />
+              );
+            })}
 
             {thrownCards.map((thrown) => (
               <motion.div
