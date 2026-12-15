@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from 'framer-motion';
 import TextEngine from 'spring-text-engine';
 import GlitchHeading from './GlitchHeading';
@@ -90,7 +90,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => (
 export const Projects: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeProject = PROJECTS_DATA[activeIndex];
-  const [isAnimating, setIsAnimating] = useState(false);
+  useEffect(() => {
+    PROJECTS_DATA.forEach((project) => {
+      if (!project.image) return;
+      const image = new Image();
+      image.src = project.image;
+      image.decode?.().catch(() => undefined);
+    });
+  }, []);
   const cardX = useMotionValue(0);
   const cardRotate = useTransform(cardX, [-520, 0, 520], [-14, 0, 14]);
   const animationLock = useRef(false);
@@ -98,7 +105,6 @@ export const Projects: React.FC = () => {
   const moveCard = (direction: 1 | -1) => {
     if (animationLock.current) return;
     animationLock.current = true;
-    setIsAnimating(true);
     animate(cardX, direction * 520, {
       duration: 0.5,
       ease: [0.42, 0, 1, 1],
@@ -106,7 +112,6 @@ export const Projects: React.FC = () => {
         setActiveIndex((current) => (current + direction + PROJECTS_DATA.length) % PROJECTS_DATA.length);
         cardX.set(0);
         animationLock.current = false;
-        setIsAnimating(false);
       },
     });
   };
@@ -137,8 +142,8 @@ export const Projects: React.FC = () => {
             </div>
           </div>
           <div className="order-1 md:order-2 relative mx-auto w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4]">
-            { [3, 2, 1].map((depth) => { const item = PROJECTS_DATA[(activeIndex + depth) % PROJECTS_DATA.length]; return <motion.div key={`${activeProject.id}-stack-${depth}-${item.id}`} className="absolute inset-0 overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl" animate={{ scale: 1 - depth * 0.045, y: -depth * 18, rotate: depth === 1 ? 2.5 : depth === 2 ? -3 : 2, opacity: depth > 2 ? 0 : 1 }} transition={{ duration: 0.7, ease: [0.42, 0, 0, 1] }} style={{ zIndex: 4 - depth }}><img src={item.image} alt={item.imageAlt || item.title} loading="lazy" draggable={false} className="h-full w-full select-none object-cover" /></motion.div>; }) }
-            <motion.div key={activeProject.id} className="absolute inset-0 z-10 cursor-grab overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl active:cursor-grabbing" style={{ x: cardX, rotate: cardRotate, zIndex: 10 }} drag={isAnimating ? false : "x"} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18} dragMomentum={false} onTap={handleCardTap} onDragEnd={handleDragEnd} initial={false}><img src={activeProject.image} alt={activeProject.imageAlt || activeProject.title} loading="lazy" draggable={false} className="h-full w-full select-none object-cover" /><div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" /></motion.div>
+            { [3, 2, 1].map((depth) => { const item = PROJECTS_DATA[(activeIndex + depth) % PROJECTS_DATA.length]; return <motion.div key={`${activeProject.id}-stack-${depth}-${item.id}`} className="absolute inset-0 overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl" animate={{ scale: 1 - depth * 0.045, y: -depth * 18, rotate: depth === 1 ? 2.5 : depth === 2 ? -3 : 2, opacity: depth > 2 ? 0 : 1 }} transition={{ duration: 0.7, ease: [0.42, 0, 0, 1] }} style={{ zIndex: 4 - depth }}><img src={item.image} alt={item.imageAlt || item.title} loading="eager" decoding="async" fetchPriority="high" draggable={false} className="h-full w-full select-none object-cover" /></motion.div>; }) }
+            <motion.div key={activeProject.id} className="absolute inset-0 z-10 cursor-grab overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl active:cursor-grabbing" style={{ x: cardX, rotate: cardRotate, zIndex: 10, willChange: "transform" }} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18} dragMomentum={false} onTap={handleCardTap} onDragEnd={handleDragEnd} initial={false}><img src={activeProject.image} alt={activeProject.imageAlt || activeProject.title} loading="lazy" draggable={false} className="h-full w-full select-none object-cover" /><div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" /></motion.div>
             <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">Drag the card to explore</p>
           </div>
         </div>
