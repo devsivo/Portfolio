@@ -29,7 +29,11 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       data-cursor-ignore
       initial={reduceMotion ? false : { opacity: 0, y: 64, rotateY: -9, scale: 0.94 }}
       whileInView={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
-      whileHover={reduceMotion ? undefined : { y: -9, scale: 1.012, rotateZ: -0.35 }}
+      whileHover={reduceMotion ? undefined : {
+        y: -7,
+        scale: 1.008,
+        transition: { duration: 0.24, ease: [0.2, 0.8, 0.2, 1] },
+      }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
         opacity: { duration: 0.55, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32 },
