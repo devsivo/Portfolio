@@ -128,9 +128,15 @@ export const App: React.FC = () => {
         const isMobile = window.innerWidth <= 640;
         const isAbout = href === '#about';
         const isExp = href === '#experience';
+        const isProjects = href === '#projects';
 
         let targetY: number | HTMLElement = targetElement as HTMLElement;
         let navOffset = isMobile ? -56 : -60;
+
+        if (isProjects) {
+          const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? (isMobile ? 54 : 64);
+          navOffset = -Math.ceil(headerBottom + 12);
+        }
 
         if (isAbout) {
           targetY = 0;
