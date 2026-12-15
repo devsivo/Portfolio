@@ -336,6 +336,11 @@ export const Projects: React.FC = () => {
       ]);
     } else {
       const returningProject = PROJECTS_DATA[nextIndex];
+      // Remove the old outgoing copy before this project re-enters the deck.
+      // Otherwise its delayed fade-out completion can reveal the returning card a second time.
+      setThrownCards((prev) =>
+        prev.filter((thrown) => thrown.project.id !== returningProject.id)
+      );
       const returnFromDir = lastThrowDirRef.current[returningProject.id] ?? -1;
       setReturnFlight({
         uid,
