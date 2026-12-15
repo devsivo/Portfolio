@@ -133,6 +133,24 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   const milestoneOne = useTransform(smoothProgressPct, (v) => v >= 1 ? 1 : 0);
   const milestoneTwo = useTransform(smoothProgressPct, (v) => v >= 50 ? 1 : 0);
   const milestoneThree = useTransform(smoothProgressPct, (v) => v >= 99.5 ? 1 : 0);
+  const milestoneScales = [
+    useTransform(milestoneOne, (v) => 0.72 + v * 0.48),
+    useTransform(milestoneTwo, (v) => 0.72 + v * 0.48),
+    useTransform(milestoneThree, (v) => 0.72 + v * 0.48),
+  ];
+  const milestoneOpacities = [
+    useTransform(milestoneOne, (v) => 0.38 + v * 0.62),
+    useTransform(milestoneTwo, (v) => 0.38 + v * 0.62),
+    useTransform(milestoneThree, (v) => 0.38 + v * 0.62),
+  ];
+  const milestoneColors = [milestoneOne, milestoneTwo, milestoneThree].map((progress) =>
+    useTransform(progress, (v) => v ? '#f2c66d' : '#64748b')
+  );
+  const milestoneGlows = [milestoneOne, milestoneTwo, milestoneThree].map((progress) =>
+    useTransform(progress, (v) => v
+      ? '0 0 0 4px rgba(229,169,60,.14), 0 0 15px rgba(229,169,60,.8)'
+      : '0 0 0 0 rgba(229,169,60,0)')
+  );
 
   const scrollRunway = Math.max(Math.round(maxScroll * 1.45), Math.round(viewportSize.height * 0.95));
 
@@ -192,24 +210,21 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                   className="absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-[#f4d18a] bg-[#e5a93c] shadow-[0_0_0_4px_rgba(229,169,60,.12),0_0_14px_rgba(229,169,60,.65)]"
                 />
               </motion.div>
-              {[
-                { position: '0%', progress: milestoneOne },
-                { position: '50%', progress: milestoneTwo },
-                { position: '100%', progress: milestoneThree },
-              ].map((milestone, idx) => (
+              {['0%', '50%', '100%'].map((position, idx) => (
                 <motion.span
-                  key={idx}
+                  key={position}
                   aria-hidden="true"
                   style={{
-                    left: milestone.position,
-                    scale: useTransform(milestone.progress, (v) => 0.72 + v * 0.48),
-                    opacity: useTransform(milestone.progress, (v) => 0.38 + v * 0.62),
-                    backgroundColor: useTransform(milestone.progress, (v) => v ? '#f2c66d' : '#64748b'),
-                    boxShadow: useTransform(milestone.progress, (v) => v
-                      ? '0 0 0 4px rgba(229,169,60,.14), 0 0 15px rgba(229,169,60,.8)'
-                      : '0 0 0 0 rgba(229,169,60,0)'),
+                    left: position,
+                    top: '50%',
+                    x: '-50%',
+                    y: '-50%',
+                    scale: milestoneScales[idx],
+                    opacity: milestoneOpacities[idx],
+                    backgroundColor: milestoneColors[idx],
+                    boxShadow: milestoneGlows[idx],
                   }}
-                  className="absolute top-1/2 z-10 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f4d18a]/80"
+                  className="absolute z-10 h-2.5 w-2.5 rounded-full border border-[#f4d18a]/80"
                   transition={{ type: 'spring', stiffness: 320, damping: 20 }}
                 />
               ))}
