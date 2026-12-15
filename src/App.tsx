@@ -36,13 +36,6 @@ if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
-const getSystemTheme = (): 'dark' | 'light' => {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return 'dark';
-  }
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-};
-
 const getThemeQueryParam = (): 'dark' | 'light' | null => {
   if (typeof window === 'undefined') return null;
   const themeParam = new URLSearchParams(window.location.search).get('theme');
@@ -50,7 +43,7 @@ const getThemeQueryParam = (): 'dark' | 'light' | null => {
 };
 
 const resolveInitialTheme = (): 'dark' | 'light' => {
-  return getThemeQueryParam() ?? getSystemTheme();
+  return getThemeQueryParam() ?? 'dark';
 };
 
 export const App: React.FC = () => {
@@ -94,20 +87,6 @@ export const App: React.FC = () => {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
-    const handleSystemThemeChange = (e: MediaQueryListEvent) => {
-      if (getThemeQueryParam() || hasManualThemeOverrideRef.current) return;
-      const next: 'dark' | 'light' = e.matches ? 'light' : 'dark';
-      setTheme(next);
-      document.documentElement.setAttribute('data-theme', next);
-    };
-
-    mediaQuery.addEventListener('change', handleSystemThemeChange);
-    return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
-  }, []);
 
   useEffect(() => {
     if (!isLoading) return;
