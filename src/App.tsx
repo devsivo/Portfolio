@@ -46,6 +46,8 @@ const resolveInitialTheme = (): 'dark' | 'light' => {
   return getThemeQueryParam() ?? 'dark';
 };
 
+const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
+
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>(resolveInitialTheme);
   const hasManualThemeOverrideRef = useRef<boolean>(false);
@@ -181,7 +183,6 @@ export const App: React.FC = () => {
 
   // Persist active section and scroll offset for post-refresh restoration
   useEffect(() => {
-    const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
     let ticking = false;
 
     const trackSection = (shouldPulse = true) => {
@@ -251,22 +252,32 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (isLoading) return;
 
-    const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
     const hash = window.location.hash.replace('#', '');
-    let targetSection: string | null = null;
+    let savedY: number | null = null;
+    let savedSection: string | null = null;
 
-    if (SECTION_IDS.includes(hash)) {
-      targetSection = hash;
-    } else {
-      try {
-        const saved = sessionStorage.getItem('sivo_last_section');
-        if (saved && SECTION_IDS.includes(saved)) {
-          targetSection = saved;
+    try {
+      const rawY = sessionStorage.getItem('sivo_last_scroll_y');
+      if (rawY !== null) {
+        const parsedY = Number(rawY);
+        if (Number.isFinite(parsedY) && parsedY >= 0) {
+          savedY = parsedY;
         }
-      } catch (_) {}
-    }
+      }
 
-    if (!targetSection || targetSection === 'about') {
+      const storedSection = sessionStorage.getItem('sivo_last_section');
+      if (storedSection && SECTION_IDS.includes(storedSection)) {
+        savedSection = storedSection;
+      }
+    } catch (_) {}
+
+    const hasExplicitHash = SECTION_IDS.includes(hash);
+    const targetSection = hasExplicitHash && hash !== savedSection
+      ? hash
+      : savedSection ?? (hasExplicitHash ? hash : null);
+    const shouldUseSavedPosition = savedY !== null && (!hasExplicitHash || hash === savedSection);
+
+    if (!targetSection) {
       return;
     }
 
@@ -277,38 +288,21 @@ export const App: React.FC = () => {
       if (restored) return;
       const el = document.getElementById(targetSection!);
       const lenis = (window as any).lenis;
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const canRestoreSavedPosition = shouldUseSavedPosition && savedY! <= maxScrollY;
 
-      if (el && el.offsetHeight > 50) {
+      if (el && el.offsetHeight > 50 && (!shouldUseSavedPosition || canRestoreSavedPosition || attempts >= 40)) {
         suppressSectionPulseUntilRef.current = performance.now() + 250;
         lastSectionRef.current = targetSection!;
-        const isMobile = window.innerWidth <= 640;
-        const isContact = targetSection === 'contact';
-        const navOffset = isMobile ? -56 : -60;
-
-        let savedY: number | null = null;
-        try {
-          const rawY = sessionStorage.getItem('sivo_last_scroll_y');
-          if (rawY) savedY = parseInt(rawY, 10);
-        } catch (_) {}
-
-        if (isContact) {
+        if (canRestoreSavedPosition) {
           if (lenis) {
-            lenis.scrollTo(el, { offset: 0, immediate: true });
+            lenis.scrollTo(savedY!, { immediate: true });
           } else {
-            el.scrollIntoView({ behavior: 'auto', block: 'end' });
-          }
-        } else if (
-          savedY !== null &&
-          !isNaN(savedY) &&
-          savedY >= el.offsetTop + navOffset - 50 &&
-          savedY <= el.offsetTop + el.offsetHeight
-        ) {
-          if (lenis) {
-            lenis.scrollTo(savedY, { immediate: true });
-          } else {
-            window.scrollTo({ top: savedY, behavior: 'auto' });
+            window.scrollTo({ top: savedY!, behavior: 'auto' });
           }
         } else {
+          const isMobile = window.innerWidth <= 640;
+          const navOffset = isMobile ? -56 : -60;
           if (lenis) {
             lenis.scrollTo(el, { offset: navOffset, immediate: true });
           } else {
