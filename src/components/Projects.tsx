@@ -77,9 +77,10 @@ const PROJECTS_DATA: ProjectData[] = [
 
 interface ProjectCardProps {
   project: ProjectData;
+  onNext: () => void;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, onNext }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const shineRef = useRef<HTMLDivElement | null>(null);
   const rafId = useRef<number>(0);
@@ -129,6 +130,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onClick={onNext}
+      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onNext(); } }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Next project. Current project: ${project.title}`}
     >
       <div
         ref={shineRef}
@@ -286,7 +292,7 @@ export const Projects: React.FC = () => {
                 className="relative h-full min-h-0"
                 aria-live="polite"
               >
-                <ProjectCard project={activeProject} />
+                <ProjectCard project={activeProject} onNext={showNext} />
               </motion.div>
             </AnimatePresence>
           </div>
