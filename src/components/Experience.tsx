@@ -52,7 +52,6 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       </div>
      
       <div className="relative">
-        <div className="mb-2 h-px w-12 bg-gradient-to-r from-[#e5a93c] to-transparent transition-all duration-500 group-hover:w-24" />
         <h3 className="max-w-[90%] text-xl min-[360px]:text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white light:text-stone-900 transition-colors duration-300 group-hover:text-[#f0bd5c] light:group-hover:text-[#a45b12]">
           {title}
         </h3>
@@ -63,13 +62,11 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       <ul className="mt-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 light:text-stone-700 font-normal leading-relaxed">
         {items.map((item, idx) => (
           <li key={idx} className="flex items-start gap-3">
-            <span aria-hidden="true" className="mt-[0.48rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-[#e5a93c] bg-[#e5a93c]/20" />
             <span>{item}</span>
           </li>
         ))}
       </ul>
       <div className="mt-auto pt-6">
-        <div className="h-px w-full bg-gradient-to-r from-[#e5a93c]/35 via-white/10 to-transparent light:via-amber-900/10" />
         <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 light:text-stone-400">
          
         </div>
@@ -191,14 +188,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                   className="absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-[#f4d18a] bg-[#e5a93c] shadow-[0_0_0_4px_rgba(229,169,60,.12),0_0_14px_rgba(229,169,60,.65)]"
                 />
               </motion.div>
-              {[33.33, 66.66, 100].map((point) => (
-                <span
-                  key={point}
-                  aria-hidden="true"
-                  className="absolute top-1/2 z-[1] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-slate-500/50 bg-[#151a22] light:border-amber-900/25 light:bg-[#fffaf1]"
-                  style={{ left: `${point}%` }}
-                />
-              ))}
+
             </div>
             <div className="mt-3 flex justify-between font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.14em] text-slate-500 light:text-stone-500">
               <span>01 <span className="text-slate-400 light:text-stone-400">/ Foundations</span></span>
