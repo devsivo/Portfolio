@@ -14,112 +14,64 @@ export interface SkillsShowcaseProps {
 }
 
 export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }) => {
+  const isLight = theme === 'light';
+
   const skills: SkillItem[] = [
-    {
-      name: 'Python',
-      icon: (
-        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M11.9 2c-5.2 0-4.9 2.2-4.9 2.2l.1 2.3h4.9v.7H5.2S2 6.8 2 12s2.8 5 2.8 5h1.7v-2.3s-.1-2.8 2.8-2.8h4.7s2.7.1 2.7-2.7V4.7S17.1 2 11.9 2zm-2.7 1.5c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z"
-            fill="#38bdf8"
-          />
-          <path
-            d="M12.1 22c5.2 0 4.9-2.2 4.9-2.2l-.1-2.3h-4.9v-.7h6.8s3.2.4 3.2-4.8-2.8-5-2.8-5h-1.7v2.3s.1 2.8-2.8 2.8H10s-2.7-.1-2.7 2.7v4.5s-.4 2.7 4.8 2.7zm2.7-1.5c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"
-            fill="#facc15"
-          />
-        </svg>
-      ),
-    },
     {
       name: 'C / C++',
       icon: (
         <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
           <path
-            d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.9 3.8v7.9L12 19.8l-6.9-3.9V8.1L12 4.2z"
-            fill="#0284c7"
+            d="M12 2.2L3.5 7.1v9.8L12 21.8l8.5-4.9V7.1L12 2.2z"
+            fill={isLight ? '#e0f2fe' : '#082f49'}
+            stroke={isLight ? '#0284c7' : '#38bdf8'}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
           />
           <path
-            d="M11 9.5a3 3 0 100 5 3 3 0 000-5zm4 1.5h1v1h1v1h-1v1h-1v-1h-1v-1h1v-1zm4 0h1v1h1v1h-1v1h-1v-1h-1v-1h1v-1z"
-            fill={theme === 'light' ? '#0369a1' : '#38bdf8'}
+            d="M11.1 9.4a2.8 2.8 0 100 5.2 2.8 2.8 0 002.2-1.1"
+            stroke={isLight ? '#0369a1' : '#7dd3fc'}
+            strokeWidth="1.75"
+            strokeLinecap="round"
           />
-        </svg>
-      ),
-    },
-    {
-      name: 'React 19',
-      icon: (
-        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke={theme === 'light' ? '#0284c7' : '#44f0ff'} strokeWidth="1.6">
-          <ellipse cx="12" cy="12" rx="10" ry="4.2" />
-          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" />
-          <circle cx="12" cy="12" r="1.6" fill={theme === 'light' ? '#0284c7' : '#44f0ff'} />
-        </svg>
-      ),
-    },
-    {
-      name: 'TypeScript',
-      icon: (
-        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
-          <rect width="24" height="24" rx="4" fill="#3178C6" />
           <path
-            d="M5 11h6v2.2H8.8V19H6.3v-5.8H5V11zm7.8 4.7c.6.4 1.3.6 2 .6.8 0 1.2-.3 1.2-.7 0-.5-.4-.7-1.4-1.1-1.3-.4-2.1-1.1-2.1-2.2 0-1.4 1.1-2.3 2.8-2.3 1 0 1.8.3 2.4.7l-.6 1.7c-.5-.3-1.1-.5-1.8-.5-.7 0-1.1.3-1.1.7 0 .4.4.6 1.3 1 1.4.5 2.2 1.1 2.2 2.3 0 1.5-1.2 2.4-3 2.4-1.1 0-2.1-.3-2.8-.8l.8-1.8z"
-            fill="#ffffff"
+            d="M15.6 10.5v3m-1.5-1.5h3m3-1.5v3m-1.5-1.5h3"
+            stroke={isLight ? '#0284c7' : '#38bdf8'}
+            strokeWidth="1.45"
+            strokeLinecap="round"
           />
-        </svg>
-      ),
-    },
-    {
-      name: 'JavaScript',
-      icon: (
-        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
-          <rect width="24" height="24" rx="4" fill="#F7DF1E" />
-          <path
-            d="M7.5 18c-.8 0-1.4-.4-1.8-1l1.5-1c.2.3.5.5.8.5.5 0 .8-.3.8-.9V10h2.2v5.8c0 1.4-.9 2.2-2.5 2.2zm7.2 0c-1.8 0-2.9-1.1-2.9-2.6 0-1.6 1.1-2.6 2.7-2.6.9 0 1.6.3 2 .8l-1.3 1.1c-.3-.3-.5-.4-.8-.4-.4 0-.8.3-.8.9 0 .6.3.9.8.9.3 0 .6-.1.8-.4l1.3 1.1c-.5.7-1.2 1.2-2.6 1.2z"
-            fill="#000000"
-          />
-        </svg>
-      ),
-    },
-    {
-      name: 'DSA & Algorithms',
-      icon: (
-        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke={theme === 'light' ? '#0284c7' : '#38bdf8'} strokeWidth="1.7">
-          <circle cx="12" cy="5" r="3" />
-          <circle cx="6" cy="19" r="3" />
-          <circle cx="18" cy="19" r="3" />
-          <path d="M10 7.5l-2.5 9m7-9l2.5 9" />
         </svg>
       ),
     },
     {
       name: 'ESP32 & IoT',
       icon: (
-        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke={theme === 'light' ? '#16a34a' : '#22c55e'} strokeWidth="1.8">
-          <rect x="5" y="5" width="14" height="14" rx="2" />
-          <path d="M9 9h6v6H9z" />
-          <path d="M2 9h3m-3 6h3m14-6h3m-3 6h3M9 2v3m6-3v3m-6 14v3m6-3v3" />
-        </svg>
-      ),
-    },
-    {
-      name: 'Tailwind CSS',
-      icon: (
         <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 6c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6 1.2 1.2 2.6 2.6 5.5 2.6 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6-1.2-1.2-2.6-2.6-5.5-2.6zm-6 6c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6 1.2 1.2 2.6 2.6 5.5 2.6 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6-1.2-1.2-2.6-2.6-5.5-2.6z"
-            fill={theme === 'light' ? '#0284c7' : '#38bdf8'}
+          <rect
+            x="5.5"
+            y="5.5"
+            width="13"
+            height="13"
+            rx="2.5"
+            fill={isLight ? '#dcfce7' : '#052e16'}
+            stroke={isLight ? '#16a34a' : '#4ade80'}
+            strokeWidth="1.6"
           />
-        </svg>
-      ),
-    },
-    {
-      name: 'Machine Learning',
-      icon: (
-        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8">
-          <circle cx="6" cy="6" r="3" />
-          <circle cx="18" cy="6" r="3" />
-          <circle cx="12" cy="18" r="3" />
-          <path d="M8 8l3 7m2 0l3-7m-8 0h6" />
+          <rect
+            x="9.2"
+            y="9.2"
+            width="5.6"
+            height="5.6"
+            rx="1"
+            stroke={isLight ? '#15803d' : '#22c55e'}
+            strokeWidth="1.5"
+          />
+          <path
+            d="M2.5 9.5h3m-3 5h3m13-5h3m-3 5h3M9.5 2.5v3m5-3v3m-5 13v3m5-3v3"
+            stroke={isLight ? '#16a34a' : '#4ade80'}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </svg>
       ),
     },
@@ -128,8 +80,160 @@ export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }
       icon: (
         <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
           <path
-            d="M12 2C6.47 2 2 6.47 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"
-            fill={theme === 'light' ? '#0f172a' : '#f4f4f5'}
+            d="M12 2.2a9.8 9.8 0 00-3.1 19.1c.49.09.67-.21.67-.47v-1.7c-2.72.59-3.3-1.17-3.3-1.17-.45-1.13-1.09-1.43-1.09-1.43-.89-.61.07-.6.07-.6.98.07 1.5 1.01 1.5 1.01.87 1.5 2.29 1.06 2.85.81.09-.63.34-1.06.62-1.31-2.17-.25-4.46-1.09-4.46-4.84 0-1.07.38-1.94 1.01-2.63-.1-.25-.44-1.25.1-2.6 0 0 .82-.26 2.69 1a9.4 9.4 0 014.9 0c1.87-1.26 2.69-1 2.69-1 .54 1.35.2 2.35.1 2.6.63.69 1.01 1.56 1.01 2.63 0 3.76-2.29 4.59-4.47 4.83.35.3.67.9.67 1.82v2.7c0 .26.18.57.68.47A9.8 9.8 0 0012 2.2z"
+            fill={isLight ? '#0f172a' : '#f8fafc'}
+          />
+        </svg>
+      ),
+    },
+    {
+      name: 'Java',
+      icon: (
+        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="skill-java-flame" x1="12" y1="2.4" x2="12" y2="8.8" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#ef4444" />
+              <stop offset="100%" stopColor="#f97316" />
+            </linearGradient>
+            <linearGradient id="skill-java-cup" x1="6.5" y1="9.2" x2="16.5" y2="15.8" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#fb923c" />
+              <stop offset="100%" stopColor="#ea580c" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M12.2 2.5c-.2 1.2-1.1 1.9-1.9 2.7-.8.8-1.1 1.7-.5 2.6.4.6 1.1.9 1.8.9 1.5 0 2.7-.9 2.7-2.2 0-1-.6-1.7-1.2-2.3-.4-.4-.7-.9-.9-1.5z"
+            fill="url(#skill-java-flame)"
+          />
+          <path
+            d="M14.7 4.4c.4.7.2 1.5-.4 2.1-.5.5-.8 1-.7 1.7.7-.2 1.4-.8 1.6-1.6.2-.8-.1-1.6-.5-2.2z"
+            fill="#ef4444"
+            opacity="0.85"
+          />
+          <path
+            d="M6.6 9.2h9.8v2.1c0 2.7-2.1 4.6-4.9 4.6s-4.9-1.9-4.9-4.6V9.2z"
+            fill="url(#skill-java-cup)"
+          />
+          <path
+            d="M7.5 9.9h8"
+            stroke="#fed7aa"
+            strokeWidth="0.9"
+            strokeLinecap="round"
+            opacity="0.75"
+          />
+          <path
+            d="M16.4 10h1.1c1.1 0 1.9.8 1.9 1.8s-.8 1.8-1.9 1.8h-1.1"
+            stroke="#f97316"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M7.2 15.6c-1.4.8-1.1 1.9 2.8 1.9 3.6 0 6.4-.6 6.8-1.5"
+            stroke="#f97316"
+            strokeWidth="1.55"
+            strokeLinecap="round"
+          />
+          <path
+            d="M5.6 17.5c-1.2.9.4 2 4.9 2 4.2 0 7.4-.7 7.9-1.7"
+            stroke="#ef4444"
+            strokeWidth="1.55"
+            strokeLinecap="round"
+          />
+          <path
+            d="M7.5 21.1h8.8"
+            stroke="#ef4444"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      ),
+    },
+    {
+      name: 'JavaScript',
+      icon: (
+        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="5" fill="#F7DF1E" />
+          {/* J */}
+          <path
+            d="M10.8 10v6.2c0 1.4-.8 2.2-2.2 2.2-.9 0-1.6-.4-2-1.1l1.5-.9c.2.4.5.6.8.6.4 0 .7-.2.7-.8V10h1.2z"
+            fill="#111827"
+          />
+          <rect x="9.1" y="10" width="1.8" height="6.2" fill="#111827" />
+          {/* S */}
+          <path
+            d="M17.8 11.6c-.4-.6-1-.9-1.8-.9-.7 0-1.1.3-1.1.7 0 .5.5.7 1.4 1 1.4.5 2.2 1.1 2.2 2.3 0 1.5-1.2 2.4-3 2.4-1.3 0-2.4-.5-3-1.4l1.4-1c.4.6 1 .9 1.7.9.8 0 1.2-.3 1.2-.8 0-.5-.4-.7-1.4-1.1-1.3-.4-2.1-1-2.1-2.2 0-1.4 1.1-2.3 2.7-2.3 1.2 0 2.1.4 2.6 1.2l-1.4 1.2z"
+            fill="#111827"
+          />
+        </svg>
+      ),
+    },
+    {
+      name: 'Machine Learning',
+      icon: (
+        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M7.5 6.5h9M7.5 6.5L12 17m4.5-10.5L12 17"
+            stroke={isLight ? '#d97706' : '#fbbf24'}
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <circle cx="6.2" cy="6.5" r="2.7" fill={isLight ? '#fef3c7' : '#451a03'} stroke="#f59e0b" strokeWidth="1.6" />
+          <circle cx="17.8" cy="6.5" r="2.7" fill={isLight ? '#fef3c7' : '#451a03'} stroke="#f59e0b" strokeWidth="1.6" />
+          <circle cx="12" cy="17.8" r="2.7" fill={isLight ? '#fef3c7' : '#451a03'} stroke="#f59e0b" strokeWidth="1.6" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Python',
+      icon: (
+        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M11.9 2.2c-5 0-4.7 2.1-4.7 2.1l.1 2.2h4.8v.7H5.4S2.2 6.8 2.2 11.8s2.7 4.8 2.7 4.8h1.6v-2.2s-.1-2.7 2.7-2.7h4.5s2.6.1 2.6-2.6V4.8S16.9 2.2 11.9 2.2zm-2.6 1.4a.85.85 0 110 1.7.85.85 0 010-1.7z"
+            fill={isLight ? '#0284c7' : '#38bdf8'}
+          />
+          <path
+            d="M12.1 21.8c5 0 4.7-2.1 4.7-2.1l-.1-2.2h-4.8v-.7h6.7s3.2.4 3.2-4.6-2.7-4.8-2.7-4.8h-1.6v2.2s.1 2.7-2.7 2.7H10s-2.6-.1-2.6 2.6v4.4s-.4 2.6 4.7 2.6zm2.6-1.4a.85.85 0 110-1.7.85.85 0 010 1.7z"
+            fill={isLight ? '#eab308' : '#facc15'}
+          />
+        </svg>
+      ),
+    },
+    {
+      name: 'React 19',
+      icon: (
+        <svg
+          className="w-8 h-8 sm:w-9 sm:h-9"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke={isLight ? '#0284c7' : '#38bdf8'}
+          strokeWidth="1.55"
+        >
+          <ellipse cx="12" cy="12" rx="9.8" ry="4" />
+          <ellipse cx="12" cy="12" rx="9.8" ry="4" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="9.8" ry="4" transform="rotate(120 12 12)" />
+          <circle cx="12" cy="12" r="1.75" fill={isLight ? '#0284c7' : '#38bdf8'} stroke="none" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Tailwind CSS',
+      icon: (
+        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 6.5c-3 0-4.9 1.5-5.7 4.5 1.1-1.5 2.5-2.1 4-1.7.9.2 1.5.9 2.2 1.5 1.1 1.1 2.4 2.5 5.2 2.5 3 0 4.9-1.5 5.7-4.5-1.1 1.5-2.5 2.1-4 1.7-.9-.2-1.5-.9-2.2-1.5-1.1-1.1-2.4-2.5-5.2-2.5zm-5.7 5.7c-3 0-4.9 1.5-5.7 4.5 1.1-1.5 2.5-2.1 4-1.7.9.2 1.5.9 2.2 1.5 1.1 1.1 2.4 2.5 5.2 2.5 3 0 4.9-1.5 5.7-4.5-1.1 1.5-2.5 2.1-4 1.7-.9-.2-1.5-.9-2.2-1.5-1.1-1.1-2.4-2.5-5.2-2.5z"
+            fill={isLight ? '#0284c7' : '#38bdf8'}
+          />
+        </svg>
+      ),
+    },
+    {
+      name: 'TypeScript',
+      icon: (
+        <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="5" fill="#3178C6" />
+          <path
+            d="M5.2 11.2h5.7v2.1H9.1v5.5H7v-5.5H5.2v-2.1zm7.4 4.5c.6.4 1.2.6 1.9.6.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.3-1-1.3-.4-2-1-2-2.1 0-1.3 1-2.2 2.6-2.2 1 0 1.7.3 2.3.7l-.6 1.6c-.5-.3-1-.5-1.7-.5-.6 0-1 .3-1 .6 0 .4.4.6 1.2.9 1.3.5 2.1 1.1 2.1 2.2 0 1.4-1.1 2.3-2.9 2.3-1 0-2-.3-2.6-.8l.7-1.7z"
+            fill="#ffffff"
           />
         </svg>
       ),
@@ -162,7 +266,6 @@ export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }
                 Skills &amp; Technologies
               </TextEngine>
             </GlitchHeading>
-           
           </div>
         </div>
 
@@ -179,21 +282,21 @@ export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }
         >
           <SpectralTiles
             intro={false}
-            color={theme === 'light' ? "#d97706" : "#9A5B2C"}
-            glowColor={theme === 'light' ? "#fef3c7" : "#ffe5db"}
+            color={isLight ? '#d97706' : '#9A5B2C'}
+            glowColor={isLight ? '#fef3c7' : '#ffe5db'}
             tilt={40}
             zoom={1.1}
-            lightSize={theme === 'light' ? 1.05 : 1.65}
-            frost={theme === 'light' ? 0.38 : 0.55}
+            lightSize={isLight ? 1.05 : 1.65}
+            frost={isLight ? 0.38 : 0.55}
             gap={0.065}
             scatter={0.59}
-            fog={theme === 'light' ? 0.08 : 0.51}
-            edgeGlow={theme === 'light' ? 2.2 : 1}
-            rim={theme === 'light' ? 2.4 : 1}
-            lightIntensity={theme === 'light' ? 1.45 : 1}
-            lift={1.4500000000000002}
+            fog={isLight ? 0.08 : 0.51}
+            edgeGlow={isLight ? 2.2 : 1}
+            rim={isLight ? 2.4 : 1}
+            lightIntensity={isLight ? 1.45 : 1}
+            lift={1.45}
             lean={1.25}
-            backgroundColor={theme === 'light' ? "#f5eee0" : "#000000"}
+            backgroundColor={isLight ? '#f5eee0' : '#000000'}
             style={{ minHeight: 'clamp(460px, 60vh, 560px)' }}
           >
             <div className="relative z-10 p-3 sm:p-6 flex flex-col justify-center h-full bg-transparent">
