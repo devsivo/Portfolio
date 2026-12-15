@@ -366,7 +366,7 @@ export const Projects: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="min-h-[270px] sm:min-h-[300px]"
+                className="h-[460px] sm:h-[360px]"
               >
                 <ProjectCard project={activeProject} />
               </motion.div>

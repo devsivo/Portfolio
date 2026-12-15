@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import SpectralTiles from './SpectralTiles';
 import TextEngine from 'spring-text-engine';
 import GlitchHeading from './GlitchHeading';
@@ -13,7 +13,7 @@ export interface SkillsShowcaseProps {
   theme?: 'dark' | 'light';
 }
 
-const skillGridVariants = {
+const skillGridVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -23,7 +23,7 @@ const skillGridVariants = {
   },
 };
 
-const skillCardVariants = {
+const skillCardVariants: Variants = {
   hidden: {
     opacity: 0,
     y: 28,
@@ -35,7 +35,7 @@ const skillCardVariants = {
     scale: 1,
     transition: {
       duration: 0.55,
-      ease: [0.16, 1, 0.3, 1],
+      ease: [0.16, 1, 0.3, 1] as const,
     },
   },
 };
