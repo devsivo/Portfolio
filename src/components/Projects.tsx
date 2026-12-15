@@ -122,7 +122,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       ref={cardRef}
       data-cursor-target
       data-cursor-card
-      className="project-item !p-4 !rounded-2xl bg-black/40 hover:bg-black/65 border border-white/10 hover:border-[#e5a93c]/50 backdrop-blur-md transition-all !flex flex-col justify-between h-full cursor-pointer focus:outline-none focus:ring-0"
+      className="project-item !p-3 sm:!p-3 !rounded-xl bg-black/40 hover:bg-black/65 border border-white/10 hover:border-[#e5a93c]/50 backdrop-blur-md transition-all !flex flex-col justify-between h-full cursor-pointer focus:outline-none focus:ring-0"
       style={{
         transform: 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)',
         transition: 'transform 0.15s ease-out, border-color 0.2s, background-color 0.2s',
@@ -142,7 +142,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
       <div className="flex flex-col">
         {project.image && (
-          <div className="project-image-wrap !mb-2.5 !rounded-lg overflow-hidden border border-white/10 aspect-[16/9]">
+          <div className="project-image-wrap !mb-2 !rounded-lg overflow-hidden border border-white/10 aspect-[16/9] max-h-36 sm:max-h-40">
             <img
               src={project.image}
               alt={project.imageAlt || project.title}
@@ -161,13 +161,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             letterIn={{ opacity: 1, scale: 1 }}
             letterConfig={{ tension: 426, friction: 17 }}
             letterStagger={27}
-            className="text-sm sm:text-[15px] font-bold text-white light:text-slate-900 tracking-tight drop-shadow-sm light:drop-shadow-none leading-snug"
+            className="text-xs sm:text-sm font-bold text-white light:text-slate-900 tracking-tight drop-shadow-sm light:drop-shadow-none leading-snug"
           >
             {project.title}
           </TextEngine>
         </div>
 
-        <p className="project-desc !text-xs !leading-relaxed text-[#cbd5e1] light:text-slate-600 !mb-3">
+        <p className="project-desc !text-[11px] sm:!text-xs !leading-snug text-[#cbd5e1] light:text-slate-600 !mb-2">
           {project.desc}
         </p>
       </div>
@@ -175,7 +175,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       <div className="mt-auto">
         <div className="project-tech !gap-1 !mb-2 flex flex-wrap items-center">
           {project.tags.map((t, idx) => (
-            <span key={idx} className="tech-badge !text-[10px] !px-1.5 !py-0.5 !rounded">
+            <span key={idx} className="tech-badge !text-[9px] !px-1.5 !py-0.5 !rounded">
               {t}
             </span>
           ))}
@@ -219,7 +219,7 @@ export const Projects: React.FC = () => {
   };
 
   return (
-    <section className="section relative w-full min-h-0 flex flex-col justify-start pt-3 sm:pt-5 pb-8 sm:pb-12" id="projects">
+    <section className="section relative w-full min-h-0 flex flex-col justify-start pt-2 sm:pt-3 pb-3 sm:pb-4" id="projects">
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -227,7 +227,7 @@ export const Projects: React.FC = () => {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 w-full"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3 sm:mb-4">
           <div>
             <GlitchHeading className="whitespace-nowrap">
               <TextEngine
@@ -271,11 +271,11 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-4xl px-1 sm:px-5 pb-5">
+        <div className="relative mx-auto w-full max-w-3xl px-1 sm:px-4 pb-2">
           <div className="absolute inset-x-7 sm:inset-x-12 top-3 bottom-0 rounded-3xl border border-white/10 light:border-slate-200 bg-white/[0.035] light:bg-slate-100/80 rotate-[2deg] scale-[0.97]" aria-hidden="true" />
           <div className="absolute inset-x-4 sm:inset-x-7 top-1.5 bottom-2 rounded-3xl border border-white/10 light:border-slate-200 bg-white/[0.05] light:bg-slate-50 rotate-[-1deg] scale-[0.985]" aria-hidden="true" />
 
-          <div className="relative min-h-[390px] sm:min-h-[340px]">
+          <div className="relative min-h-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeProject.id}
@@ -283,7 +283,7 @@ export const Projects: React.FC = () => {
                 animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -28, rotate: -1, scale: 0.985 }}
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full min-h-[390px] sm:min-h-[340px]"
+                className="relative h-full min-h-0"
                 aria-live="polite"
               >
                 <ProjectCard project={activeProject} />
@@ -291,7 +291,7 @@ export const Projects: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          <div className="relative z-10 flex justify-center gap-2 pt-4" aria-label="Choose a project">
+          <div className="relative z-10 flex justify-center gap-2 pt-2" aria-label="Choose a project">
             {PROJECTS_DATA.map((project, index) => (
               <button
                 key={project.id}
