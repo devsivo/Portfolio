@@ -75,239 +75,49 @@ const PROJECTS_DATA: ProjectData[] = [
   },
 ];
 
-interface ProjectCardProps {
-  project: ProjectData;
-  onNext: () => void;
-}
+interface ProjectCardProps { project: ProjectData; }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, onNext }) => {
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const shineRef = useRef<HTMLDivElement | null>(null);
-  const rafId = useRef<number>(0);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotX = ((y - centerY) / centerY) * -3;
-    const rotY = ((x - centerX) / centerX) * 3;
-
-    if (rafId.current) cancelAnimationFrame(rafId.current);
-    rafId.current = requestAnimationFrame(() => {
-      if (cardRef.current) {
-        cardRef.current.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`;
-      }
-      if (shineRef.current) {
-        shineRef.current.style.background = `radial-gradient(280px circle at ${x}px ${y}px, rgba(255, 255, 255, 0.08), transparent 60%)`;
-        shineRef.current.style.opacity = '1';
-      }
-    });
-  };
-
-  const handleMouseLeave = () => {
-    if (rafId.current) cancelAnimationFrame(rafId.current);
-    if (cardRef.current) {
-      cardRef.current.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-    }
-    if (shineRef.current) {
-      shineRef.current.style.opacity = '0';
-    }
-  };
-
-  return (
-    <article
-      ref={cardRef}
-      data-cursor-target
-      data-cursor-card
-      className="project-item !p-3 sm:!p-3 !rounded-xl bg-black/40 hover:bg-black/65 border border-white/10 hover:border-[#e5a93c]/50 backdrop-blur-md transition-all !flex flex-col justify-between h-full cursor-pointer focus:outline-none focus:ring-0"
-      style={{
-        transform: 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)',
-        transition: 'transform 0.15s ease-out, border-color 0.2s, background-color 0.2s',
-      }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onClick={onNext}
-      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onNext(); } }}
-      role="button"
-      tabIndex={0}
-      aria-label={`Next project. Current project: ${project.title}`}
-    >
-      <div
-        ref={shineRef}
-        className="project-shine"
-        style={{
-          background: 'radial-gradient(280px circle at -999px -999px, rgba(255, 255, 255, 0.08), transparent 60%)',
-          opacity: 0,
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="flex flex-col">
-        {project.image && (
-          <div className="project-image-wrap !mb-2 !rounded-lg overflow-hidden border border-white/10 aspect-[16/9] max-h-36 sm:max-h-40">
-            <img
-              src={project.image}
-              alt={project.imageAlt || project.title}
-              loading="lazy"
-              className="w-full h-full object-cover"
-            />
-            <div className="project-image-overlay" />
-          </div>
-        )}
-
-        <div className="project-header !mb-1.5 flex items-start justify-between gap-2 sm:min-h-[2.5rem]">
-          <TextEngine
-            tag="h3"
-            mode="once"
-            letterOut={{ opacity: 0, scale: 0 }}
-            letterIn={{ opacity: 1, scale: 1 }}
-            letterConfig={{ tension: 426, friction: 17 }}
-            letterStagger={27}
-            className="text-xs sm:text-sm font-bold text-white light:text-slate-900 tracking-tight drop-shadow-sm light:drop-shadow-none leading-snug"
-          >
-            {project.title}
-          </TextEngine>
-        </div>
-
-        <p className="project-desc !text-[11px] sm:!text-xs !leading-snug text-[#cbd5e1] light:text-slate-600 !mb-2">
-          {project.desc}
-        </p>
-      </div>
-
-      <div className="mt-auto">
-        <div className="project-tech !gap-1 !mb-2 flex flex-wrap items-center">
-          {project.tags.map((t, idx) => (
-            <span key={idx} className="tech-badge !text-[9px] !px-1.5 !py-0.5 !rounded">
-              {t}
-            </span>
-          ))}
-        </div>
-
-        {project.links && project.links.length > 0 && (
-          <div className="project-links !mt-1 !text-xs flex flex-wrap items-center gap-2 border-t border-white/10 light:border-slate-200 pt-2">
-            {project.links.map((link, idx) => (
-              <React.Fragment key={idx}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor-ignore
-                  className="hover:text-[#e5a93c] light:hover:text-[#b45309] font-semibold text-white light:text-slate-900 transition-colors focus:outline-none"
-                >
-                  <span>{link.label}</span>
-                </a>
-                {idx < project.links!.length - 1 && (
-                  <span className="text-white/30 light:text-slate-400">•</span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        )}
-      </div>
-    </article>
-  );
-};
+const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => (
+  <div className="relative z-10 flex h-full flex-col justify-center">
+    <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#e5a93c]">Featured project</p>
+    <TextEngine tag="h3" mode="once" letterOut={{ opacity: 0, y: 12 }} letterIn={{ opacity: 1, y: 0 }} letterConfig={{ tension: 426, friction: 20 }} letterStagger={22} className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight text-white light:text-slate-900">{project.title}</TextEngine>
+    <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300 light:text-slate-600">{project.desc}</p>
+    <div className="mt-5 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/15 light:border-slate-300 px-3 py-1 text-[10px] sm:text-xs text-slate-300 light:text-slate-600">{tag}</span>)}</div>
+    <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">{project.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" data-cursor-ignore className="text-sm font-semibold text-white light:text-slate-900 underline decoration-[#e5a93c] underline-offset-4 transition-colors hover:text-[#e5a93c]">{link.label}</a>)}</div>
+  </div>
+);
 
 export const Projects: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const activeProject = PROJECTS_DATA[activeIndex];
-
-  const showPrevious = () => {
-    setActiveIndex((current) => (current - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length);
-  };
-
-  const showNext = () => {
-    setActiveIndex((current) => (current + 1) % PROJECTS_DATA.length);
+  const showPrevious = () => setActiveIndex((current) => (current - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length);
+  const showNext = () => setActiveIndex((current) => (current + 1) % PROJECTS_DATA.length);
+  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number }; velocity: { x: number } }) => {
+    setIsDragging(false);
+    if (info.offset.x < -90 || info.velocity.x < -500) showNext();
+    else if (info.offset.x > 90 || info.velocity.x > 500) showPrevious();
   };
 
   return (
-    <section className="section relative w-full min-h-0 flex flex-col justify-start pt-2 sm:pt-3 pb-3 sm:pb-4" id="projects">
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3 sm:mb-4">
-          <div>
-            <GlitchHeading className="whitespace-nowrap">
-              <TextEngine
-                tag="h2"
-                mode="once"
-                letterOut={{ opacity: 0, scale: 0 }}
-                letterIn={{ opacity: 1, scale: 1 }}
-                letterConfig={{ tension: 426, friction: 17 }}
-                letterStagger={27}
-                style={{ whiteSpace: 'nowrap' }}
-                wrapWordClassName="whitespace-nowrap"
-                className="section-heading !mb-0 !border-none !pb-0 text-xl min-[360px]:text-2xl sm:text-3xl font-normal tracking-wide text-white light:text-slate-900 drop-shadow-sm light:drop-shadow-none whitespace-nowrap font-carter"
-              >
-                Selected Projects
-              </TextEngine>
-            </GlitchHeading>
-            <p className="mt-2 text-xs sm:text-sm text-slate-400 light:text-slate-600">
-              A collection of things I’ve designed and built.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="text-xs font-semibold tracking-widest text-slate-400 light:text-slate-500 tabular-nums">
-              {String(activeIndex + 1).padStart(2, '0')} <span className="text-slate-600">/</span> {String(PROJECTS_DATA.length).padStart(2, '0')}
-            </span>
-            <button
-              type="button"
-              onClick={showPrevious}
-              aria-label="Previous project"
-              className="h-9 w-9 rounded-full border border-white/15 light:border-slate-300 text-white light:text-slate-800 hover:bg-white/10 light:hover:bg-slate-100 transition-colors grid place-items-center"
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <button
-              type="button"
-              onClick={showNext}
-              aria-label="Next project"
-              className="h-9 w-9 rounded-full bg-[#e5a93c] text-black hover:bg-[#f0bd5c] transition-colors grid place-items-center"
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
+    <section className="section relative w-full min-h-0 flex flex-col justify-center pt-3 sm:pt-5 pb-5 sm:pb-8" id="projects">
+      <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 mx-auto w-full max-w-6xl px-3 sm:px-6">
+        <div className="mb-7 sm:mb-10">
+          <GlitchHeading className="whitespace-nowrap"><TextEngine tag="h2" mode="once" letterOut={{ opacity: 0, scale: 0 }} letterIn={{ opacity: 1, scale: 1 }} letterConfig={{ tension: 426, friction: 17 }} letterStagger={27} style={{ whiteSpace: 'nowrap' }} wrapWordClassName="whitespace-nowrap" className="section-heading !mb-0 !border-none !pb-0 text-xl min-[360px]:text-2xl sm:text-3xl font-normal tracking-wide text-white light:text-slate-900 font-carter">Selected Projects</TextEngine></GlitchHeading>
+          <p className="mt-2 text-xs sm:text-sm text-slate-400 light:text-slate-600">A collection of things I’ve designed and built.</p>
         </div>
-
-        <div className="relative mx-auto w-full max-w-3xl px-1 sm:px-4 pb-2">
-          <div className="absolute inset-x-7 sm:inset-x-12 top-3 bottom-0 rounded-3xl border border-white/10 light:border-slate-200 bg-white/[0.035] light:bg-slate-100/80 rotate-[2deg] scale-[0.97]" aria-hidden="true" />
-          <div className="absolute inset-x-4 sm:inset-x-7 top-1.5 bottom-2 rounded-3xl border border-white/10 light:border-slate-200 bg-white/[0.05] light:bg-slate-50 rotate-[-1deg] scale-[0.985]" aria-hidden="true" />
-
-          <div className="relative min-h-0">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                initial={{ opacity: 0, x: 36, rotate: 1.5, scale: 0.985 }}
-                animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -28, rotate: -1, scale: 0.985 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full min-h-0"
-                aria-live="polite"
-              >
-                <ProjectCard project={activeProject} onNext={showNext} />
-              </motion.div>
-            </AnimatePresence>
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_0.9fr] items-center gap-8 md:gap-10 lg:gap-16">
+          <div className="order-2 md:order-1 min-w-0">
+            <AnimatePresence mode="wait"><motion.div key={activeProject.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="min-h-[270px] sm:min-h-[300px]"><ProjectCard project={activeProject} /></motion.div></AnimatePresence>
+            <div className="mt-7 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2" aria-label="Choose a project">{PROJECTS_DATA.map((project, index) => <button key={project.id} type="button" onClick={() => setActiveIndex(index)} aria-label={`Show project ${index + 1}: ${project.title}`} aria-current={index === activeIndex ? 'true' : undefined} className={`h-1.5 rounded-full transition-all duration-300 ${index === activeIndex ? 'w-8 bg-[#e5a93c]' : 'w-1.5 bg-white/25 hover:bg-white/50 light:bg-slate-300'}`} />)}</div>
+              <div className="flex items-center gap-3"><span className="text-xs font-semibold tracking-widest tabular-nums text-slate-400 light:text-slate-500">{String(activeIndex + 1).padStart(2, '0')} <span className="text-slate-600">/</span> {String(PROJECTS_DATA.length).padStart(2, '0')}</span><button type="button" onClick={showPrevious} aria-label="Previous project" className="grid h-10 w-10 place-items-center rounded-full border border-white/20 light:border-slate-300 text-white light:text-slate-800 transition-colors hover:bg-white/10 light:hover:bg-slate-100">←</button><button type="button" onClick={showNext} aria-label="Next project" className="grid h-10 w-10 place-items-center rounded-full bg-[#e5a93c] text-black transition-colors hover:bg-[#f0bd5c]">→</button></div>
+            </div>
           </div>
-
-          <div className="relative z-10 flex justify-center gap-2 pt-2" aria-label="Choose a project">
-            {PROJECTS_DATA.map((project, index) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Show project ${index + 1}: ${project.title}`}
-                aria-current={index === activeIndex ? 'true' : undefined}
-                className={`h-1.5 rounded-full transition-all duration-300 ${index === activeIndex ? 'w-8 bg-[#e5a93c]' : 'w-1.5 bg-white/25 hover:bg-white/50 light:bg-slate-300'}`}
-              />
-            ))}
+          <div className="order-1 md:order-2 relative mx-auto w-full max-w-[340px] sm:max-w-[390px] aspect-[4/5]">
+            { [3, 2, 1].map((depth) => { const item = PROJECTS_DATA[(activeIndex + depth) % PROJECTS_DATA.length]; return <motion.div key={item.id} className="absolute inset-0 overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl" animate={{ scale: 1 - depth * 0.045, y: -depth * 18, rotate: depth === 1 ? 2.5 : depth === 2 ? -3 : 2, opacity: depth > 2 ? 0 : 1 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} style={{ zIndex: 4 - depth }}><img src={item.image} alt={item.imageAlt || item.title} loading="lazy" draggable={false} className="h-full w-full select-none object-cover" /></motion.div>; }) }
+            <AnimatePresence initial={false} mode="popLayout"><motion.div key={activeProject.id} className="absolute inset-0 z-10 cursor-grab overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl active:cursor-grabbing" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.85} dragMomentum={false} onDragStart={() => setIsDragging(true)} onDragEnd={handleDragEnd} initial={{ opacity: 0, scale: 0.94, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0, x: 0 }} exit={{ opacity: 0, x: -90, rotate: -8, scale: 0.92 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}><img src={activeProject.image} alt={activeProject.imageAlt || activeProject.title} loading="lazy" draggable={false} className="h-full w-full select-none object-cover" /><div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" /></motion.div></AnimatePresence>
+            <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">Drag the card to explore</p>
           </div>
         </div>
       </motion.div>
