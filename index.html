@@ -9,7 +9,7 @@
         var themeParam = params.get('theme');
         var initial = (themeParam === 'light' || themeParam === 'dark')
           ? themeParam
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          : 'dark';
         document.documentElement.setAttribute('data-theme', initial);
       } catch (_) {}
     })();
@@ -32,8 +32,7 @@
   <link rel="canonical" href="https://sivodayan.devs.surf/">
 
   <!-- Browser Theme Colors -->
-  <meta name="theme-color" content="#07080b" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07080b">
 
   <!-- Open Graph -->
   <meta property="og:type" content="profile">
