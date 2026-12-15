@@ -16,7 +16,7 @@ interface ProjectData {
 const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'plate-relay',
-    title: 'Plate Relay — Community Food Sharing Platform',
+    title: 'Plate Relay - Community Food Sharing Platform',
     image: 'assets/images/projects/plate_relay.png',
     imageAlt: 'Plate Relay food-sharing and community meal redistribution platform',
     desc: 'Community food-redistribution platform connecting food donors, volunteers, and community hubs. Supports surplus food sharing, volunteer delivery, hub verification and distribution, nearby meal discovery, and community impact tracking.',
