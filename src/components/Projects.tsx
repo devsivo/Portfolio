@@ -103,7 +103,7 @@ export const Projects: React.FC = () => {
       <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 mx-auto w-full max-w-6xl px-3 sm:px-6">
         <div className="mb-7 sm:mb-10">
           <GlitchHeading className="whitespace-nowrap"><TextEngine tag="h2" mode="once" letterOut={{ opacity: 0, scale: 0 }} letterIn={{ opacity: 1, scale: 1 }} letterConfig={{ tension: 426, friction: 17 }} letterStagger={27} style={{ whiteSpace: 'nowrap' }} wrapWordClassName="whitespace-nowrap" className="section-heading !mb-0 !border-none !pb-0 text-xl min-[360px]:text-2xl sm:text-3xl font-normal tracking-wide text-white light:text-slate-900 font-carter">Selected Projects</TextEngine></GlitchHeading>
-          <p className="mt-2 text-xs sm:text-sm text-slate-400 light:text-slate-600">A collection of things I’ve designed and built.</p>
+          
         </div>
         <div className="grid grid-cols-1 md:grid-cols-[1fr_0.9fr] items-center gap-8 md:gap-10 lg:gap-16">
           <div className="order-2 md:order-1 min-w-0">
