@@ -11,6 +11,7 @@ interface ExperienceCardProps {
   theme: 'dark' | 'light';
   index: string;
   category: string;
+  reduceMotion: boolean;
 }
 
 const ExperienceCard: React.FC<ExperienceCardProps> = ({
@@ -21,16 +22,23 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   theme,
   index,
   category,
+  reduceMotion,
 }) => {
   return (
     <motion.div
       data-cursor-ignore
-      initial={{ opacity: 0, y: 54, rotateX: 9, scale: 0.96, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.85, delay: index === '01' ? 0.08 : index === '02' ? 0.22 : 0.36, ease: [0.22, 1, 0.36, 1] }}
-      style={{ transformPerspective: 1000, transformOrigin: 'center bottom' }}
-      className={`group relative isolate w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 overflow-hidden rounded-[1.6rem] p-5 min-[360px]:p-6 sm:p-7 flex flex-col min-h-[330px] sm:min-h-[375px] lg:min-h-[390px] transition-all duration-500 hover:-translate-y-2 ${theme === 'light'
+      initial={reduceMotion ? false : { opacity: 0, y: 64, rotateY: -9, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
+      whileHover={reduceMotion ? undefined : { y: -9, scale: 1.012, rotateZ: -0.35 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        opacity: { duration: 0.55, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32 },
+        y: { duration: 0.8, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32, ease: [0.16, 1, 0.3, 1] },
+        rotateY: { duration: 0.9, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32, ease: [0.16, 1, 0.3, 1] },
+        scale: { duration: 0.8, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32, ease: [0.16, 1, 0.3, 1] },
+      }}
+      style={{ transformPerspective: 1200, transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
+      className={`group relative isolate w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 overflow-hidden rounded-[1.6rem] p-5 min-[360px]:p-6 sm:p-7 flex flex-col min-h-[330px] sm:min-h-[375px] lg:min-h-[390px] transition-all duration-500 ${theme === 'light'
         ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_24px_65px_-18px_rgba(146,64,14,0.3)]'
         : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_26px_75px_-22px_rgba(229,169,60,0.16)]'
         }`}
@@ -115,20 +123,10 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
     };
   }, [calculateDistance]);
 
-  const { scrollYProgress: enterProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'start start'],
-  });
-
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
-
-  const enterOffset = Math.min(viewportSize.width * 0.65, 760);
-  const rawEnterX = useTransform(enterProgress, [0.18, 0.96], [enterOffset, 0], { clamp: true });
-  const smoothEnterX = useSpring(rawEnterX, { damping: 32, stiffness: 260, mass: 0.08, restDelta: 0.001 });
-  const enterOpacity = useTransform(enterProgress, [0.14, 0.65], [0, 1], { clamp: true });
 
   const isHorizontalPinned = !prefersReducedMotion && maxScroll > 8;
   const rawX = useTransform(scrollYProgress, [0.05, 0.95], [0, -maxScroll], { clamp: true });
@@ -156,11 +154,10 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
         }
       >
         <motion.div
-          style={
-            isHorizontalPinned
-              ? { x: smoothEnterX, opacity: enterOpacity }
-              : undefined
-          }
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 34 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="w-full will-change-transform"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
@@ -231,6 +228,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                 category="Academic foundation"
                 subtitle="Jaffna Hindu College"
                 theme={theme}
+                reduceMotion={!!prefersReducedMotion}
                 items={[
                   <>Cleared GCE A/L Examination with <strong className="text-white light:text-slate-900 font-semibold">3As</strong> and GCE O/L Examination with <strong className="text-white light:text-slate-900 font-semibold">9As</strong></>,
                   <>Member of the <strong className="text-white light:text-slate-900 font-semibold">Board of Prefects</strong>.</>,
