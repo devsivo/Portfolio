@@ -133,7 +133,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   const smoothX = useSpring(rawX, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
 
   // Use percentage width so the leading dotted pointer stays perfectly round without stretching
-  const rawProgressPct = useTransform(scrollYProgress, [0.05, 0.95], [6, 100], { clamp: true });
+  const rawProgressPct = useTransform(scrollYProgress, [0.05, 0.95], [0, 100], { clamp: true });
   const smoothProgressPct = useSpring(rawProgressPct, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
   const smoothProgressWidth = useTransform(smoothProgressPct, (v) => `${v}%`);
 
@@ -186,32 +186,31 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             </div>
           </div>
 
-          {/* Cinematic milestone progress rail */}
-          <div className="relative mb-8 sm:mb-10 pt-1">
-            <div className="relative h-[5px] w-full overflow-visible rounded-full bg-white/[0.09] light:bg-amber-900/[0.10] shadow-inner">
+          {/* Minimal milestone progress rail */}
+          <div className="relative mb-8 sm:mb-10 pt-2">
+            <div className="relative h-[3px] w-full rounded-full bg-white/[0.10] light:bg-amber-950/[0.10]">
               <motion.div
-                style={isHorizontalPinned ? { width: smoothProgressWidth } : { width: '100%' }}
-                className="relative h-full overflow-visible rounded-full bg-gradient-to-r from-[#e5a93c] via-[#f5d477] to-[#5eead4] light:from-[#b45309] light:via-[#eab308] light:to-[#0d9488] shadow-[0_0_16px_rgba(94,234,212,.25)]"
+                style={isHorizontalPinned ? { width: smoothProgressWidth } : { width: '0%' }}
+                className="relative h-full rounded-full bg-gradient-to-r from-[#d99a32] via-[#f2c66d] to-[#e5a93c] shadow-[0_0_12px_rgba(229,169,60,.32)]"
               >
-                <motion.span
+                <span
                   aria-hidden="true"
-                  className="absolute right-0 top-1/2 h-7 w-7 -translate-y-1/2 translate-x-1/2 rounded-full border border-[#99f6e4]/80 bg-[#071116] light:bg-white shadow-[0_0_10px_rgba(94,234,212,.85),0_0_28px_rgba(45,212,191,.5)] flex items-center justify-center"
-                  animate={prefersReducedMotion ? undefined : { scale: [1, 1.22, 1], boxShadow: ['0 0 10px rgba(94,234,212,.65)', '0 0 24px rgba(94,234,212,.95)', '0 0 10px rgba(94,234,212,.65)'] }}
-                  transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <span className="h-2 w-2 rounded-full bg-[#99f6e4] shadow-[0_0_9px_rgba(153,246,228,1)]" />
-                </motion.span>
+                  className="absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-[#f4d18a] bg-[#e5a93c] shadow-[0_0_0_4px_rgba(229,169,60,.12),0_0_14px_rgba(229,169,60,.65)]"
+                />
               </motion.div>
-              {[33.33, 66.66, 100].map((point, idx) => (
-                <span key={point} aria-hidden="true" className="absolute top-1/2 z-[1] flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#111820] light:border-amber-900/20 light:bg-[#fffaf1]" style={{ left: `${point}%` }}>
-                  <span className="h-1 w-1 rounded-full bg-[#e5a93c] light:bg-[#b45309]" />
-                </span>
+              {[33.33, 66.66, 100].map((point) => (
+                <span
+                  key={point}
+                  aria-hidden="true"
+                  className="absolute top-1/2 z-[1] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-slate-500/50 bg-[#151a22] light:border-amber-900/25 light:bg-[#fffaf1]"
+                  style={{ left: `${point}%` }}
+                />
               ))}
             </div>
-            <div className="mt-3 flex justify-between font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.16em] text-slate-500 light:text-stone-500">
-              <span>01 · Foundations</span>
-              <span>02 · University</span>
-              <span>03 · Impact</span>
+            <div className="mt-3 flex justify-between font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.14em] text-slate-500 light:text-stone-500">
+              <span>01 <span className="text-slate-400 light:text-stone-400">/ Foundations</span></span>
+              <span>02 <span className="text-slate-400 light:text-stone-400">/ University</span></span>
+              <span>03 <span className="text-slate-400 light:text-stone-400">/ Impact</span></span>
             </div>
           </div>
 
