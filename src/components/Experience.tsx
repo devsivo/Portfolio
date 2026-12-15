@@ -30,9 +30,8 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       initial={reduceMotion ? false : { opacity: 0, y: 64, rotateY: -9, scale: 0.94 }}
       whileInView={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
       whileHover={reduceMotion ? undefined : {
-        y: -7,
-        scale: 1.008,
-        transition: { duration: 0.24, ease: [0.2, 0.8, 0.2, 1] },
+        y: -5,
+        transition: { duration: 0.2, ease: 'easeOut' },
       }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
@@ -43,8 +42,8 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       }}
       style={{ transformPerspective: 1200, transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
       className={`group relative isolate w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 overflow-hidden rounded-[1.6rem] p-5 min-[360px]:p-6 sm:p-7 flex flex-col min-h-[330px] sm:min-h-[375px] lg:min-h-[390px] transition-all duration-500 ${theme === 'light'
-        ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_24px_65px_-18px_rgba(146,64,14,0.3)]'
-        : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_26px_75px_-22px_rgba(229,169,60,0.16)]'
+        ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_18px_48px_-20px_rgba(146,64,14,0.22)]'
+        : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_20px_55px_-24px_rgba(229,169,60,0.12)]'
         }`}
     >
       <div aria-hidden="true" className="absolute -right-12 -top-16 -z-10 h-56 w-56 rounded-full bg-[#e5a93c]/[0.09] blur-3xl transition-opacity duration-500 group-hover:opacity-150" />
@@ -222,7 +221,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             <motion.div
               ref={trackRef}
               style={isHorizontalPinned ? { x: smoothX } : undefined}
-              className={`flex gap-4 sm:gap-5 lg:gap-6 items-stretch pt-2 pb-8 will-change-transform ${isHorizontalPinned ? 'flex-nowrap' : 'flex-wrap lg:flex-nowrap justify-between'
+              className={`flex gap-4 sm:gap-5 lg:gap-6 items-stretch pt-5 pb-8 will-change-transform ${isHorizontalPinned ? 'flex-nowrap' : 'flex-wrap lg:flex-nowrap justify-between'
                 }`}
             >
               <ExperienceCard
