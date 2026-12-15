@@ -219,7 +219,9 @@ export const App: React.FC = () => {
 
         if (isProjects) {
           const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? (isMobile ? 54 : 64);
-          navOffset = -Math.ceil(headerBottom + 12);
+          const heading = targetElement.querySelector<HTMLElement>('h2');
+          targetY = heading ?? (targetElement as HTMLElement);
+          navOffset = -Math.ceil(headerBottom + 20);
         }
 
         if (isAbout) {
