@@ -268,7 +268,7 @@ export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }
   ];
 
   return (
-    <section className="section relative w-full min-h-0 flex flex-col justify-start pt-3 sm:pt-5 pb-8 sm:pb-12" id="skills">
+    <section className="section relative w-full min-h-0 flex flex-col justify-start pt-12 sm:pt-20 pb-8 sm:pb-12" id="skills">
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}

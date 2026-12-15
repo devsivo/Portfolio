@@ -213,6 +213,7 @@ export const App: React.FC = () => {
         const isAbout = href === '#about';
         const isExp = href === '#experience';
         const isProjects = href === '#projects';
+        const isSkills = href === '#skills';
 
         let targetY: number | HTMLElement = targetElement as HTMLElement;
         let navOffset = isMobile ? -56 : -60;
@@ -222,6 +223,17 @@ export const App: React.FC = () => {
           const heading = targetElement.querySelector<HTMLElement>('h2');
           targetY = heading ?? (targetElement as HTMLElement);
           navOffset = -Math.ceil(headerBottom + 20);
+        }
+
+        if (isSkills) {
+          const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? (isMobile ? 54 : 64);
+          const heading = targetElement.querySelector<HTMLElement>('h2');
+          if (heading) {
+            targetY = heading.getBoundingClientRect().top + window.scrollY - Math.ceil(headerBottom + 20);
+          } else {
+            targetY = targetElement as HTMLElement;
+          }
+          navOffset = 0;
         }
 
         if (isAbout) {
