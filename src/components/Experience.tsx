@@ -9,6 +9,8 @@ interface ExperienceCardProps {
   subtitleColor?: string;
   items: React.ReactNode[];
   theme: 'dark' | 'light';
+  index: string;
+  category: string;
 }
 
 const ExperienceCard: React.FC<ExperienceCardProps> = ({
@@ -17,36 +19,51 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   subtitleColor,
   items,
   theme,
+  index,
+  category,
 }) => {
   return (
     <div
       data-cursor-ignore
-      className={`group relative w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 p-4 min-[360px]:p-5 sm:p-6 rounded-2xl ${theme === 'light'
-        ? 'bg-gradient-to-br from-[#fdf8ee] to-[#f4e9d6] border border-amber-900/20 hover:border-amber-500/50 hover:from-white hover:to-[#f8efe0] shadow-[0_8px_24px_-4px_rgba(180,83,9,0.08)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.18)]'
-        : 'bg-[#0e1015] border border-white/10 hover:border-white/20 hover:bg-[#12151c] shadow-[0_4px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
-        } hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between min-h-[300px] sm:min-h-[355px] lg:min-h-[370px]`}
+      className={`group relative isolate w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 overflow-hidden rounded-[1.6rem] p-5 min-[360px]:p-6 sm:p-7 flex flex-col min-h-[330px] sm:min-h-[375px] lg:min-h-[390px] transition-all duration-500 hover:-translate-y-2 ${theme === 'light'
+        ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_24px_65px_-18px_rgba(146,64,14,0.3)]'
+        : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_26px_75px_-22px_rgba(229,169,60,0.16)]'
+        }`}
     >
-      <div>
-        <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="text-[15px] min-[360px]:text-base sm:text-lg font-bold text-white light:text-stone-900 whitespace-nowrap transition-colors duration-200 group-hover:text-[#e5a93c] light:group-hover:text-[#b45309]">
-            {title}
-          </h3>
-        </div>
-
-        <div
-          className={`text-xs ${subtitleColor || 'text-[#e5a93c] light:text-[#b45309]'
-            } font-mono mb-3.5 font-medium`}
-        >
+      <div aria-hidden="true" className="absolute -right-12 -top-16 -z-10 h-56 w-56 rounded-full bg-[#e5a93c]/[0.09] blur-3xl transition-opacity duration-500 group-hover:opacity-150" />
+      <div aria-hidden="true" className="absolute right-5 top-2 -z-10 select-none font-mono text-[7rem] font-black leading-none tracking-tighter text-white/[0.035] light:text-amber-900/[0.055]">
+        {index}
+      </div>
+      <div className="mb-7 flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#e5a93c]/25 bg-[#e5a93c]/[0.08] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#e5a93c] light:text-[#9a5b12]">
+          <span className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_10px_currentColor]" />
+          {category}
+        </span>
+        <span className="font-mono text-[10px] tracking-[0.18em] text-slate-500 light:text-stone-400">{index} / 03</span>
+      </div>
+      <div className="relative">
+        <div className="mb-2 h-px w-12 bg-gradient-to-r from-[#e5a93c] to-transparent transition-all duration-500 group-hover:w-24" />
+        <h3 className="max-w-[90%] text-xl min-[360px]:text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white light:text-stone-900 transition-colors duration-300 group-hover:text-[#f0bd5c] light:group-hover:text-[#a45b12]">
+          {title}
+        </h3>
+        <div className={`mt-2.5 text-xs sm:text-sm ${subtitleColor || 'text-[#e5a93c] light:text-[#9a5b12]'} font-mono font-medium tracking-wide`}>
           {subtitle}
         </div>
-
-        <ul className="text-xs sm:text-[13.5px] text-slate-300 light:text-stone-700 space-y-2 list-disc pl-4 font-normal leading-relaxed">
-          {items.map((item, idx) => (
-            <li key={idx} className="transition-colors duration-150">
-              {item}
-            </li>
-          ))}
-        </ul>
+      </div>
+      <ul className="mt-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 light:text-stone-700 font-normal leading-relaxed">
+        {items.map((item, idx) => (
+          <li key={idx} className="flex items-start gap-3">
+            <span aria-hidden="true" className="mt-[0.48rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-[#e5a93c] bg-[#e5a93c]/20" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto pt-6">
+        <div className="h-px w-full bg-gradient-to-r from-[#e5a93c]/35 via-white/10 to-transparent light:via-amber-900/10" />
+        <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 light:text-stone-400">
+          <span>Milestone unlocked</span>
+          <span className="text-[#e5a93c] light:text-[#9a5b12]">✳</span>
+        </div>
       </div>
     </div>
   );
@@ -141,8 +158,9 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
           }
           className="w-full will-change-transform"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 sm:mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
             <div className="min-w-0">
+              <p className="mb-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.32em] text-[#e5a93c] light:text-[#9a5b12]">The journey so far · 01—03</p>
               <GlitchHeading className="whitespace-nowrap">
                 <TextEngine
                   tag="h2"
@@ -158,6 +176,11 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                   Education &amp; Experience
                 </TextEngine>
               </GlitchHeading>
+              <p className="mt-2 max-w-xl text-xs sm:text-sm text-slate-400 light:text-stone-600">From foundations to building what comes next.</p>
+            </div>
+            <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/10 light:border-amber-900/15 bg-white/[0.03] light:bg-white/60 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400 light:text-stone-500">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
+              Always in progress
             </div>
           </div>
 
@@ -186,6 +209,8 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             >
               <ExperienceCard
                 title="Secondary Education"
+                index="01"
+                category="Academic foundation"
                 subtitle="Jaffna Hindu College"
                 theme={theme}
                 items={[
@@ -199,6 +224,8 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
 
               <ExperienceCard
                 title="B.Sc. (Hons) in Engineering"
+                index="02"
+                category="University chapter"
                 subtitle="University of Moratuwa - CSE"
                 theme={theme}
                 items={[
@@ -212,6 +239,8 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
 
               <ExperienceCard
                 title="TRCSL IT Volunteer"
+                index="03"
+                category="Community impact"
                 subtitle="J/Kopay Christian College"
                 subtitleColor="text-[#f3ba63] light:text-[#b45309]"
                 theme={theme}
