@@ -162,7 +162,13 @@ const DeckCard: React.FC<DeckCardProps> = ({
   const isReturningThisCard = isTop && returnFlight?.projectId === project.id;
 
   const dragX = useMotionValue(0);
-  const dragRotate = useTransform(dragX, [-400, 0, 400], [-16, 0, 16]);
+  const dragRotate = useTransform(dragX, [-400, 0, 400], [-16, 0, 16], { clamp: true });
+  const returnRotate = useTransform(
+    dragX,
+    [-(returnFlight?.throwDistance ?? 1500), 0, returnFlight?.throwDistance ?? 1500],
+    [-16, 0, 16],
+    { clamp: true }
+  );
   const prevDepthRef = useRef(depth);
   const lastHandledReturnUid = useRef<number | null>(null);
 
@@ -253,7 +259,7 @@ const DeckCard: React.FC<DeckCardProps> = ({
       <motion.div
         style={{
           x: dragX,
-          rotate: dragRotate,
+          rotate: isReturningThisCard ? returnRotate : dragRotate,
           willChange: 'transform',
         }}
         drag={isTop ? 'x' : false}
