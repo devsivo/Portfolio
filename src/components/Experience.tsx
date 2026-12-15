@@ -59,11 +59,11 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           {subtitle}
         </div>
       </div>
-      <ul className="mt-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 light:text-stone-700 font-normal leading-relaxed">
+      <ul className="mt-6 sm:mt-7 space-y-3 sm:space-y-3.5 text-[13px] sm:text-[15px] text-slate-300 light:text-stone-700 font-normal leading-[1.7] min-w-0">
         {items.map((item, idx) => (
-          <li key={idx} className="flex items-start gap-3">
-            <span aria-hidden="true" className="mt-[0.42rem] h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] bg-[#e5a93c] shadow-[0_0_8px_rgba(229,169,60,.28)]" />
-            <span>{item}</span>
+          <li key={idx} className="flex min-w-0 items-start gap-3">
+            <span aria-hidden="true" className="mt-[0.62rem] h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] bg-[#e5a93c] shadow-[0_0_8px_rgba(229,169,60,.28)]" />
+            <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{item}</span>
           </li>
         ))}
       </ul>
