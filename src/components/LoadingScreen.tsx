@@ -12,7 +12,11 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const completedRef = useRef(false);
   const circuitRef = useRef<CircuitFlashHandle>(null);
 
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(() => {
+    const initialDigits = document.getElementById('initial-loader-digits')?.textContent;
+    const initialProgress = Number(initialDigits);
+    return Number.isFinite(initialProgress) ? Math.min(88, Math.max(0, initialProgress)) : 0;
+  });
 
   useLayoutEffect(() => {
     const initialLoader = document.getElementById('initial-page-loader');
@@ -25,7 +29,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     let isMounted = true;
     // Start counting only once CircuitFlash is mounted and active behind the readout
     const startTime = Date.now();
-    let targetDuration = document.readyState === 'complete' ? 1850 : 2200;
+    const targetDuration = 1200;
+    const startTime = Date.now() - (progress / 100) * targetDuration;
 
     circuitRef.current?.flash(0.5, 0.5);
 
@@ -34,14 +39,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       completedRef.current = true;
       onCompleteRef.current();
     };
-
-    const handleWindowLoad = () => {
-      targetDuration = Math.min(targetDuration, Math.max(1650, Date.now() - startTime + 500));
-    };
-
-    if (document.readyState !== 'complete') {
-      window.addEventListener('load', handleWindowLoad, { once: true });
-    }
 
     const interval = setInterval(() => {
       if (!isMounted) return;
@@ -58,9 +55,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     return () => {
       isMounted = false;
       clearInterval(interval);
-      window.removeEventListener('load', handleWindowLoad);
     };
-  }, []);
+  }, [progress]);
 
   const handleSkip = () => {
     if (completedRef.current) return;
