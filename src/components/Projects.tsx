@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import TextEngine from 'spring-text-engine';
 import GlitchHeading from './GlitchHeading';
 
@@ -207,6 +207,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 };
 
 export const Projects: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeProject = PROJECTS_DATA[activeIndex];
+
+  const showPrevious = () => {
+    setActiveIndex((current) => (current - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length);
+  };
+
+  const showNext = () => {
+    setActiveIndex((current) => (current + 1) % PROJECTS_DATA.length);
+  };
+
   return (
     <section className="section relative w-full min-h-0 flex flex-col justify-start pt-3 sm:pt-5 pb-8 sm:pb-12" id="projects">
       <motion.div
@@ -216,7 +227,7 @@ export const Projects: React.FC = () => {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 w-full"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 sm:mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
           <div>
             <GlitchHeading className="whitespace-nowrap">
               <TextEngine
@@ -233,45 +244,68 @@ export const Projects: React.FC = () => {
                 Selected Projects
               </TextEngine>
             </GlitchHeading>
+            <p className="mt-2 text-xs sm:text-sm text-slate-400 light:text-slate-600">
+              A collection of things I’ve designed and built.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <span className="text-xs font-semibold tracking-widest text-slate-400 light:text-slate-500 tabular-nums">
+              {String(activeIndex + 1).padStart(2, '0')} <span className="text-slate-600">/</span> {String(PROJECTS_DATA.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={showPrevious}
+              aria-label="Previous project"
+              className="h-9 w-9 rounded-full border border-white/15 light:border-slate-300 text-white light:text-slate-800 hover:bg-white/10 light:hover:bg-slate-100 transition-colors grid place-items-center"
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              onClick={showNext}
+              aria-label="Next project"
+              className="h-9 w-9 rounded-full bg-[#e5a93c] text-black hover:bg-[#f0bd5c] transition-colors grid place-items-center"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.08,
-              },
-            },
-          }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 items-stretch"
-        >
-          {PROJECTS_DATA.map((proj) => (
-            <motion.div
-              key={proj.id}
-              variants={{
-                hidden: { opacity: 0, y: 24, scale: 0.98 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-                },
-              }}
-              className="h-full"
-            >
-              <ProjectCard project={proj} />
-            </motion.div>
-          ))}
-        </motion.div>
+        <div className="relative mx-auto w-full max-w-4xl px-1 sm:px-5 pb-5">
+          <div className="absolute inset-x-7 sm:inset-x-12 top-3 bottom-0 rounded-3xl border border-white/10 light:border-slate-200 bg-white/[0.035] light:bg-slate-100/80 rotate-[2deg] scale-[0.97]" aria-hidden="true" />
+          <div className="absolute inset-x-4 sm:inset-x-7 top-1.5 bottom-2 rounded-3xl border border-white/10 light:border-slate-200 bg-white/[0.05] light:bg-slate-50 rotate-[-1deg] scale-[0.985]" aria-hidden="true" />
+
+          <div className="relative min-h-[390px] sm:min-h-[340px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                initial={{ opacity: 0, x: 36, rotate: 1.5, scale: 0.985 }}
+                animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -28, rotate: -1, scale: 0.985 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="relative h-full min-h-[390px] sm:min-h-[340px]"
+                aria-live="polite"
+              >
+                <ProjectCard project={activeProject} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="relative z-10 flex justify-center gap-2 pt-4" aria-label="Choose a project">
+            {PROJECTS_DATA.map((project, index) => (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show project ${index + 1}: ${project.title}`}
+                aria-current={index === activeIndex ? 'true' : undefined}
+                className={`h-1.5 rounded-full transition-all duration-300 ${index === activeIndex ? 'w-8 bg-[#e5a93c]' : 'w-1.5 bg-white/25 hover:bg-white/50 light:bg-slate-300'}`}
+              />
+            ))}
+          </div>
+        </div>
       </motion.div>
     </section>
   );
 };
-
 export default Projects;
