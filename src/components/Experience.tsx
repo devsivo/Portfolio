@@ -62,6 +62,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       <ul className="mt-7 space-y-3.5 text-xs sm:text-[13px] text-slate-300 light:text-stone-700 font-normal leading-relaxed">
         {items.map((item, idx) => (
           <li key={idx} className="flex items-start gap-3">
+            <span aria-hidden="true" className="mt-[0.42rem] h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] bg-[#e5a93c] shadow-[0_0_8px_rgba(229,169,60,.28)]" />
             <span>{item}</span>
           </li>
         ))}
@@ -129,6 +130,9 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   const rawProgressPct = useTransform(scrollYProgress, [0.05, 0.95], [0, 100], { clamp: true });
   const smoothProgressPct = useSpring(rawProgressPct, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
   const smoothProgressWidth = useTransform(smoothProgressPct, (v) => `${v}%`);
+  const milestoneOne = useTransform(smoothProgressPct, (v) => v >= 1 ? 1 : 0);
+  const milestoneTwo = useTransform(smoothProgressPct, (v) => v >= 50 ? 1 : 0);
+  const milestoneThree = useTransform(smoothProgressPct, (v) => v >= 99.5 ? 1 : 0);
 
   const scrollRunway = Math.max(Math.round(maxScroll * 1.45), Math.round(viewportSize.height * 0.95));
 
@@ -188,7 +192,27 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                   className="absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-[#f4d18a] bg-[#e5a93c] shadow-[0_0_0_4px_rgba(229,169,60,.12),0_0_14px_rgba(229,169,60,.65)]"
                 />
               </motion.div>
-
+              {[
+                { position: '0%', progress: milestoneOne },
+                { position: '50%', progress: milestoneTwo },
+                { position: '100%', progress: milestoneThree },
+              ].map((milestone, idx) => (
+                <motion.span
+                  key={idx}
+                  aria-hidden="true"
+                  style={{
+                    left: milestone.position,
+                    scale: useTransform(milestone.progress, (v) => 0.72 + v * 0.48),
+                    opacity: useTransform(milestone.progress, (v) => 0.38 + v * 0.62),
+                    backgroundColor: useTransform(milestone.progress, (v) => v ? '#f2c66d' : '#64748b'),
+                    boxShadow: useTransform(milestone.progress, (v) => v
+                      ? '0 0 0 4px rgba(229,169,60,.14), 0 0 15px rgba(229,169,60,.8)'
+                      : '0 0 0 0 rgba(229,169,60,0)'),
+                  }}
+                  className="absolute top-1/2 z-10 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f4d18a]/80"
+                  transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+                />
+              ))}
             </div>
             <div className="mt-3 flex justify-between font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.14em] text-slate-500 light:text-stone-500">
               <span>01 <span className="text-slate-400 light:text-stone-400">/ Foundations</span></span>
