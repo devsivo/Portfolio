@@ -41,7 +41,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
         scale: { duration: 0.8, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32, ease: [0.16, 1, 0.3, 1] },
       }}
       style={{ transformPerspective: 1200, transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
-      className={`group relative isolate w-[84vw] max-w-[330px] sm:max-w-none sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] shrink-0 overflow-hidden rounded-[1.6rem] p-5 min-[360px]:p-6 sm:p-7 flex flex-col min-h-[330px] sm:min-h-[375px] lg:min-h-[390px] transition-all duration-500 ${theme === 'light'
+      className={`group relative isolate w-[80vw] max-w-[310px] sm:max-w-none sm:w-[390px] md:w-[440px] lg:w-[490px] xl:w-[520px] shrink-0 overflow-hidden rounded-[1.5rem] p-4 min-[360px]:p-5 sm:p-6 flex flex-col h-[350px] sm:h-[370px] lg:h-[380px] transition-all duration-500 ${theme === 'light'
         ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_18px_48px_-20px_rgba(146,64,14,0.22)]'
         : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_20px_55px_-24px_rgba(229,169,60,0.12)]'
         }`}
@@ -59,7 +59,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           {subtitle}
         </div>
       </div>
-      <ul className="mt-6 sm:mt-7 space-y-3 sm:space-y-3.5 text-[13px] sm:text-[15px] text-slate-300 light:text-stone-700 font-normal leading-[1.7] min-w-0">
+      <ul className="mt-5 sm:mt-6 space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-slate-300 light:text-stone-700 font-normal leading-[1.55] min-w-0">
         {items.map((item, idx) => (
           <li key={idx} className="flex min-w-0 items-start gap-3">
             <span aria-hidden="true" className="mt-[0.62rem] h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] bg-[#e5a93c] shadow-[0_0_8px_rgba(229,169,60,.28)]" />
@@ -67,7 +67,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           </li>
         ))}
       </ul>
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-3">
         <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 light:text-stone-400">
          
         </div>
