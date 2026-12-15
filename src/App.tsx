@@ -48,6 +48,88 @@ const resolveInitialTheme = (): 'dark' | 'light' => {
 
 const SECTION_IDS = ['about', 'projects', 'skills', 'experience', 'contact'];
 
+interface SavedScrollState {
+  scrollY: number | null;
+  section: string | null;
+}
+
+const readSavedScrollState = (): SavedScrollState => {
+  let scrollY: number | null = null;
+  let section: string | null = null;
+
+  try {
+    const rawY = sessionStorage.getItem('sivo_last_scroll_y');
+    if (rawY !== null) {
+      const parsedY = Number(rawY);
+      if (Number.isFinite(parsedY) && parsedY >= 0) {
+        scrollY = parsedY;
+      }
+    }
+
+    const storedSection = sessionStorage.getItem('sivo_last_section');
+    if (storedSection && SECTION_IDS.includes(storedSection)) {
+      section = storedSection;
+    }
+  } catch (_) {}
+
+  return { scrollY, section };
+};
+
+const INITIAL_SAVED_SCROLL_STATE = readSavedScrollState();
+
+if (
+  INITIAL_SAVED_SCROLL_STATE.scrollY !== null &&
+  INITIAL_SAVED_SCROLL_STATE.section &&
+  window.location.hash === `#${INITIAL_SAVED_SCROLL_STATE.section}`
+) {
+  window.history.replaceState(
+    null,
+    '',
+    window.location.pathname + window.location.search
+  );
+}
+
+const scheduleInitialScrollRestore = () => {
+  const savedY = INITIAL_SAVED_SCROLL_STATE.scrollY;
+  if (savedY === null) return;
+
+  let attempts = 0;
+  const restore = () => {
+    const maxScrollY = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+
+    if (savedY <= maxScrollY || attempts >= 40) {
+      window.scrollTo({ top: savedY, behavior: 'auto' });
+      (window as any).lenis?.scrollTo(savedY, { immediate: true });
+
+      [100, 500, 1000].forEach((delay) => {
+        setTimeout(() => {
+          window.scrollTo({ top: savedY, behavior: 'auto' });
+          (window as any).lenis?.scrollTo(savedY, { immediate: true });
+        }, delay);
+      });
+
+      setTimeout(() => {
+        document.documentElement.classList.remove('sivo-restoring-scroll');
+      }, 1100);
+      return;
+    }
+
+    attempts += 1;
+    setTimeout(restore, 50);
+  };
+
+  setTimeout(restore, 200);
+};
+
+if (document.readyState === 'complete') {
+  scheduleInitialScrollRestore();
+} else {
+  window.addEventListener('load', scheduleInitialScrollRestore, { once: true });
+}
+
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>(resolveInitialTheme);
   const hasManualThemeOverrideRef = useRef<boolean>(false);
@@ -233,18 +315,10 @@ export const App: React.FC = () => {
       }
     };
 
-    const onBeforeUnload = () => {
-      trackSection(false);
-    };
-
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('beforeunload', onBeforeUnload);
-    window.addEventListener('pagehide', onBeforeUnload);
 
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('beforeunload', onBeforeUnload);
-      window.removeEventListener('pagehide', onBeforeUnload);
     };
   }, []);
 
@@ -253,23 +327,7 @@ export const App: React.FC = () => {
     if (isLoading) return;
 
     const hash = window.location.hash.replace('#', '');
-    let savedY: number | null = null;
-    let savedSection: string | null = null;
-
-    try {
-      const rawY = sessionStorage.getItem('sivo_last_scroll_y');
-      if (rawY !== null) {
-        const parsedY = Number(rawY);
-        if (Number.isFinite(parsedY) && parsedY >= 0) {
-          savedY = parsedY;
-        }
-      }
-
-      const storedSection = sessionStorage.getItem('sivo_last_section');
-      if (storedSection && SECTION_IDS.includes(storedSection)) {
-        savedSection = storedSection;
-      }
-    } catch (_) {}
+    const { scrollY: savedY, section: savedSection } = INITIAL_SAVED_SCROLL_STATE;
 
     const hasExplicitHash = SECTION_IDS.includes(hash);
     const targetSection = hasExplicitHash && hash !== savedSection
@@ -295,10 +353,9 @@ export const App: React.FC = () => {
         suppressSectionPulseUntilRef.current = performance.now() + 250;
         lastSectionRef.current = targetSection!;
         if (canRestoreSavedPosition) {
+          window.scrollTo({ top: savedY!, behavior: 'auto' });
           if (lenis) {
             lenis.scrollTo(savedY!, { immediate: true });
-          } else {
-            window.scrollTo({ top: savedY!, behavior: 'auto' });
           }
         } else {
           const isMobile = window.innerWidth <= 640;
@@ -320,7 +377,7 @@ export const App: React.FC = () => {
       }
     };
 
-    const timer = setTimeout(doRestore, 20);
+    const timer = setTimeout(doRestore, 200);
     return () => {
       clearTimeout(timer);
       restored = true;
@@ -481,7 +538,7 @@ export const App: React.FC = () => {
           glow={theme === 'light' ? 0.2 : 0.35}
           intensity={theme === 'light' ? 1.1 : 1.15}
           grain={0}
-          quality={1.0}
+          quality={0.75}
           size={14}
           fontFamily="'JetBrains Mono', monospace"
           burst={0.4}

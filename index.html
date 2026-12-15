@@ -11,6 +11,18 @@
           ? themeParam
           : 'dark';
         document.documentElement.setAttribute('data-theme', initial);
+
+        var savedY = Number(sessionStorage.getItem('sivo_last_scroll_y'));
+        var savedSection = sessionStorage.getItem('sivo_last_section');
+        var hash = window.location.hash.replace('#', '');
+        if (
+          Number.isFinite(savedY) &&
+          savedY > 0 &&
+          savedSection &&
+          (!hash || hash === savedSection)
+        ) {
+          document.documentElement.classList.add('sivo-restoring-scroll');
+        }
       } catch (_) {}
     })();
   </script>

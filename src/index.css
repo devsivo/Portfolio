@@ -121,6 +121,12 @@ html.lenis body {
   overscroll-behavior-y: none;
 }
 
+html.sivo-restoring-scroll .site-header,
+html.sivo-restoring-scroll .ascii-stream-fullscreen,
+html.sivo-restoring-scroll .page-container {
+  visibility: hidden;
+}
+
 @media (min-width: 1280px) {
   html {
     font-size: 15.5px;

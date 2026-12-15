@@ -13,6 +13,33 @@ export interface SkillsShowcaseProps {
   theme?: 'dark' | 'light';
 }
 
+const skillGridVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const skillCardVariants = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+    scale: 0.92,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.55,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+};
+
 export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }) => {
   const isLight = theme === 'light';
 
@@ -300,22 +327,21 @@ export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }
             style={{ minHeight: 'clamp(460px, 60vh, 560px)' }}
           >
             <div className="relative z-10 p-3 sm:p-6 flex flex-col justify-center h-full bg-transparent">
-              <div className="grid grid-cols-2 min-[460px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-4">
-                {skills.map((skill, idx) => (
+              <motion.div
+                variants={skillGridVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.18 }}
+                className="grid grid-cols-2 min-[460px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-4"
+              >
+                {skills.map((skill) => (
                   <motion.div
                     key={skill.name}
                     data-cursor-target
                     data-cursor-card
                     role="button"
                     tabIndex={0}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: 0.5, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] },
-                    }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    variants={skillCardVariants}
                     className="group relative p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-black/45 hover:bg-black/75 light:bg-gradient-to-br light:from-[#fdf8ee] light:to-[#f4e9d6] light:hover:from-white light:hover:to-[#f8efe0] border border-white/10 hover:border-[#e5a93c]/60 light:border-amber-900/20 light:hover:border-amber-500/60 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-150 shadow-[0_4px_16px_rgba(0,0,0,0.3)] hover:shadow-[0_0_20px_rgba(154,91,44,0.45)] light:shadow-[0_6px_20px_-2px_rgba(180,83,9,0.09)] flex flex-col items-center justify-center text-center gap-2 sm:gap-3 cursor-pointer focus:outline-none focus:ring-0"
                   >
                     <div className="w-11 h-11 sm:w-16 sm:h-16 flex items-center justify-center rounded-xl sm:rounded-2xl bg-black/60 light:bg-[#ece0cc] border border-white/10 light:border-amber-300/60 group-hover:border-[#9A5B2C] light:group-hover:border-amber-500 group-hover:scale-110 transition-all flex-shrink-0 shadow-sm">
@@ -326,7 +352,7 @@ export const SkillsShowcase: React.FC<SkillsShowcaseProps> = ({ theme = 'dark' }
                     </span>
                   </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </div>
           </SpectralTiles>
         </motion.div>
