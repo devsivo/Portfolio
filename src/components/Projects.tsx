@@ -309,6 +309,7 @@ export const Projects: React.FC = () => {
   const [hasSwiped, setHasSwiped] = useState(false);
   const [thrownCards, setThrownCards] = useState<ThrownCard[]>([]);
   const [incomingFlight, setIncomingFlight] = useState<IncomingFlight | null>(null);
+  const [shuffleTrigger, setShuffleTrigger] = useState(0);
 
   const activeProject = PROJECTS_DATA[activeIndex];
   const lockRef = useRef(false);
@@ -331,8 +332,10 @@ export const Projects: React.FC = () => {
     lockRef.current = true;
     setHasSwiped(true);
 
+    const isWrappingToFirst = step === 1 && activeIndex === PROJECTS_DATA.length - 1;
     const nextIndex = (activeIndex + step + PROJECTS_DATA.length) % PROJECTS_DATA.length;
     const uid = ++uidRef.current;
+    if (isWrappingToFirst) setShuffleTrigger((count) => count + 1);
 
     if (step === 1) {
       setIncomingFlight(null);
@@ -486,6 +489,39 @@ export const Projects: React.FC = () => {
                 />
               );
             })}
+
+            <AnimatePresence>
+              {shuffleTrigger > 0 && (
+                <motion.div
+                  key={shuffleTrigger}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-50"
+                >
+                  {[2, 1, 0].map((layer) => (
+                    <motion.div
+                      key={layer}
+                      initial={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 0 }}
+                      animate={{
+                        x: layer === 0 ? [0, -34, 24, 0] : layer === 1 ? [0, 30, -18, 0] : [0, -12, 12, 0],
+                        y: layer === 0 ? [0, -18, 12, 0] : layer === 1 ? [0, 14, -10, 0] : [0, -8, 8, 0],
+                        rotate: layer === 0 ? [0, -9, 7, -2] : layer === 1 ? [0, 8, -6, 3] : [0, -5, 4, 1],
+                        scale: [1, 0.96, 1.02, 1],
+                        opacity: [0, 0.9, 0.9, 0],
+                      }}
+                      transition={{ duration: 0.82, times: [0, 0.28, 0.72, 1], ease: [0.22, 1, 0.36, 1], delay: layer * 0.045 }}
+                      className="absolute inset-0 rounded-2xl border-[5px] border-[#e5a93c]/80 bg-slate-900 shadow-2xl"
+                    >
+                      <img
+                        src={PROJECTS_DATA[layer].image}
+                        alt=""
+                        draggable={false}
+                        className="h-full w-full rounded-xl object-cover"
+                      />
+                    </motion.div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {thrownCards.map((thrown) => (
               <motion.div
