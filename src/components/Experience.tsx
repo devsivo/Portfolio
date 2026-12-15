@@ -152,7 +152,12 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
       : '0 0 0 0 rgba(229,169,60,0)')
   );
 
-  const scrollRunway = Math.max(Math.round(maxScroll * 1.45), Math.round(viewportSize.height * 0.95));
+  // Leave a little extra vertical runway after the horizontal track finishes,
+  // so scrolling out of Experience feels deliberate instead of abrupt.
+  const scrollRunway = Math.max(
+    Math.round(maxScroll * 1.45),
+    Math.round(viewportSize.height * 0.95)
+  ) + Math.round(viewportSize.height * 0.45);
 
   return (
     <section
