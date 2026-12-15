@@ -50,13 +50,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       <div aria-hidden="true" className="absolute right-5 top-2 -z-10 select-none font-mono text-[7rem] font-black leading-none tracking-tighter text-white/[0.035] light:text-amber-900/[0.055]">
         {index}
       </div>
-      <div className="mb-7 flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#e5a93c]/25 bg-[#e5a93c]/[0.08] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#e5a93c] light:text-[#9a5b12]">
-          <span className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_10px_currentColor]" />
-          {category}
-        </span>
-        <span className="font-mono text-[10px] tracking-[0.18em] text-slate-500 light:text-stone-400">{index} / 03</span>
-      </div>
+     
       <div className="relative">
         <div className="mb-2 h-px w-12 bg-gradient-to-r from-[#e5a93c] to-transparent transition-all duration-500 group-hover:w-24" />
         <h3 className="max-w-[90%] text-xl min-[360px]:text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white light:text-stone-900 transition-colors duration-300 group-hover:text-[#f0bd5c] light:group-hover:text-[#a45b12]">
@@ -77,8 +71,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       <div className="mt-auto pt-6">
         <div className="h-px w-full bg-gradient-to-r from-[#e5a93c]/35 via-white/10 to-transparent light:via-amber-900/10" />
         <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 light:text-stone-400">
-          <span>Milestone unlocked</span>
-          <span className="text-[#e5a93c] light:text-[#9a5b12]">✳</span>
+         
         </div>
       </div>
     </motion.div>
@@ -165,7 +158,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
             <div className="min-w-0">
-              <p className="mb-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.32em] text-[#e5a93c] light:text-[#9a5b12]">The journey so far · 01—03</p>
+            
               <GlitchHeading className="whitespace-nowrap">
                 <TextEngine
                   tag="h2"
@@ -181,12 +174,9 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
                   Education &amp; Experience
                 </TextEngine>
               </GlitchHeading>
-              <p className="mt-2 max-w-xl text-xs sm:text-sm text-slate-400 light:text-stone-600">From foundations to building what comes next.</p>
+             
             </div>
-            <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/10 light:border-amber-900/15 bg-white/[0.03] light:bg-white/60 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400 light:text-stone-500">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
-              Always in progress
-            </div>
+           
           </div>
 
           {/* Minimal milestone progress rail */}
