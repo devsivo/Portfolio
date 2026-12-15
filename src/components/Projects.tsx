@@ -164,9 +164,15 @@ const DeckCard: React.FC<DeckCardProps> = ({
   const dragRotate = useTransform(dragX, [-400, 0, 400], [-16, 0, 16], { clamp: true });
   const prevDepthRef = useRef(depth);
   const lastHandledFlightUid = useRef<number | null>(null);
+  const [revealCount, setRevealCount] = useState(0);
   const isIncoming = depth === 0 && incomingFlight?.projectId === project.id;
 
   React.useLayoutEffect(() => {
+    const becameTopCard = prevDepthRef.current !== depth && depth === 0;
+    if (becameTopCard && !isIncoming) {
+      setRevealCount((count) => count + 1);
+    }
+
     if (
       isIncoming &&
       incomingFlight &&
@@ -272,6 +278,16 @@ const DeckCard: React.FC<DeckCardProps> = ({
           draggable={false}
           className="h-full w-full select-none object-cover"
         />
+        {isTop && revealCount > 0 && (
+          <motion.div
+            key={revealCount}
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: [0, 0.7, 0], scale: [0.94, 1, 1.04] }}
+            transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,169,60,0.34),transparent_68%)]"
+          />
+        )}
         {isTop && (
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" />
         )}
