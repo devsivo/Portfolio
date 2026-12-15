@@ -75,22 +75,205 @@ const PROJECTS_DATA: ProjectData[] = [
   },
 ];
 
-interface ProjectCardProps { project: ProjectData; }
+interface ProjectCardProps {
+  project: ProjectData;
+}
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => (
   <div className="relative z-10 flex h-full flex-col justify-center">
-    <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#e5a93c]">Featured project</p>
-    <TextEngine tag="h3" mode="once" letterOut={{ opacity: 0, y: 12 }} letterIn={{ opacity: 1, y: 0 }} letterConfig={{ tension: 426, friction: 20 }} letterStagger={22} className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight text-white light:text-slate-900">{project.title}</TextEngine>
-    <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300 light:text-slate-600">{project.desc}</p>
-    <div className="mt-5 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/15 light:border-slate-300 px-3 py-1 text-[10px] sm:text-xs text-slate-300 light:text-slate-600">{tag}</span>)}</div>
-    <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">{project.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" data-cursor-ignore className="text-sm font-semibold text-white light:text-slate-900 underline decoration-[#e5a93c] underline-offset-4 transition-colors hover:text-[#e5a93c]">{link.label}</a>)}</div>
+    <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#e5a93c]">
+      Featured project
+    </p>
+    <TextEngine
+      tag="h3"
+      mode="once"
+      letterOut={{ opacity: 0, y: 12 }}
+      letterIn={{ opacity: 1, y: 0 }}
+      letterConfig={{ tension: 426, friction: 20 }}
+      letterStagger={22}
+      className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight text-white light:text-slate-900"
+    >
+      {project.title}
+    </TextEngine>
+    <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300 light:text-slate-600">
+      {project.desc}
+    </p>
+    <div className="mt-5 flex flex-wrap gap-2">
+      {project.tags.map((tag) => (
+        <span
+          key={tag}
+          className="rounded-full border border-white/15 light:border-slate-300 px-3 py-1 text-[10px] sm:text-xs text-slate-300 light:text-slate-600"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+    <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {project.links?.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor-ignore
+          className="text-sm font-semibold text-white light:text-slate-900 underline decoration-[#e5a93c] underline-offset-4 transition-colors hover:text-[#e5a93c]"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
   </div>
 );
+
+const DEPTH_POSES: Record<number, { scale: number; x: number; y: number; rotate: number }> = {
+  0: { scale: 1, x: 0, y: 0, rotate: -2.2 },
+  1: { scale: 0.955, x: 12, y: -14, rotate: 3.6 },
+  2: { scale: 0.91, x: -12, y: -26, rotate: -4.4 },
+  3: { scale: 0.865, x: 8, y: -36, rotate: 4.2 },
+};
+
+interface DeckCardProps {
+  project: ProjectData;
+  depth: number;
+  deckEntered: boolean;
+  hasSwiped: boolean;
+  onSwipe: (step: 1 | -1, throwDirection?: 1 | -1, offsetX?: number) => void;
+}
+
+const DeckCard: React.FC<DeckCardProps> = ({
+  project,
+  depth,
+  deckEntered,
+  hasSwiped,
+  onSwipe,
+}) => {
+  const isTop = depth === 0;
+  const pose = DEPTH_POSES[depth] ?? DEPTH_POSES[3];
+  const isHiddenBack = depth >= 3;
+
+  const dragX = useMotionValue(0);
+  const dragRotate = useTransform(dragX, [-400, 0, 400], [-16, 0, 16]);
+
+  const entranceDelay = hasSwiped
+    ? 0
+    : depth === 2
+      ? 0
+      : depth === 1
+        ? 0.18
+        : depth === 0
+          ? 0.36
+          : 0;
+
+  const handleDragEnd = (
+    _event: MouseEvent | TouchEvent | PointerEvent,
+    info: { offset: { x: number }; velocity: { x: number } }
+  ) => {
+    const distance = info.offset.x;
+    const velocity = info.velocity.x;
+    const isFlick =
+      Math.abs(velocity) > 500 &&
+      Math.abs(distance) > 35 &&
+      Math.sign(velocity) === Math.sign(distance);
+
+    if (Math.abs(distance) > 100 || isFlick) {
+      const throwDir: 1 | -1 = distance > 0 ? 1 : -1;
+      onSwipe(1, throwDir, dragX.get());
+    } else {
+      animate(dragX, 0, { type: 'spring', stiffness: 450, damping: 32 });
+    }
+  };
+
+  return (
+    <motion.div
+      initial={
+        hasSwiped
+          ? {
+              scale: DEPTH_POSES[3].scale,
+              x: DEPTH_POSES[3].x,
+              y: DEPTH_POSES[3].y,
+              rotate: DEPTH_POSES[3].rotate,
+              opacity: 0,
+            }
+          : false
+      }
+      animate={
+        deckEntered
+          ? {
+              scale: pose.scale,
+              x: pose.x,
+              y: pose.y,
+              rotate: pose.rotate,
+              opacity: isHiddenBack ? 0 : 1,
+            }
+          : {
+              scale: pose.scale - 0.075,
+              x: pose.x,
+              y: 64 + pose.y,
+              rotate: depth === 1 ? -6 : depth === 2 ? 6 : -5,
+              opacity: 0,
+            }
+      }
+      transition={{
+        type: 'spring',
+        stiffness: 290,
+        damping: 26,
+        delay: entranceDelay,
+      }}
+      style={{
+        zIndex: 10 - depth,
+        willChange: 'transform',
+      }}
+      className="pointer-events-none absolute inset-0"
+    >
+      <motion.div
+        style={{
+          x: dragX,
+          rotate: dragRotate,
+          willChange: 'transform',
+        }}
+        drag={isTop ? 'x' : false}
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.22}
+        dragMomentum={false}
+        onTap={isTop ? () => onSwipe(1, -1, 0) : undefined}
+        onDragEnd={isTop ? handleDragEnd : undefined}
+        className={`h-full w-full overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl ${
+          isTop ? 'pointer-events-auto cursor-grab active:cursor-grabbing' : 'pointer-events-none'
+        }`}
+      >
+        <img
+          src={project.image}
+          alt={project.imageAlt || project.title}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className="h-full w-full select-none object-cover"
+        />
+        {isTop && (
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" />
+        )}
+      </motion.div>
+    </motion.div>
+  );
+};
+
+interface ThrownCard {
+  uid: number;
+  project: ProjectData;
+  direction: 1 | -1;
+  startX: number;
+}
 
 export const Projects: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [deckEntered, setDeckEntered] = useState(false);
+  const [hasSwiped, setHasSwiped] = useState(false);
+  const [thrownCards, setThrownCards] = useState<ThrownCard[]>([]);
+
   const activeProject = PROJECTS_DATA[activeIndex];
+  const lockRef = useRef(false);
+  const uidRef = useRef(0);
+
   useEffect(() => {
     PROJECTS_DATA.forEach((project) => {
       if (!project.image) return;
@@ -99,57 +282,201 @@ export const Projects: React.FC = () => {
       image.decode?.().catch(() => undefined);
     });
   }, []);
-  const cardX = useMotionValue(0);
-  const cardRotate = useTransform(cardX, [-520, 0, 520], [-14, 0, 14]);
-  const animationLock = useRef(false);
 
-  const moveCard = (direction: 1 | -1) => {
-    if (animationLock.current) return;
-    animationLock.current = true;
-    animate(cardX, direction * 520, {
-      duration: 0.5,
-      ease: [0.42, 0, 1, 1],
-      onComplete: () => {
-        setActiveIndex((current) => (current + direction + PROJECTS_DATA.length) % PROJECTS_DATA.length);
-        cardX.set(0);
-        animationLock.current = false;
-      },
-    });
+  const advanceDeck = (step: 1 | -1, throwDirection: 1 | -1 = -1, startX = 0) => {
+    if (lockRef.current) return;
+    lockRef.current = true;
+    setHasSwiped(true);
+
+    const swipedProject = PROJECTS_DATA[activeIndex];
+    const nextIndex = (activeIndex + step + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+    const uid = ++uidRef.current;
+
+    setThrownCards((prev) => [
+      ...prev,
+      { uid, project: swipedProject, direction: throwDirection, startX },
+    ]);
+    setActiveIndex(nextIndex);
+
+    setTimeout(() => {
+      lockRef.current = false;
+    }, 320);
   };
-  const showPrevious = () => moveCard(-1);
-  const showNext = () => moveCard(1);
-  const handleCardTap = () => moveCard(1);
-  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number }; velocity: { x: number } }) => {
-    const distance = info.offset.x;
-    const velocity = info.velocity.x;
-    const isFlick = Math.abs(velocity) > 600 && Math.abs(distance) > 40 && Math.sign(velocity) === Math.sign(distance);
-    if (Math.abs(distance) > 120 || isFlick) moveCard(distance > 0 ? 1 : -1);
-    else animate(cardX, 0, { type: 'spring', stiffness: 420, damping: 32 });
+
+  const selectIndex = (index: number) => {
+    if (index === activeIndex || lockRef.current) return;
+    lockRef.current = true;
+    setHasSwiped(true);
+
+    const swipedProject = PROJECTS_DATA[activeIndex];
+    const uid = ++uidRef.current;
+
+    setThrownCards((prev) => [...prev, { uid, project: swipedProject, direction: -1, startX: 0 }]);
+    setActiveIndex(index);
+
+    setTimeout(() => {
+      lockRef.current = false;
+    }, 320);
   };
+
+  const visibleCards = [3, 2, 1, 0].map((depth) => {
+    const idx = (activeIndex + depth) % PROJECTS_DATA.length;
+    return { project: PROJECTS_DATA[idx], depth };
+  });
+
+  const throwDistance =
+    typeof window !== 'undefined' ? window.innerWidth + 350 : 1500;
 
   return (
-    <section className="section relative w-full min-h-0 flex flex-col justify-center pt-3 sm:pt-5 pb-5 sm:pb-8" id="projects">
-      <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 w-full px-3 sm:px-6 lg:px-8">
+    <section
+      className="section !overflow-visible relative w-full min-h-0 flex flex-col justify-center pt-3 sm:pt-5 pb-5 sm:pb-8"
+      id="projects"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 w-full px-3 sm:px-6 lg:px-8"
+      >
         <div className="mb-7 sm:mb-10">
-          <GlitchHeading className="whitespace-nowrap"><TextEngine tag="h2" mode="once" letterOut={{ opacity: 0, scale: 0 }} letterIn={{ opacity: 1, scale: 1 }} letterConfig={{ tension: 426, friction: 17 }} letterStagger={27} style={{ whiteSpace: 'nowrap' }} wrapWordClassName="whitespace-nowrap" className="section-heading !mb-0 !border-none !pb-0 text-xl min-[360px]:text-2xl sm:text-3xl font-normal tracking-wide text-white light:text-slate-900 font-carter">Selected Projects</TextEngine></GlitchHeading>
-          
+          <GlitchHeading className="whitespace-nowrap">
+            <TextEngine
+              tag="h2"
+              mode="once"
+              letterOut={{ opacity: 0, scale: 0 }}
+              letterIn={{ opacity: 1, scale: 1 }}
+              letterConfig={{ tension: 426, friction: 17 }}
+              letterStagger={27}
+              style={{ whiteSpace: 'nowrap' }}
+              wrapWordClassName="whitespace-nowrap"
+              className="section-heading !mb-0 !border-none !pb-0 text-xl min-[360px]:text-2xl sm:text-3xl font-normal tracking-wide text-white light:text-slate-900 font-carter"
+            >
+              Selected Projects
+            </TextEngine>
+          </GlitchHeading>
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-[1fr_0.9fr] items-center gap-8 md:gap-10 lg:gap-16">
           <div className="order-2 md:order-1 min-w-0">
-            <AnimatePresence mode="wait"><motion.div key={activeProject.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="min-h-[270px] sm:min-h-[300px]"><ProjectCard project={activeProject} /></motion.div></AnimatePresence>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="min-h-[270px] sm:min-h-[300px]"
+              >
+                <ProjectCard project={activeProject} />
+              </motion.div>
+            </AnimatePresence>
+
             <div className="mt-7 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2" aria-label="Choose a project">{PROJECTS_DATA.map((project, index) => <button key={project.id} type="button" onClick={() => setActiveIndex(index)} aria-label={`Show project ${index + 1}: ${project.title}`} aria-current={index === activeIndex ? 'true' : undefined} className={`h-1.5 rounded-full transition-all duration-300 ${index === activeIndex ? 'w-8 bg-[#e5a93c]' : 'w-1.5 bg-white/25 hover:bg-white/50 light:bg-slate-300'}`} />)}</div>
-              <div className="flex items-center gap-3"><span className="text-xs font-semibold tracking-widest tabular-nums text-slate-400 light:text-slate-500">{String(activeIndex + 1).padStart(2, '0')} <span className="text-slate-600">/</span> {String(PROJECTS_DATA.length).padStart(2, '0')}</span><button type="button" onClick={showPrevious} aria-label="Previous project" className="grid h-10 w-10 place-items-center rounded-full border border-white/20 light:border-slate-300 text-white light:text-slate-800 transition-colors hover:bg-white/10 light:hover:bg-slate-100">←</button><button type="button" onClick={showNext} aria-label="Next project" className="grid h-10 w-10 place-items-center rounded-full bg-[#e5a93c] text-black transition-colors hover:bg-[#f0bd5c]">→</button></div>
+              <div className="flex items-center gap-2" aria-label="Choose a project">
+                {PROJECTS_DATA.map((project, index) => (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => selectIndex(index)}
+                    aria-label={`Show project ${index + 1}: ${project.title}`}
+                    aria-current={index === activeIndex ? 'true' : undefined}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      index === activeIndex
+                        ? 'w-8 bg-[#e5a93c]'
+                        : 'w-1.5 bg-white/25 hover:bg-white/50 light:bg-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-semibold tracking-widest tabular-nums text-slate-400 light:text-slate-500">
+                  {String(activeIndex + 1).padStart(2, '0')}{' '}
+                  <span className="text-slate-600">/</span>{' '}
+                  {String(PROJECTS_DATA.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => advanceDeck(-1, -1)}
+                  aria-label="Previous project"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/20 light:border-slate-300 text-white light:text-slate-800 transition-colors hover:bg-white/10 light:hover:bg-slate-100"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => advanceDeck(1, -1)}
+                  aria-label="Next project"
+                  className="grid h-10 w-10 place-items-center rounded-full bg-[#e5a93c] text-black transition-colors hover:bg-[#f0bd5c]"
+                >
+                  →
+                </button>
+              </div>
             </div>
           </div>
-          <motion.div onViewportEnter={() => setDeckEntered(true)} viewport={{ once: true, amount: 0.25 }} className="order-1 md:order-2 relative mx-auto w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4]">
-            { [3, 2, 1].map((depth) => { const item = PROJECTS_DATA[(activeIndex + depth) % PROJECTS_DATA.length]; return <motion.div key={`${activeProject.id}-stack-${depth}-${item.id}`} className="absolute inset-0 overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl" initial={false} animate={deckEntered ? { scale: 1 - depth * 0.045, y: -depth * 18, rotate: depth === 1 ? 2.5 : depth === 2 ? -3 : 2, opacity: depth > 2 ? 0 : 1 } : { scale: 1 - depth * 0.045 - 0.075, y: 64 - depth * 18, rotate: depth === 1 ? -5 : depth === 2 ? 5 : -4, opacity: depth > 2 ? 0 : 0 }} transition={{ duration: 0.72, delay: depth === 2 ? 0 : depth === 1 ? 0.2 : 0.4, ease: [0.22, 1, 0.36, 1] }} style={{ zIndex: 4 - depth }}><img src={item.image} alt={item.imageAlt || item.title} loading="eager" decoding="async" fetchPriority="high" draggable={false} className="h-full w-full select-none object-cover" /></motion.div>; }) }
-            <motion.div key={activeProject.id} initial={false} animate={deckEntered ? { scale: 1, y: 0 } : { scale: 0.9, y: 64 }} transition={{ duration: 0.78, delay: 0.6, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 z-10 cursor-grab overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl" style={{ x: cardX, rotate: cardRotate, zIndex: 10, willChange: "transform" }} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18} dragMomentum={false} onTap={handleCardTap} onDragEnd={handleDragEnd}><img src={activeProject.image} alt={activeProject.imageAlt || activeProject.title} loading="lazy" draggable={false} className="h-full w-full select-none object-cover" /><div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" /></motion.div>
-            <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">Drag the card to explore</p>
+
+          <motion.div
+            onViewportEnter={() => setDeckEntered(true)}
+            viewport={{ once: true, amount: 0.25 }}
+            className="order-1 md:order-2 relative mx-auto w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
+          >
+            {visibleCards.map(({ project, depth }) => (
+              <DeckCard
+                key={project.id}
+                project={project}
+                depth={depth}
+                deckEntered={deckEntered}
+                hasSwiped={hasSwiped}
+                onSwipe={advanceDeck}
+              />
+            ))}
+
+            {thrownCards.map((thrown) => (
+              <motion.div
+                key={thrown.uid}
+                initial={{
+                  x: thrown.startX,
+                  y: 0,
+                  rotate: DEPTH_POSES[0].rotate + (thrown.startX / 400) * 16,
+                  scale: 1,
+                  opacity: 1,
+                }}
+                animate={{
+                  x: thrown.direction * throwDistance,
+                  y: 65,
+                  rotate: thrown.direction * 30,
+                  scale: 0.96,
+                  opacity: 0,
+                }}
+                transition={{
+                  duration: 1.05,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                onAnimationComplete={() => {
+                  setThrownCards((prev) => prev.filter((item) => item.uid !== thrown.uid));
+                }}
+                style={{ zIndex: 40, willChange: 'transform, opacity' }}
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border-[5px] border-white light:border-slate-200 bg-slate-900 shadow-2xl"
+              >
+                <img
+                  src={thrown.project.image}
+                  alt={thrown.project.imageAlt || thrown.project.title}
+                  draggable={false}
+                  className="h-full w-full select-none object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" />
+              </motion.div>
+            ))}
+
+            <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
+              Drag the card to explore
+            </p>
           </motion.div>
         </div>
       </motion.div>
     </section>
   );
 };
+
 export default Projects;
