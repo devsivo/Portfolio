@@ -132,7 +132,7 @@ const DEPTH_POSES: Record<number, { scale: number; x: number; y: number; rotate:
   3: { scale: 0.865, x: 8, y: -36, rotate: 4.2 },
 };
 
-interface ReturnFlight {
+interface IncomingFlight {
   uid: number;
   projectId: string;
   direction: 1 | -1;
@@ -144,7 +144,7 @@ interface DeckCardProps {
   depth: number;
   deckEntered: boolean;
   hasSwiped: boolean;
-  returnFlight: ReturnFlight | null;
+  incomingFlight: IncomingFlight | null;
   onSwipe: (step: 1 | -1, throwDirection?: 1 | -1, offsetX?: number) => void;
 }
 
@@ -153,43 +153,36 @@ const DeckCard: React.FC<DeckCardProps> = ({
   depth,
   deckEntered,
   hasSwiped,
-  returnFlight,
+  incomingFlight,
   onSwipe,
 }) => {
   const isTop = depth === 0;
   const pose = DEPTH_POSES[depth] ?? DEPTH_POSES[3];
   const isHiddenBack = depth >= 3;
-  const isReturningThisCard = isTop && returnFlight?.projectId === project.id;
 
   const dragX = useMotionValue(0);
   const dragRotate = useTransform(dragX, [-400, 0, 400], [-16, 0, 16], { clamp: true });
-  const returnRotate = useTransform(
-    dragX,
-    [-(returnFlight?.throwDistance ?? 1500), 0, returnFlight?.throwDistance ?? 1500],
-    [-16, 0, 16],
-    { clamp: true }
-  );
   const prevDepthRef = useRef(depth);
-  const lastHandledReturnUid = useRef<number | null>(null);
+  const lastHandledFlightUid = useRef<number | null>(null);
+  const isIncoming = depth === 0 && incomingFlight?.projectId === project.id;
 
-  // Imperatively snap the card off-screen BEFORE paint when returning, then let animate() glide it home
   React.useLayoutEffect(() => {
     if (
-      isReturningThisCard &&
-      returnFlight &&
-      lastHandledReturnUid.current !== returnFlight.uid
+      isIncoming &&
+      incomingFlight &&
+      lastHandledFlightUid.current !== incomingFlight.uid
     ) {
-      lastHandledReturnUid.current = returnFlight.uid;
-      dragX.set(returnFlight.direction * returnFlight.throwDistance);
+      lastHandledFlightUid.current = incomingFlight.uid;
+      dragX.set(incomingFlight.direction * incomingFlight.throwDistance);
       animate(dragX, 0, {
-        duration: 0.72,
+        duration: 0.48,
         ease: [0.16, 1, 0.3, 1],
       });
     } else if (prevDepthRef.current !== depth) {
       dragX.set(0);
     }
     prevDepthRef.current = depth;
-  }, [depth, isReturningThisCard, returnFlight, dragX]);
+  }, [depth, dragX, incomingFlight, isIncoming]);
 
   const entranceDelay = hasSwiped
     ? 0
@@ -239,8 +232,8 @@ const DeckCard: React.FC<DeckCardProps> = ({
             }
       }
       transition={
-        isReturningThisCard
-          ? { duration: 0.72, ease: [0.16, 1, 0.3, 1] }
+        isIncoming
+          ? { duration: 0 }
           : {
               type: 'spring',
               stiffness: 290,
@@ -258,7 +251,7 @@ const DeckCard: React.FC<DeckCardProps> = ({
       <motion.div
         style={{
           x: dragX,
-          rotate: isReturningThisCard ? returnRotate : dragRotate,
+          rotate: dragRotate,
           willChange: 'transform',
         }}
         drag={isTop ? 'x' : false}
@@ -299,12 +292,11 @@ export const Projects: React.FC = () => {
   const [deckEntered, setDeckEntered] = useState(false);
   const [hasSwiped, setHasSwiped] = useState(false);
   const [thrownCards, setThrownCards] = useState<ThrownCard[]>([]);
-  const [returnFlight, setReturnFlight] = useState<ReturnFlight | null>(null);
+  const [incomingFlight, setIncomingFlight] = useState<IncomingFlight | null>(null);
 
   const activeProject = PROJECTS_DATA[activeIndex];
   const lockRef = useRef(false);
   const uidRef = useRef(0);
-  const lastThrowDirRef = useRef<Record<string, 1 | -1>>({});
 
   useEffect(() => {
     PROJECTS_DATA.forEach((project) => {
@@ -327,25 +319,21 @@ export const Projects: React.FC = () => {
     const uid = ++uidRef.current;
 
     if (step === 1) {
-      setReturnFlight(null);
+      setIncomingFlight(null);
       const swipedProject = PROJECTS_DATA[activeIndex];
-      lastThrowDirRef.current[swipedProject.id] = throwDirection;
       setThrownCards((prev) => [
         ...prev,
         { uid, project: swipedProject, direction: throwDirection, startX },
       ]);
     } else {
       const returningProject = PROJECTS_DATA[nextIndex];
-      // Remove the old outgoing copy before this project re-enters the deck.
-      // Otherwise its delayed fade-out completion can reveal the returning card a second time.
       setThrownCards((prev) =>
         prev.filter((thrown) => thrown.project.id !== returningProject.id)
       );
-      const returnFromDir = lastThrowDirRef.current[returningProject.id] ?? -1;
-      setReturnFlight({
+      setIncomingFlight({
         uid,
         projectId: returningProject.id,
-        direction: returnFromDir,
+        direction: -1,
         throwDistance,
       });
     }
@@ -361,12 +349,11 @@ export const Projects: React.FC = () => {
     if (index === activeIndex || lockRef.current) return;
     lockRef.current = true;
     setHasSwiped(true);
-    setReturnFlight(null);
+    setIncomingFlight(null);
 
     const swipedProject = PROJECTS_DATA[activeIndex];
     const uid = ++uidRef.current;
 
-    lastThrowDirRef.current[swipedProject.id] = -1;
     setThrownCards((prev) => [...prev, { uid, project: swipedProject, direction: -1, startX: 0 }]);
     setActiveIndex(index);
 
@@ -478,7 +465,7 @@ export const Projects: React.FC = () => {
                   depth={depth}
                   deckEntered={deckEntered}
                   hasSwiped={hasSwiped}
-                  returnFlight={returnFlight}
+                  incomingFlight={incomingFlight}
                   onSwipe={advanceDeck}
                 />
               );
