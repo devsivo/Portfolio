@@ -11,11 +11,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   onCompleteRef.current = onComplete;
   const completedRef = useRef(false);
 
-  // Begin the visible counter only after this screen (and its animated background) mounts.
+  // Start the counter after the loader mounts.
   const [progress, setProgress] = useState(0);
 
-  // Crossfade the pre-hydration globe away while the real CircuitFlash background
-  // performs its circular reveal underneath it.
+  // Reveal CircuitFlash beneath the pre-hydration background.
   useEffect(() => {
     const loader = document.getElementById('initial-page-loader');
     if (!loader) return;
@@ -33,7 +32,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
   useEffect(() => {
     let isMounted = true;
-    // Start counting only once CircuitFlash is mounted and active behind the readout
+    // Start counting when CircuitFlash is ready.
     const targetDuration = 1500;
     const startTime = Date.now();
 
