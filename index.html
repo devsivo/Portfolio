@@ -175,7 +175,9 @@
     <style>
       #initial-page-loader .boot-globe { position:absolute; width:min(76vw,680px); aspect-ratio:1; border-radius:50%; opacity:.82; pointer-events:none; transform:translateZ(0); animation:boot-globe-enter 1.15s cubic-bezier(.16,1,.3,1) both; }
       #initial-page-loader > div[style*="width:18rem"] { animation:boot-panel-enter .85s .12s cubic-bezier(.16,1,.3,1) both; }
-      @keyframes boot-globe-enter { 0%{opacity:0;transform:translateZ(0) scale(.58) rotate(-18deg);filter:blur(12px)} 65%{opacity:.9;filter:blur(0)} 100%{opacity:.82;transform:translateZ(0) scale(1) rotate(0);filter:blur(0)} }
+      #initial-page-loader.boot-exit { animation:boot-loader-exit .62s cubic-bezier(.76,0,.24,1) both; pointer-events:none; }
+      @keyframes boot-loader-exit { to { opacity:0; transform:scale(1.025); filter:blur(10px); visibility:hidden; } }
+            @keyframes boot-globe-enter { 0%{opacity:0;transform:translateZ(0) scale(.58) rotate(-18deg);filter:blur(12px)} 65%{opacity:.9;filter:blur(0)} 100%{opacity:.82;transform:translateZ(0) scale(1) rotate(0);filter:blur(0)} }
       @keyframes boot-panel-enter { 0%{opacity:0;transform:translateY(28px) scale(.94);filter:blur(8px)} 100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)} }
       #initial-page-loader .boot-globe-core { position:absolute; inset:13%; overflow:hidden; border-radius:50%; border:1px solid rgba(229,169,60,.26); background:radial-gradient(circle at 34% 30%,rgba(255,190,94,.17),transparent 32%),radial-gradient(circle at 65% 68%,rgba(255,8,123,.13),transparent 42%),repeating-linear-gradient(0deg,transparent 0 23px,rgba(229,169,60,.12) 24px,transparent 25px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(229,169,60,.12) 24px,transparent 25px); box-shadow:inset 0 0 65px rgba(229,169,60,.12),0 0 90px rgba(229,169,60,.08); animation:boot-globe-pulse 4s ease-in-out infinite; }
       #initial-page-loader .boot-globe-core:before { content:""; position:absolute; inset:-35%; border:1px solid rgba(255,8,123,.25); border-radius:50%; transform:rotate(-28deg) scaleX(.42); }
@@ -185,7 +187,7 @@
       @keyframes boot-globe-pulse { 0%,100%{opacity:.65;transform:scale(.97)} 50%{opacity:1;transform:scale(1.02)} }
       @keyframes boot-orbit-spin { to{transform:rotate(332deg) scaleY(.42)} }
       @keyframes boot-scan { 0%,100%{transform:translateY(-115px);opacity:0} 15%,85%{opacity:.8} 50%{transform:translateY(115px);opacity:.55} }
-      @media(prefers-reduced-motion:reduce){#initial-page-loader .boot-globe,#initial-page-loader .boot-globe-core,#initial-page-loader .boot-orbit,#initial-page-loader .boot-scan,#initial-page-loader > div[style*="width:18rem"]{animation:none}}
+      @media(prefers-reduced-motion:reduce){#initial-page-loader .boot-globe,#initial-page-loader .boot-globe-core,#initial-page-loader .boot-orbit,#initial-page-loader .boot-scan,#initial-page-loader > div[style*="width:18rem"]{animation:none}#initial-page-loader.boot-exit{animation:none;opacity:0;visibility:hidden}}
     </style>
     <div class="boot-globe" aria-hidden="true">
       <div class="boot-globe-core"></div>
