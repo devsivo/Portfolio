@@ -209,51 +209,24 @@ export const App: React.FC = () => {
       const targetElement = document.querySelector(href);
       if (targetElement) {
         e.preventDefault();
-        const isMobile = window.innerWidth <= 640;
         const isAbout = href === '#about';
-        const isExp = href === '#experience';
-        const isProjects = href === '#projects';
-        const isSkills = href === '#skills';
-
-        let targetY: number | HTMLElement = targetElement as HTMLElement;
-        let navOffset = isMobile ? -56 : -60;
-
-        if (isProjects) {
-          const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? (isMobile ? 54 : 64);
-          const heading = targetElement.querySelector<HTMLElement>('h2');
-          targetY = heading ?? (targetElement as HTMLElement);
-          navOffset = -Math.ceil(headerBottom + 20);
-        }
-
-        if (isSkills) {
-          const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? (isMobile ? 54 : 64);
-          const heading = targetElement.querySelector<HTMLElement>('h2');
-          if (heading) {
-            targetY = heading.getBoundingClientRect().top + window.scrollY - Math.ceil(headerBottom + 20);
-          } else {
-            targetY = targetElement as HTMLElement;
-          }
-          navOffset = 0;
-        }
-
-        if (isAbout) {
-          targetY = 0;
-          navOffset = 0;
-        } else if (isExp) {
-          navOffset = 0;
-        }
+        const headerBottom =
+          document.querySelector('.site-header-inner')?.getBoundingClientRect().bottom ??
+          (window.innerWidth <= 640 ? 54 : 64);
+        const heading = targetElement.querySelector<HTMLElement>('h2');
+        const targetY = isAbout
+          ? 0
+          : heading
+            ? heading.getBoundingClientRect().top + window.scrollY - Math.ceil(headerBottom + 16)
+            : targetElement.getBoundingClientRect().top + window.scrollY - Math.ceil(headerBottom + 16);
 
         if (lenis) {
           lenis.scrollTo(targetY, {
-            offset: navOffset,
             duration: 1.0,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
         } else {
-          const top = typeof targetY === 'number'
-            ? targetY
-            : (targetY as HTMLElement).getBoundingClientRect().top + window.pageYOffset + navOffset;
-          window.scrollTo({ top, behavior: 'smooth' });
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
       }
     };
