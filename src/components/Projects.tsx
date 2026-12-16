@@ -17,7 +17,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'plate-relay',
     title: 'Plate Relay - Community Food Sharing Platform',
-    image: 'assets/images/projects/plate_relay.png',
+    image: 'assets/images/projects/plate_relay.webp',
     imageAlt: 'Plate Relay food-sharing and community meal redistribution platform',
     desc: 'Community food-redistribution platform connecting food donors, volunteers, and community hubs. Supports surplus food sharing, volunteer delivery, hub verification and distribution, nearby meal discovery, and community impact tracking.',
     tags: ['Food Redistribution', 'Volunteer Coordination', 'Community Hubs', 'Meal Discovery'],
@@ -29,7 +29,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'floodguard',
     title: 'IoT Flood Early Warning (FloodGuard)',
-    image: 'assets/images/projects/floodguard.png',
+    image: 'assets/images/projects/floodguard.webp',
     imageAlt: 'FloodGuard Node & FastAPI ML Live Telemetry Interface',
     desc: 'Multi-node early warning telemetry dashboard engineered by Team Void Warriors to monitor waterways. Ultrasonic sensors on ESP32 & Arduino stream live hydrometric trends and SMS alerts over GSM.',
     tags: ['ESP32', 'FastAPI ML', 'Arduino', 'GSM SIM800L', 'MQTT', 'C++'],
@@ -41,7 +41,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'kopay-college',
     title: 'J/Kopay Christian College Web Portal',
-    image: 'assets/images/projects/kopay_college.png',
+    image: 'assets/images/projects/kopay_college.webp',
     imageAlt: 'J/Kopay Christian College Official Website Concept',
     desc: 'Performant modern web portal built with React 19 and Tailwind CSS for J/Kopay Christian College (est. 1852 in Jaffna), featuring academic performance boards, faculty gallery, and event calendar.',
     tags: ['React 19', 'Tailwind CSS', 'Vite', 'TypeScript'],
@@ -53,7 +53,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'uom-redesign',
     title: 'UoM Website Redesign',
-    image: 'assets/images/projects/uom_redesign.png',
+    image: 'assets/images/projects/uom_redesign.webp',
     imageAlt: 'University of Moratuwa Portal Concept Redesign',
     desc: 'Responsive concept redesign for the official University of Moratuwa website, featuring a frosted-glass navigation system, campus quick-links, fluid faculty explorer, and cross-device scaling.',
     tags: ['HTML5', 'Modern CSS', 'JavaScript', 'UI/UX'],
@@ -65,7 +65,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'mora-travels',
     title: 'MORA Travels Expedition Portal',
-    image: 'assets/images/projects/mora_travels.png',
+    image: 'assets/images/projects/mora_travels.webp',
     imageAlt: 'MORA Travels Tour & Route Planning Platform',
     desc: 'Interactive travel and expedition log interface designed for university student club trips, featuring visual itinerary cards, route checkpoints, milestone logs, and excursion packing lists.',
     tags: ['HTML5', 'CSS3', 'JavaScript'],
