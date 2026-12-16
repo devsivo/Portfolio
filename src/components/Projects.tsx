@@ -586,7 +586,7 @@ export const Projects: React.FC = () => {
               </motion.div>
             ))}
 
-            <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
+            <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-300 light:text-slate-500">
               Drag the card to explore 
             </p>
             <div className="absolute -bottom-20 left-0 right-0 z-30 flex pointer-events-auto items-center justify-between gap-3 md:hidden">
