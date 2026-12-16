@@ -518,7 +518,7 @@ export const Projects: React.FC = () => {
           <motion.div
             onViewportEnter={() => setDeckEntered(true)}
             viewport={{ once: true, amount: 0.25 }}
-            className="order-1 md:order-2 relative mx-auto mb-16 md:mb-0 w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
+            className="order-1 md:order-2 relative mx-auto mt-4 mb-20 md:mt-0 md:mb-0 w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
           >
             {PROJECTS_DATA.map((project, index) => {
               const depth = (index - activeIndex + PROJECTS_DATA.length) % PROJECTS_DATA.length;
@@ -591,7 +591,7 @@ export const Projects: React.FC = () => {
             <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
               Drag the card to explore 
             </p>
-            <div className="absolute -bottom-16 left-0 right-0 z-30 flex pointer-events-auto items-center justify-between gap-3 md:hidden">
+            <div className="absolute -bottom-20 left-0 right-0 z-30 flex pointer-events-auto items-center justify-between gap-3 md:hidden">
               <div className="flex items-center gap-2" aria-label="Choose a project">
                 {PROJECTS_DATA.map((project, index) => (
                   <button
