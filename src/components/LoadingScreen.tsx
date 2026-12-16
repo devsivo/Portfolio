@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import CircuitFlash, { CircuitFlashHandle } from './CircuitFlash';
 
@@ -15,11 +15,21 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   // Begin the visible counter only after this screen (and its animated background) mounts.
   const [progress, setProgress] = useState(0);
 
-  useLayoutEffect(() => {
-    const initialLoader = document.getElementById('initial-page-loader');
-    if (initialLoader) {
-      initialLoader.remove();
-    }
+  // Keep the instant HTML globe visible while the WebGL background initializes.
+  // CircuitFlash mounts before this passive effect; two frames allow its first render
+  // to reach the screen before the lightweight boot backdrop is handed over.
+  useEffect(() => {
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        document.getElementById('initial-page-loader')?.remove();
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
   }, []);
 
   useEffect(() => {
