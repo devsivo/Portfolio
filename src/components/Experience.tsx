@@ -24,15 +24,25 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   category,
   reduceMotion,
 }) => {
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const updateHoverCapability = () => setCanHover(hoverQuery.matches);
+    updateHoverCapability();
+    hoverQuery.addEventListener('change', updateHoverCapability);
+    return () => hoverQuery.removeEventListener('change', updateHoverCapability);
+  }, []);
+
   return (
     <motion.div
       data-cursor-ignore
       initial={reduceMotion ? false : { opacity: 0, y: 64, rotateY: -9, scale: 0.94 }}
       whileInView={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
-      whileHover={reduceMotion ? undefined : {
+      whileHover={!reduceMotion && canHover ? {
         y: -5,
         transition: { duration: 0.2, ease: 'easeOut' },
-      }}
+      } : undefined}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
         opacity: { duration: 0.55, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32 },
@@ -41,18 +51,18 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
         scale: { duration: 0.8, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32, ease: [0.16, 1, 0.3, 1] },
       }}
       style={{ transformPerspective: 1200, transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
-      className={`group relative isolate w-[80vw] max-w-[310px] sm:max-w-none sm:w-[390px] md:w-[440px] lg:w-[490px] xl:w-[520px] shrink-0 overflow-hidden rounded-[1.5rem] p-4 min-[360px]:p-5 sm:p-6 flex flex-col h-[390px] min-[360px]:h-[400px] sm:h-[370px] lg:h-[380px] transition-all duration-500 ${theme === 'light'
-        ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_18px_48px_-20px_rgba(146,64,14,0.22)]'
-        : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_20px_55px_-24px_rgba(229,169,60,0.12)]'
+      className={`group relative isolate w-[80vw] max-w-[310px] sm:max-w-none sm:w-[390px] md:w-[440px] lg:w-[490px] xl:w-[520px] shrink-0 overflow-hidden rounded-[1.5rem] p-4 min-[360px]:p-5 sm:p-6 flex flex-col h-[390px] min-[360px]:h-[400px] sm:h-[370px] lg:h-[380px] sm:transition-all sm:duration-500 ${theme === 'light'
+        ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)]'
+        : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)]'
         }`}
     >
-      <div aria-hidden="true" className="absolute -right-12 -top-16 -z-10 h-56 w-56 rounded-full bg-[#e5a93c]/[0.09] blur-3xl transition-opacity duration-500 group-hover:opacity-150" />
+      <div aria-hidden="true" className={`absolute -right-12 -top-16 -z-10 h-56 w-56 rounded-full bg-[#e5a93c]/[0.09] blur-3xl ${canHover ? 'transition-opacity duration-500 group-hover:opacity-150' : ''}`} />
       <div aria-hidden="true" className="absolute right-5 top-2 -z-10 select-none font-mono text-[7rem] font-black leading-none tracking-tighter text-white/[0.035] light:text-amber-900/[0.055]">
         {index}
       </div>
      
       <div className="relative">
-        <h3 className="max-w-[90%] text-xl min-[360px]:text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white light:text-stone-900 transition-colors duration-300 group-hover:text-[#f0bd5c] light:group-hover:text-[#a45b12]">
+        <h3 className={`max-w-[90%] text-xl min-[360px]:text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white light:text-stone-900 ${canHover ? 'transition-colors duration-300 group-hover:text-[#f0bd5c] light:group-hover:text-[#a45b12]' : ''}`}>
           {title}
         </h3>
         <div className={`mt-2.5 text-xs sm:text-sm ${subtitleColor || 'text-[#e5a93c] light:text-[#9a5b12]'} font-mono font-medium tracking-wide`}>
