@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true }) => {
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <a
-                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
+                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf?v=20261215"
                 download="Sivodayan_Sujeevakumar_CV.pdf"
                 onClick={() => {
                   dynaura.success({
@@ -152,7 +152,7 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true }) => {
               </a>
 
               <a
-                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
+                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf?v=20261215"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 sm:px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/90 light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/20 hover:border-[#e5a93c] light:border-amber-900/20 light:hover:border-amber-600 text-white light:text-stone-900 light:hover:text-amber-700 font-mono text-xs sm:text-[13px] font-semibold flex items-center gap-1.5 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.6)] light:shadow-[0_2px_8px_rgba(180,83,9,0.06)] cursor-pointer"
