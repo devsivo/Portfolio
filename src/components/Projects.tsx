@@ -471,7 +471,7 @@ export const Projects: React.FC = () => {
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-7 flex items-center justify-between gap-4">
+            <div className="mt-7 hidden md:flex items-center justify-between gap-4">
               <div className="flex items-center gap-2" aria-label="Choose a project">
                 {PROJECTS_DATA.map((project, index) => (
                   <button
@@ -591,6 +591,29 @@ export const Projects: React.FC = () => {
             <p className="absolute -bottom-8 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500">
               Drag the card to explore 
             </p>
+            <div className="absolute -bottom-14 left-0 right-0 flex items-center justify-between gap-3 md:hidden">
+              <div className="flex items-center gap-2" aria-label="Choose a project">
+                {PROJECTS_DATA.map((project, index) => (
+                  <button
+                    key={`mobile-${project.id}`}
+                    type="button"
+                    onClick={() => selectIndex(index)}
+                    aria-label={`Show project ${index + 1}: ${project.title}`}
+                    aria-current={index === activeIndex ? 'true' : undefined}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      index === activeIndex ? 'w-8 bg-[#e5a93c]' : 'w-1.5 bg-white/25 hover:bg-white/50 light:bg-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold tracking-widest tabular-nums text-slate-400 light:text-slate-500">
+                  {String(activeIndex + 1).padStart(2, '0')} <span className="text-slate-600">/</span> {String(PROJECTS_DATA.length).padStart(2, '0')}
+                </span>
+                <button type="button" onClick={() => advanceDeck(-1, -1)} aria-label="Previous project" className="grid h-9 w-9 place-items-center rounded-full border border-white/20 light:border-slate-300 text-white light:text-slate-800">←</button>
+                <button type="button" onClick={() => advanceDeck(1, -1)} aria-label="Next project" className="grid h-9 w-9 place-items-center rounded-full bg-[#e5a93c] text-black">→</button>
+              </div>
+            </div>
           </motion.div>
         </div>
       </motion.div>
