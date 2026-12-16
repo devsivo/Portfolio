@@ -31,7 +31,7 @@ const shouldSkipIntro = () => {
   }
 };
 
-// Prevent native scroll restoration from conflicting with Lenis and lazy-loaded sections
+// Keep browser and Lenis scroll restoration in sync.
 if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
@@ -212,8 +212,7 @@ export const App: React.FC = () => {
       const isAbout = href === '#about';
       const header = document.querySelector<HTMLElement>('.site-header-inner');
       const headerBottom = header ? header.getBoundingClientRect().bottom : 64;
-      // Align the visible section heading, not the section wrapper (which may have
-      // responsive top padding). This keeps mobile landings visually consistent.
+      // Align navigation to the visible section heading.
       const heading = targetElement.querySelector<HTMLElement>('h2');
       const anchorTarget = heading ?? targetElement;
       const targetY = isAbout
@@ -248,7 +247,7 @@ export const App: React.FC = () => {
     }
   }, [isLoading]);
 
-  // Persist active section and scroll offset for post-refresh restoration
+  // Save the current section and scroll position.
   useEffect(() => {
     let ticking = false;
 
@@ -307,7 +306,7 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Restore previous section and scroll position after lazy-loaded sections settle
+  // Restore scroll after lazy-loaded sections mount.
   useEffect(() => {
     if (isLoading) return;
 
@@ -386,7 +385,7 @@ export const App: React.FC = () => {
 
     const doc = typeof document !== 'undefined' ? (document as any) : null;
 
-    // View Transitions API radial clip-path theme reveal (Chromium 111+, Safari 18+)
+    // Use a radial view transition when supported.
     if (doc && typeof doc.startViewTransition === 'function') {
       document.documentElement.dataset.themeTransition = isToLight ? 'to-light' : 'to-dark';
 
@@ -415,7 +414,7 @@ export const App: React.FC = () => {
               }
             );
           } else {
-            // Pin clip-path at 0px until unmount to prevent post-transition flicker
+            // Keep the final clip path until the transition ends.
             document.documentElement.animate(
               {
                 clipPath: [
@@ -441,7 +440,7 @@ export const App: React.FC = () => {
       return;
     }
 
-    // Clip-path fallback for browsers without document.startViewTransition
+    // Fallback for browsers without the View Transitions API.
     const ripple = document.createElement('div');
     ripple.className = 'theme-fallback-ripple';
     ripple.style.position = 'fixed';

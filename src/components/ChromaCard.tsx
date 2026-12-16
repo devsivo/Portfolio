@@ -144,7 +144,7 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
-    // Use a static portrait on touch-sized screens; skip WebGL and all chromatic interactions.
+    // Disable WebGL effects on touch devices.
     if (window.matchMedia('(max-width: 639px), (hover: none) and (pointer: coarse)').matches) {
       return;
     }

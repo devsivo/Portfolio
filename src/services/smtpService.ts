@@ -1,4 +1,4 @@
-/** Contact form delivery client with ordered serverless and third-party API fallbacks. */
+
 
 export interface ContactMessagePayload {
   name: string;
@@ -25,7 +25,7 @@ export function getMailtoFallbackUrl(payload: ContactMessagePayload): string {
   )}`;
 }
 
-/** Sends a contact payload through the fallback chain until a provider accepts it. */
+
 export async function sendContactMessage(payload: ContactMessagePayload): Promise<SmtpSendResult> {
   const { name, email, subject, message } = payload;
   const subjectLine = subject?.trim() || `Portfolio Contact from ${name.trim()}`;
@@ -66,7 +66,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     console.warn('/api/contact endpoint unavailable, trying secondary fallbacks:', err);
   }
 
-  // Allow local previews and forks to reach the CORS-enabled production handler
+  // Route local previews through the production handler.
   if (typeof window !== 'undefined' && !window.location.origin.includes('sivodayan.devs.surf')) {
     try {
       const response = await fetch(PRODUCTION_API_URL, {
@@ -159,7 +159,7 @@ export async function sendContactMessage(payload: ContactMessagePayload): Promis
     }
   }
 
-  // Client-side fallbacks when serverless gateways are unreachable
+  // Use client-side providers if the serverless handler fails.
   try {
     const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
       method: 'POST',

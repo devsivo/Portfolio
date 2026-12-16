@@ -35,7 +35,7 @@ export interface CustomCursorProps {
   children?: React.ReactNode;
 }
 
-/** Dual-layer cursor with a primary tracking dot and a spring-interpolated element-snapping ring. */
+
 export const CustomCursor: React.FC<CustomCursorProps> = ({
   theme = 'dark',
   circleSize = 38,
@@ -113,7 +113,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const scaleX = useTransform(velX, [-1200, 0, 1200], [0.85, 1, 1.15]);
   const scaleY = useTransform(velY, [-1200, 0, 1200], [0.85, 1, 1.15]);
 
-  // Retained for scroll/resize bounds recalculation
+  // Recalculate bounds on scroll and resize.
   const currentElRef = useRef<HTMLElement | null>(null);
   const isHoveringPointerRef = useRef(false);
   const isVisibleRef = useRef(false);
@@ -121,10 +121,10 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const targetsRef = useRef(targets);
   targetsRef.current = targets;
 
-  // Cached to avoid per-mousemove getComputedStyle layout thrashing
+  // Cache computed styles outside the mousemove handler.
   const borderCacheRef = useRef(new WeakMap<HTMLElement, boolean>());
 
-  // Skip framing elements without an explicit border (Tailwind preflight sets 0px width)
+  // Ignore elements without a visible border.
   const hasBorder = useCallback((el: HTMLElement): boolean => {
     if (!el || typeof window === 'undefined') return false;
 
@@ -171,7 +171,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const getInteractiveTarget = useCallback((target: HTMLElement | null): HTMLElement | null => {
     if (!target) return null;
 
-    // Frame the enclosing card when hovering nested controls
+    // Use the parent card for nested controls.
     const enclosingCard = target.closest<HTMLElement>('[data-cursor-card]');
     if (enclosingCard) {
       return enclosingCard;
