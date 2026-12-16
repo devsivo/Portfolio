@@ -144,6 +144,11 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
+    // Use a static portrait on touch-sized screens; skip WebGL and all chromatic interactions.
+    if (window.matchMedia('(max-width: 639px), (hover: none) and (pointer: coarse)').matches) {
+      return;
+    }
+
     let animationFrameId: number;
     let renderer: THREE.WebGLRenderer | null = null;
 
@@ -462,7 +467,7 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
     <div
       ref={containerRef}
       data-cursor-ignore
-      className={cn('relative overflow-visible cursor-pointer select-none', className)}
+      className={cn('relative overflow-visible select-none sm:cursor-pointer', className)}
       style={{
         width: resolvedWidth === 'auto' || !resolvedWidth ? undefined : resolvedWidth,
         height: resolvedHeight === 'auto' || !resolvedHeight ? undefined : resolvedHeight,
@@ -470,9 +475,15 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
         touchAction: 'manipulation',
       }}
     >
+      <img
+        src={imageSrc}
+        alt="Profile portrait"
+        draggable={false}
+        className="absolute inset-0 hidden h-full w-full rounded-[30px] object-cover sm:hidden"
+      />
       <canvas
         ref={canvasRef}
-        className="pointer-events-none absolute"
+        className="pointer-events-none absolute hidden sm:block"
         style={{
           top: -overflowBleed,
           left: -overflowBleed,
