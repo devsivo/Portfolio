@@ -83,9 +83,7 @@ interface ProjectCardProps {
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspectImage }) => (
   <div className="relative z-10 flex h-full flex-col justify-center">
-    <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#e5a93c]">
-      Featured project
-    </p>
+    
     <TextEngine
       tag="h3"
       mode="once"
