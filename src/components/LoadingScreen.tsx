@@ -15,20 +15,20 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   // Begin the visible counter only after this screen (and its animated background) mounts.
   const [progress, setProgress] = useState(0);
 
-  // Keep the instant HTML globe visible while the WebGL background initializes.
-  // CircuitFlash mounts before this passive effect; two frames allow its first render
-  // to reach the screen before the lightweight boot backdrop is handed over.
+  // Crossfade the pre-hydration globe away while the real CircuitFlash background
+  // performs its circular reveal underneath it.
   useEffect(() => {
-    let secondFrame = 0;
-    const firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(() => {
-        document.getElementById('initial-page-loader')?.remove();
-      });
+    const loader = document.getElementById('initial-page-loader');
+    if (!loader) return;
+
+    const startFrame = requestAnimationFrame(() => {
+      loader.classList.add('boot-exit');
     });
+    const removeTimer = window.setTimeout(() => loader.remove(), 680);
 
     return () => {
-      cancelAnimationFrame(firstFrame);
-      if (secondFrame) cancelAnimationFrame(secondFrame);
+      cancelAnimationFrame(startFrame);
+      window.clearTimeout(removeTimer);
     };
   }, []);
 
@@ -73,10 +73,16 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   return (
     <motion.div
       className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#07080b] overflow-hidden select-none"
-      initial={false}
-      exit={{ opacity: 0, transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] } }}
+      initial={{ opacity: 0, scale: 0.985 }}
+      animate={{ opacity: 1, scale: 1, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } }}
+      exit={{ opacity: 0, scale: 1.025, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } }}
     >
-      <div className="absolute inset-0 w-full h-full pointer-events-auto">
+      <motion.div
+        className="absolute inset-0 w-full h-full pointer-events-auto circuitflash-entry"
+        initial={{ clipPath: 'circle(0% at 50% 50%)', scale: 1.12, rotate: -5 }}
+        animate={{ clipPath: 'circle(150% at 50% 50%)', scale: 1, rotate: 0 }}
+        transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
+      >
         <CircuitFlash
           ref={circuitRef}
           colors={["#e5a93c", "#ff087b"]}
@@ -89,10 +95,13 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           signals={1.5}
           points={28}
         />
-      </div>
+      </motion.div>
 
-      <div
+      <motion.div
         className="relative z-20 flex flex-col items-center w-72 max-w-[calc(100vw-2rem)] px-6 py-5 mx-4 rounded-xl bg-[#090b10]/85 border border-[#e5a93c]/30 shadow-[0_0_50px_rgba(229,169,60,0.18)] backdrop-blur-md"
+        initial={{ opacity: 0, y: 34, scale: 0.9, filter: 'blur(10px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+        transition={{ delay: 0.18, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="text-center mb-3.5">
           <div className="font-anton text-base tracking-wider text-white">
@@ -134,7 +143,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         >
           Skip Intro
         </button>
-      </div>
+      </motion.div>
     </motion.div>
   );
 };
