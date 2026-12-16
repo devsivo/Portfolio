@@ -456,7 +456,7 @@ export const Projects: React.FC = () => {
           </GlitchHeading>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_0.9fr] items-center gap-8 md:gap-10 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_0.9fr] items-center gap-3 md:gap-10 lg:gap-16">
           <div className="order-2 md:order-1 min-w-0">
             <AnimatePresence mode="wait">
               <motion.div
