@@ -10,6 +10,7 @@ export interface BackToTopProps {
 export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [percent, setPercent] = useState(0);
+  const [isProjectsVisible, setIsProjectsVisible] = useState(false);
 
   const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -39,6 +40,18 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
     };
   }, [scrollY, scrollYProgress, threshold]);
 
+  useEffect(() => {
+    const projectsSection = document.getElementById('projects');
+    if (!projectsSection || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsProjectsVisible(entry.isIntersecting),
+      { rootMargin: '-10% 0px -10% 0px', threshold: 0 }
+    );
+    observer.observe(projectsSection);
+    return () => observer.disconnect();
+  }, []);
+
   const scrollToTop = () => {
     try {
       sessionStorage.setItem('sivo_last_section', 'about');
@@ -63,7 +76,7 @@ export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible && !isProjectsVisible && (
         <motion.div
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
