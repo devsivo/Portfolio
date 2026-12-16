@@ -6,7 +6,7 @@ export interface BackToTopProps {
   threshold?: number;
 }
 
-/** Floating scroll-to-top button with a live scroll percentage ring and hover arrow reveal. */
+
 export const BackToTop: React.FC<BackToTopProps> = ({ threshold = 350 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [percent, setPercent] = useState(0);
