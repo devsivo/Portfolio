@@ -111,9 +111,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspectImage }) =>
       ))}
     </div>
     <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-      {project.links?.map((link) => (
+      {project.links?.map((link, index) => (
         <a
-          key={link.href}
+          key={`${project.id}-${link.href}-${index}`}
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
