@@ -499,7 +499,7 @@ export const Projects: React.FC = () => {
                   aria-label="Previous project"
                   className="grid h-10 w-10 place-items-center rounded-full border border-white/20 light:border-slate-300 text-white light:text-slate-800 transition-colors hover:bg-white/10 light:hover:bg-slate-100"
                 >
-                  ←
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
                 </button>
                 <button
                   type="button"
@@ -507,7 +507,7 @@ export const Projects: React.FC = () => {
                   aria-label="Next project"
                   className="grid h-10 w-10 place-items-center rounded-full bg-[#e5a93c] text-black transition-colors hover:bg-[#f0bd5c]"
                 >
-                  →
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                 </button>
               </div>
             </div>
@@ -608,8 +608,8 @@ export const Projects: React.FC = () => {
                 <span className="text-xs font-semibold tracking-widest tabular-nums text-slate-400 light:text-slate-500">
                   {String(activeIndex + 1).padStart(2, '0')} <span className="text-slate-600">/</span> {String(PROJECTS_DATA.length).padStart(2, '0')}
                 </span>
-                <button type="button" onClick={() => advanceDeck(-1, -1)} aria-label="Previous project" className="grid h-9 w-9 place-items-center rounded-full border border-white/20 light:border-slate-300 text-white light:text-slate-800">←</button>
-                <button type="button" onClick={() => advanceDeck(1, -1)} aria-label="Next project" className="grid h-9 w-9 place-items-center rounded-full bg-[#e5a93c] text-black">→</button>
+                <button type="button" onClick={() => advanceDeck(-1, -1)} aria-label="Previous project" className="grid h-9 w-9 place-items-center rounded-full border border-white/20 light:border-slate-300 text-white light:text-slate-800"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg></button>
+                <button type="button" onClick={() => advanceDeck(1, -1)} aria-label="Next project" className="grid h-9 w-9 place-items-center rounded-full bg-[#e5a93c] text-black"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
               </div>
             </div>
           </motion.div>
