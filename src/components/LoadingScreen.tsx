@@ -80,7 +80,16 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         animate={{ clipPath: 'circle(150% at 50% 50%)', scale: 1, rotate: 0 }}
         transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
       >
-        <CircuitFlash />
+        <CircuitFlash
+          colors={["#e5a93c", "#ff087b"]}
+          backgroundColor="#07080b"
+          brightness={1.35}
+          glow={1.3}
+          grid={1.35}
+          twinkle={1.4}
+          signals={1.5}
+          points={28}
+        />
       </motion.div>
 
       <motion.div
