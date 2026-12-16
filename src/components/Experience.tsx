@@ -41,7 +41,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
         scale: { duration: 0.8, delay: index === '01' ? 0.04 : index === '02' ? 0.18 : 0.32, ease: [0.16, 1, 0.3, 1] },
       }}
       style={{ transformPerspective: 1200, transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
-      className={`group relative isolate w-[80vw] max-w-[310px] sm:max-w-none sm:w-[390px] md:w-[440px] lg:w-[490px] xl:w-[520px] shrink-0 overflow-hidden rounded-[1.5rem] p-4 min-[360px]:p-5 sm:p-6 flex flex-col h-[350px] sm:h-[370px] lg:h-[380px] transition-all duration-500 ${theme === 'light'
+      className={`group relative isolate w-[80vw] max-w-[310px] sm:max-w-none sm:w-[390px] md:w-[440px] lg:w-[490px] xl:w-[520px] shrink-0 overflow-hidden rounded-[1.5rem] p-4 min-[360px]:p-5 sm:p-6 flex flex-col h-[390px] min-[360px]:h-[400px] sm:h-[370px] lg:h-[380px] transition-all duration-500 ${theme === 'light'
         ? 'bg-[#fffaf1] border border-amber-900/15 shadow-[0_14px_45px_-18px_rgba(146,64,14,0.2)] hover:shadow-[0_18px_48px_-20px_rgba(146,64,14,0.22)]'
         : 'bg-[#0c1018] border border-white/[0.12] shadow-[0_18px_55px_-22px_rgba(0,0,0,0.9)] hover:border-[#e5a93c]/50 hover:shadow-[0_20px_55px_-24px_rgba(229,169,60,0.12)]'
         }`}
@@ -245,7 +245,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
             <motion.div
               ref={trackRef}
               style={isHorizontalPinned ? { x: smoothX } : undefined}
-              className={`flex gap-4 sm:gap-5 lg:gap-6 items-stretch pt-5 pb-8 will-change-transform ${isHorizontalPinned ? 'flex-nowrap' : 'flex-wrap lg:flex-nowrap justify-between'
+              className={`flex gap-4 sm:gap-5 lg:gap-6 items-stretch pt-3 pb-5 sm:pt-5 sm:pb-8 will-change-transform ${isHorizontalPinned ? 'flex-nowrap' : 'flex-wrap lg:flex-nowrap justify-between'
                 }`}
             >
               <ExperienceCard
