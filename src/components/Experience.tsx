@@ -136,7 +136,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
   const rawX = useTransform(scrollYProgress, [0.05, 0.95], [0, -maxScroll], { clamp: true });
   const smoothX = useSpring(rawX, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
 
-  // Use percentage width so the leading dotted pointer stays perfectly round without stretching
+  // Keep the progress marker circular.
   const rawProgressPct = useTransform(scrollYProgress, [0.05, 0.95], [0, 100], { clamp: true });
   const smoothProgressPct = useSpring(rawProgressPct, { damping: 34, stiffness: 280, mass: 0.08, restDelta: 0.001 });
   const smoothProgressWidth = useTransform(smoothProgressPct, (v) => `${v}%`);
@@ -162,8 +162,7 @@ export const Experience: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'da
       : '0 0 0 0 rgba(229,169,60,0)')
   );
 
-  // Leave a little extra vertical runway after the horizontal track finishes,
-  // so scrolling out of Experience feels deliberate instead of abrupt.
+  // Add scroll space after the horizontal track.
   const scrollRunway = Math.max(
     Math.round(maxScroll * 1.45),
     Math.round(viewportSize.height * 0.95)
