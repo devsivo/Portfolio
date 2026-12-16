@@ -20,7 +20,7 @@ const PROJECTS_DATA: ProjectData[] = [
     image: 'assets/images/projects/plate_relay.webp',
     imageAlt: 'Plate Relay food-sharing and community meal redistribution platform',
     desc: 'Community food-redistribution platform connecting food donors, volunteers, and community hubs. Supports surplus food sharing, volunteer delivery, hub verification and distribution, nearby meal discovery, and community impact tracking.',
-    tags: ['Food Redistribution', 'Volunteer Coordination', 'Community Hubs', 'Meal Discovery'],
+    tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Gemini AI', 'Google Maps', 'GSAP'],
     links: [
       { label: 'View Source  ↗', href: 'https://plate-relay.vercel.app/' },
       { label: 'Live Demo ↗', href: 'https://plate-relay.vercel.app/' },
