@@ -205,20 +205,6 @@
         display: none !important;
       }
     </style>
-    <script>
-      (function () {
-        var digits = document.getElementById('initial-loader-digits');
-        if (!digits || document.documentElement.classList.contains('sivo-skip-loading')) return;
-
-        var startedAt = performance.now();
-        var interval = window.setInterval(function () {
-          var elapsed = performance.now() - startedAt;
-          var progress = Math.min(88, Math.floor((elapsed / 1200) * 88));
-          digits.textContent = String(progress).padStart(3, '0');
-          if (progress >= 88) window.clearInterval(interval);
-        }, 25);
-      })();
-    </script>
   </div>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
