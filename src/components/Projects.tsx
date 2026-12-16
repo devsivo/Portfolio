@@ -516,7 +516,7 @@ export const Projects: React.FC = () => {
           <motion.div
             onViewportEnter={() => setDeckEntered(true)}
             viewport={{ once: true, amount: 0.25 }}
-            className="order-1 md:order-2 relative mx-auto mt-4 mb-12 md:mt-0 md:mb-0 w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
+            className="order-1 md:order-2 relative mx-auto mt-4 mb-28 md:mt-0 md:mb-0 w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
           >
             {PROJECTS_DATA.map((project, index) => {
               const depth = (index - activeIndex + PROJECTS_DATA.length) % PROJECTS_DATA.length;
