@@ -48,16 +48,6 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true }) => {
           transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="flex-1 max-w-xl lg:max-w-2xl text-left flex flex-col justify-center"
         >
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={isIntroDone ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs sm:text-[13px] font-mono font-bold tracking-wider uppercase mb-2.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] light:drop-shadow-none"
-          >
-            <span className="block text-[#e5a93c] light:text-[#b45309]">Computer Science &amp; Engineering Undergraduate</span>
-            <span className="block text-[#fde68a] light:text-stone-600 text-[11px] sm:text-xs font-semibold tracking-normal mt-0.5">University of Moratuwa </span>
-          </motion.div>
-
           <div className={isGlitching ? 'glitch-transition' : ''}>
             <TextEngine
               key={isIntroDone ? 'intro-done' : 'intro-waiting'}
@@ -72,6 +62,17 @@ export const Hero: React.FC<HeroProps> = ({ isIntroDone = true }) => {
               Sivodayan Sujeevakumar
             </TextEngine>
           </div>
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={isIntroDone ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xs sm:text-[13px] font-mono font-bold tracking-wider uppercase mb-2.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] light:drop-shadow-none"
+          >
+            <span className="block text-[#e5a93c] light:text-[#b45309]">Computer Science &amp; Engineering Undergraduate</span>
+            <span className="block text-[#fde68a] light:text-stone-600 text-[11px] sm:text-xs font-semibold tracking-normal mt-0.5">University of Moratuwa </span>
+          </motion.div>
+
+          
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
