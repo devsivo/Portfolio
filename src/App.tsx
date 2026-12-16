@@ -212,12 +212,17 @@ export const App: React.FC = () => {
       const isAbout = href === '#about';
       const header = document.querySelector<HTMLElement>('.site-header-inner');
       const headerBottom = header ? header.getBoundingClientRect().bottom : 64;
+      // Align the visible section heading, not the section wrapper (which may have
+      // responsive top padding). This keeps mobile landings visually consistent.
+      const heading = targetElement.querySelector<HTMLElement>('h2');
+      const anchorTarget = heading ?? targetElement;
       const targetY = isAbout
         ? 0
-        : Math.max(0, targetElement.getBoundingClientRect().top + window.scrollY - headerBottom - 14);
+        : Math.max(0, anchorTarget.getBoundingClientRect().top + window.scrollY - headerBottom - 16);
+      const isTouchViewport = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
       window.history.replaceState(null, '', href);
-      if (lenis) {
+      if (lenis && !isTouchViewport) {
         lenis.scrollTo(targetY, { duration: 0.9 });
       } else {
         window.scrollTo({ top: targetY, behavior: reduceMotion ? 'auto' : 'smooth' });
