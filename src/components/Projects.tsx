@@ -20,7 +20,7 @@ const PROJECTS_DATA: ProjectData[] = [
     image: 'assets/images/projects/plate_relay.webp',
     imageAlt: 'Plate Relay food-sharing and community meal redistribution platform',
     desc: 'Community food-redistribution platform connecting food donors, volunteers, and community hubs. Supports surplus food sharing, volunteer delivery, hub verification and distribution, nearby meal discovery, and community impact tracking.',
-    tags: ['Food Redistribution', 'Volunteer Coordination', 'Community Hubs', 'Meal Discovery'],
+    tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Gemini AI', 'Google Maps', 'GSAP'],
     links: [
       { label: 'View Source  ↗', href: 'https://plate-relay.vercel.app/' },
       { label: 'Live Demo ↗', href: 'https://plate-relay.vercel.app/' },
@@ -465,7 +465,7 @@ export const Projects: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="h-[460px] sm:h-[360px]"
+                className="min-h-[360px] sm:h-[360px]"
               >
                 <ProjectCard project={activeProject} onInspectImage={setInspectedProject} />
               </motion.div>
@@ -518,7 +518,7 @@ export const Projects: React.FC = () => {
           <motion.div
             onViewportEnter={() => setDeckEntered(true)}
             viewport={{ once: true, amount: 0.25 }}
-            className="order-1 md:order-2 relative mx-auto mt-4 mb-20 md:mt-0 md:mb-0 w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
+            className="order-1 md:order-2 relative mx-auto mt-4 mb-12 md:mt-0 md:mb-0 w-full max-w-[520px] sm:max-w-[600px] aspect-[5/4] !overflow-visible"
           >
             {PROJECTS_DATA.map((project, index) => {
               const depth = (index - activeIndex + PROJECTS_DATA.length) % PROJECTS_DATA.length;

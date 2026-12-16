@@ -121,11 +121,8 @@ html.lenis body {
   overscroll-behavior-y: none;
 }
 
-html.sivo-restoring-scroll .site-header,
-html.sivo-restoring-scroll .ascii-stream-fullscreen,
-html.sivo-restoring-scroll .page-container {
-  visibility: hidden;
-}
+/* Keep the page visible while restoring the previous scroll position.
+   Hiding the whole layout here caused a brief black screen on refresh. */
 
 @media (min-width: 1280px) {
   html {
