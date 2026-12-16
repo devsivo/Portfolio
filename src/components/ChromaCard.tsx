@@ -475,15 +475,23 @@ export const ChromaCard: React.FC<ChromaCardProps> = ({
         touchAction: 'manipulation',
       }}
     >
+      <style>{`
+        .chroma-card-static { display: none; }
+        .chroma-card-webgl { display: block; }
+        @media (max-width: 639px), (hover: none) and (pointer: coarse) {
+          .chroma-card-static { display: block; }
+          .chroma-card-webgl { display: none; }
+        }
+      `}</style>
       <img
         src={imageSrc}
         alt="Profile portrait"
         draggable={false}
-        className="absolute inset-0 hidden h-full w-full rounded-[30px] object-cover sm:hidden"
+        className="chroma-card-static absolute inset-0 h-full w-full rounded-[30px] object-cover"
       />
       <canvas
         ref={canvasRef}
-        className="pointer-events-none absolute hidden sm:block"
+        className="chroma-card-webgl pointer-events-none absolute"
         style={{
           top: -overflowBleed,
           left: -overflowBleed,
