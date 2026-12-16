@@ -172,6 +172,24 @@
   </script>
   <!-- Pre-hydration loader (suppressed on repeat session visits via .sivo-skip-loading) -->
   <div id="initial-page-loader" style="position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;background-color:#07080b;background-image:radial-gradient(circle at 50% 50%, rgba(229,169,60,0.08) 0%, transparent 60%),radial-gradient(rgba(229,169,60,0.14) 1px, transparent 1px);background-size:100% 100%, 14px 18px;overflow:hidden;user-select:none;">
+    <style>
+      #initial-page-loader .boot-globe { position:absolute; width:min(76vw,680px); aspect-ratio:1; border-radius:50%; opacity:.82; pointer-events:none; transform:translateZ(0); }
+      #initial-page-loader .boot-globe-core { position:absolute; inset:13%; overflow:hidden; border-radius:50%; border:1px solid rgba(229,169,60,.26); background:radial-gradient(circle at 34% 30%,rgba(255,190,94,.17),transparent 32%),radial-gradient(circle at 65% 68%,rgba(255,8,123,.13),transparent 42%),repeating-linear-gradient(0deg,transparent 0 23px,rgba(229,169,60,.12) 24px,transparent 25px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(229,169,60,.12) 24px,transparent 25px); box-shadow:inset 0 0 65px rgba(229,169,60,.12),0 0 90px rgba(229,169,60,.08); animation:boot-globe-pulse 4s ease-in-out infinite; }
+      #initial-page-loader .boot-globe-core:before { content:""; position:absolute; inset:-35%; border:1px solid rgba(255,8,123,.25); border-radius:50%; transform:rotate(-28deg) scaleX(.42); }
+      #initial-page-loader .boot-orbit { position:absolute; inset:4% -9%; border:1px solid rgba(229,169,60,.28); border-radius:50%; transform:rotate(-28deg) scaleY(.42); animation:boot-orbit-spin 18s linear infinite; }
+      #initial-page-loader .boot-orbit:after { content:""; position:absolute; width:7px;height:7px;left:17%;top:15%;border-radius:50%;background:#ff087b;box-shadow:0 0 15px 4px rgba(255,8,123,.65); }
+      #initial-page-loader .boot-scan { position:absolute; left:15%;right:15%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,8,123,.8),rgba(229,169,60,.7),transparent);box-shadow:0 0 18px rgba(255,8,123,.4);animation:boot-scan 5s ease-in-out infinite; }
+      @keyframes boot-globe-pulse { 0%,100%{opacity:.65;transform:scale(.97)} 50%{opacity:1;transform:scale(1.02)} }
+      @keyframes boot-orbit-spin { to{transform:rotate(332deg) scaleY(.42)} }
+      @keyframes boot-scan { 0%,100%{transform:translateY(-115px);opacity:0} 15%,85%{opacity:.8} 50%{transform:translateY(115px);opacity:.55} }
+      @media(prefers-reduced-motion:reduce){#initial-page-loader .boot-globe-core,#initial-page-loader .boot-orbit,#initial-page-loader .boot-scan{animation:none}}
+    </style>
+    <div class="boot-globe" aria-hidden="true">
+      <div class="boot-globe-core"></div>
+      <div class="boot-orbit"></div>
+      <div class="boot-scan"></div>
+    </div>
+    <div style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;width:18rem;max-width:calc(100vw - 2rem);padding:1.25rem 1.5rem;margin:0 1rem;border-radius:0.75rem;background:rgba(9,11,16,0.85);border:1px solid rgba(229,169,60,0.3);box-shadow:0 0 50px rgba(229,169,60,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-sizing:border-box;">inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;background-color:#07080b;background-image:radial-gradient(circle at 50% 50%, rgba(229,169,60,0.08) 0%, transparent 60%),radial-gradient(rgba(229,169,60,0.14) 1px, transparent 1px);background-size:100% 100%, 14px 18px;overflow:hidden;user-select:none;">
     <div style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;width:18rem;max-width:calc(100vw - 2rem);padding:1.25rem 1.5rem;margin:0 1rem;border-radius:0.75rem;background:rgba(9,11,16,0.85);border:1px solid rgba(229,169,60,0.3);box-shadow:0 0 50px rgba(229,169,60,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-sizing:border-box;">
       <div style="text-align:center;margin-bottom:0.875rem;">
         <div style="font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:0.05em;color:#ffffff;line-height:1.5rem;">
