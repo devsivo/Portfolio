@@ -41,7 +41,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'kopay-college',
     title: 'J/Kopay Christian College Web Portal',
-    image: 'assets/images/projects/kopay_college.jpg',
+    image: 'assets/images/projects/kopay_college.png',
     imageAlt: 'J/Kopay Christian College Official Website Concept',
     desc: 'Performant modern web portal built with React 19 and Tailwind CSS for J/Kopay Christian College (est. 1852 in Jaffna), featuring academic performance boards, faculty gallery, and event calendar.',
     tags: ['React 19', 'Tailwind CSS', 'Vite', 'TypeScript'],
@@ -53,7 +53,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'uom-redesign',
     title: 'UoM Website Redesign',
-    image: 'assets/images/projects/uom_redesign.jpg',
+    image: 'assets/images/projects/uom_redesign.png',
     imageAlt: 'University of Moratuwa Portal Concept Redesign',
     desc: 'Responsive concept redesign for the official University of Moratuwa website, featuring a frosted-glass navigation system, campus quick-links, fluid faculty explorer, and cross-device scaling.',
     tags: ['HTML5', 'Modern CSS', 'JavaScript', 'UI/UX'],
@@ -65,7 +65,7 @@ const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'mora-travels',
     title: 'MORA Travels Expedition Portal',
-    image: 'assets/images/projects/mora_travels.jpg',
+    image: 'assets/images/projects/mora_travels.png',
     imageAlt: 'MORA Travels Tour & Route Planning Platform',
     desc: 'Interactive travel and expedition log interface designed for university student club trips, featuring visual itinerary cards, route checkpoints, milestone logs, and excursion packing lists.',
     tags: ['HTML5', 'CSS3', 'JavaScript'],
