@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import CircuitFlash, { CircuitFlashHandle } from './CircuitFlash';
+import CircuitFlash from './CircuitFlash';
 
 export interface LoadingScreenProps {
   onComplete: () => void;
@@ -10,7 +10,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
   const completedRef = useRef(false);
-  const circuitRef = useRef<CircuitFlashHandle>(null);
 
   // Begin the visible counter only after this screen (and its animated background) mounts.
   const [progress, setProgress] = useState(0);
@@ -37,8 +36,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     // Start counting only once CircuitFlash is mounted and active behind the readout
     const targetDuration = 1500;
     const startTime = Date.now();
-
-    circuitRef.current?.flash(0.5, 0.5);
 
     const triggerComplete = () => {
       if (!isMounted || completedRef.current) return;
@@ -83,18 +80,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         animate={{ clipPath: 'circle(150% at 50% 50%)', scale: 1, rotate: 0 }}
         transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
       >
-        <CircuitFlash
-          ref={circuitRef}
-          colors={["#e5a93c", "#ff087b"]}
-          backgroundColor="#07080b"
-          intro={false}
-          brightness={1.35}
-          glow={1.3}
-          grid={1.35}
-          twinkle={1.4}
-          signals={1.5}
-          points={28}
-        />
+        <CircuitFlash />
       </motion.div>
 
       <motion.div
