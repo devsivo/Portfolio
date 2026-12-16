@@ -429,7 +429,7 @@ export const Contact: React.FC<ContactProps> = ({ theme = 'dark' }) => {
               className="grid grid-cols-2 gap-2.5"
             >
               <a
-                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
+                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf?v=20261215"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] light:bg-[#ece0cc] light:hover:bg-[#e4d4bd] border border-white/[0.06] light:border-amber-900/15 shadow-sm flex items-center justify-center gap-2 group transition-all"
@@ -442,7 +442,7 @@ export const Contact: React.FC<ContactProps> = ({ theme = 'dark' }) => {
               </a>
 
               <a
-                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf"
+                href="/assets/documents/Sivodayan_Sujeevakumar_CV.pdf?v=20261215"
                 download="Sivodayan_Sujeevakumar_CV.pdf"
                 onClick={handleCvDownload}
                 className="p-2.5 rounded-2xl bg-[#e5a93c] hover:bg-[#f59e0b] light:bg-amber-600 light:hover:bg-amber-700 light:text-white active:scale-[0.98] text-black shadow-sm flex items-center justify-center gap-2 font-bold transition-all"
