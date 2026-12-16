@@ -12,12 +12,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const completedRef = useRef(false);
   const circuitRef = useRef<CircuitFlashHandle>(null);
 
-  const [progress, setProgress] = useState(() => {
-    const initialDigits = document.getElementById('initial-loader-digits')?.textContent;
-    const initialProgress = Number(initialDigits);
-    return Number.isFinite(initialProgress) ? Math.min(88, Math.max(0, initialProgress)) : 0;
-  });
-  const initialProgressRef = useRef(progress);
+  // Begin the visible counter only after this screen (and its animated background) mounts.
+  const [progress, setProgress] = useState(0);
 
   useLayoutEffect(() => {
     const initialLoader = document.getElementById('initial-page-loader');
@@ -29,8 +25,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   useEffect(() => {
     let isMounted = true;
     // Start counting only once CircuitFlash is mounted and active behind the readout
-    const targetDuration = 1200;
-    const startTime = Date.now() - (initialProgressRef.current / 100) * targetDuration;
+    const targetDuration = 1500;
+    const startTime = Date.now();
 
     circuitRef.current?.flash(0.5, 0.5);
 
