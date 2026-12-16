@@ -184,59 +184,52 @@ export const App: React.FC = () => {
   }, [isLoading, handleLoadingComplete]);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    const lenis = new Lenis({
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lenis = reduceMotion ? null : new Lenis({
       autoRaf: true,
-      duration: 1.25,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.0,
-      syncTouch: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1,
+      syncTouch: false,
       infinite: false,
     });
 
-    (window as any).lenis = lenis;
+    if (lenis) (window as any).lenis = lenis;
 
     const handleAnchorClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
       if (!anchor) return;
       const href = anchor.getAttribute('href');
       if (!href || href === '#' || href === '#!') return;
-      const targetElement = document.querySelector(href);
-      if (targetElement) {
-        e.preventDefault();
-        const isAbout = href === '#about';
-        const headerBottom =
-          document.querySelector('.site-header-inner')?.getBoundingClientRect().bottom ??
-          (window.innerWidth <= 640 ? 54 : 64);
-        const heading = targetElement.querySelector<HTMLElement>('h2');
-        const targetY = isAbout
-          ? 0
-          : heading
-            ? heading.getBoundingClientRect().top + window.scrollY - Math.ceil(headerBottom + 16)
-            : targetElement.getBoundingClientRect().top + window.scrollY - Math.ceil(headerBottom + 16);
 
-        if (lenis) {
-          lenis.scrollTo(targetY, {
-            duration: 1.0,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          });
-        } else {
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-        }
+      const targetElement = document.getElementById(href.slice(1));
+      if (!targetElement) return;
+
+      e.preventDefault();
+      const isAbout = href === '#about';
+      const header = document.querySelector<HTMLElement>('.site-header-inner');
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 64;
+      const targetY = isAbout
+        ? 0
+        : Math.max(0, targetElement.getBoundingClientRect().top + window.scrollY - headerBottom - 14);
+
+      window.history.replaceState(null, '', href);
+      if (lenis) {
+        lenis.scrollTo(targetY, { duration: 0.9 });
+      } else {
+        window.scrollTo({ top: targetY, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
     };
 
-    document.addEventListener('click', handleAnchorClick);
+    document.addEventListener('click', handleAnchorClick, true);
 
     return () => {
-      document.removeEventListener('click', handleAnchorClick);
-      lenis.destroy();
-      delete (window as any).lenis;
+      document.removeEventListener('click', handleAnchorClick, true);
+      lenis?.destroy();
+      if ((window as any).lenis === lenis) delete (window as any).lenis;
     };
   }, []);
 
