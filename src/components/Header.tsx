@@ -114,34 +114,6 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   }, []);
 
   useEffect(() => {
-    const handleHash = () => {
-      if (window.location.hash === '#contact') {
-        setTimeout(() => {
-          const contactEl = document.getElementById('contact');
-          if (contactEl) {
-            contactEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
-          }
-        }, 150);
-      }
-    };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
-  }, []);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, itemId: string) => {
-    if (itemId === 'contact') {
-      e.preventDefault();
-      const contactEl = document.getElementById('contact');
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
-        window.history.pushState(null, '', '#contact');
-        setActiveSection('contact');
-      }
-    }
-  };
-
-  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && mobileMenuOpen) {
         setMobileMenuOpen(false);
